@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from 'framer-motion';
 import { Calendar, Check } from 'lucide-react';
 
 export function ConceptMockup({ id }: { id: string }) {
@@ -34,6 +35,21 @@ export function ConceptMockup({ id }: { id: string }) {
                   <span className="font-sans text-[11px] font-bold">Auto Sync</span>
                 </div>
               </div>
+
+              {/* 3 Compact Sample Ledger Rows ("Branch A/B/C" + small round numbers) */}
+              <div className="rounded-lg bg-white border border-[#E6E0D4] divide-y divide-[#E6E0D4] text-[9.5px]">
+                {[
+                  { branch: 'Branch A', units: '120 units' },
+                  { branch: 'Branch B', units: '85 units' },
+                  { branch: 'Branch C', units: '64 units' },
+                ].map((row) => (
+                  <div key={row.branch} className="px-2.5 py-1.5 flex items-center justify-between">
+                    <span className="font-medium text-[#161513]">{row.branch}</span>
+                    <span className="font-mono text-[9px] text-[#66615A]">{row.units}</span>
+                  </div>
+                ))}
+              </div>
+
               <div className="flex-1 rounded-lg bg-white border border-[#E6E0D4] p-3 flex items-end">
                 <svg viewBox="0 0 320 72" className="w-full h-16" aria-hidden="true">
                   <path
@@ -163,47 +179,64 @@ export function ConceptMockup({ id }: { id: string }) {
 }
 
 /**
- * CSS + SVG only Frosted Glass Architectural Sculpture (zero Three.js)
+ * CSS + SVG only Frosted Glass Architectural Slabs (zero Three.js):
+ * - 3 larger layered frosted slabs bleeding off right edge without overlapping copy
+ * - Desktop (>= 1024px) only with slow optional 8px / 10s float respecting prefers-reduced-motion.
  */
 export function PhilosophyGlassSculpture() {
+  const prefersReduced = useReducedMotion();
+
   return (
-    <div className="relative h-56 sm:h-64 flex items-center justify-center overflow-hidden">
+    <div className="hidden lg:flex relative h-72 items-center justify-end overflow-visible -mr-14">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-full blur-3xl opacity-55"
+        className="pointer-events-none absolute -right-10 top-0 w-[440px] h-[300px] rounded-full blur-3xl opacity-60"
         style={{
           background:
-            'radial-gradient(circle at 55% 45%, rgba(18, 60, 45, 0.72), rgba(181, 77, 40, 0.32) 55%, transparent 78%)',
+            'radial-gradient(circle at 50% 45%, rgba(18, 60, 45, 0.78), rgba(181, 77, 40, 0.36) 55%, transparent 78%)',
         }}
       />
 
-      <div className="relative w-64 sm:w-72 h-48 flex items-center justify-center">
-        <svg viewBox="0 0 280 180" className="absolute inset-0 w-full h-full" aria-hidden="true">
+      <motion.div
+        animate={prefersReduced ? undefined : { y: [-6, 6, -6] }}
+        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+        className="relative w-[380px] h-64 flex items-center justify-center"
+      >
+        <svg viewBox="0 0 380 260" className="absolute inset-0 w-full h-full" aria-hidden="true">
           <path
-            d="M28,144 Q145,16 252,82"
+            d="M36,214 Q190,18 352,118"
             fill="none"
             stroke="#D4B996"
-            strokeOpacity="0.45"
+            strokeOpacity="0.4"
             strokeWidth="1.5"
           />
-          <circle cx="218" cy="48" r="11" fill="#B54D28" fillOpacity="0.85" />
         </svg>
 
+        {/* Slab 1 (Back Left) */}
         <div
-          className="absolute left-5 top-5 w-24 h-28 rounded-2xl border border-white/20 bg-gradient-to-br from-[#123C2D]/60 to-white/[0.04] backdrop-blur-md shadow-2xl"
+          className="absolute left-6 top-6 w-40 h-52 rounded-3xl border border-[#D4B996]/40 bg-gradient-to-br from-[#123C2D]/60 via-white/[0.06] to-transparent backdrop-blur-md shadow-2xl overflow-hidden"
           style={{ transform: 'rotate(-14deg) skewY(-6deg)' }}
-        />
-        <div
-          className="relative z-10 w-28 h-36 rounded-2xl border border-white/25 bg-gradient-to-br from-white/[0.14] via-[#123C2D]/45 to-white/[0.03] backdrop-blur-md shadow-2xl flex items-end p-3"
-          style={{ transform: 'rotate(8deg) skewY(-7deg)' }}
         >
-          <div className="w-full h-px bg-gradient-to-r from-[#D4B996]/60 to-transparent" />
+          <div className="h-px w-full bg-gradient-to-r from-[#D4B996]/80 via-white/40 to-transparent" />
         </div>
+
+        {/* Slab 2 (Center Focal) */}
         <div
-          className="absolute right-5 bottom-4 w-24 h-24 rounded-2xl border border-[#D4B996]/40 bg-gradient-to-tr from-[#B54D28]/25 to-white/[0.08] backdrop-blur-md shadow-xl"
-          style={{ transform: 'rotate(-9deg) skewX(6deg)' }}
-        />
-      </div>
+          className="relative z-10 w-44 h-60 rounded-3xl border border-[#D4B996]/50 bg-gradient-to-br from-white/[0.15] via-[#123C2D]/45 to-white/[0.04] backdrop-blur-md shadow-[0_28px_70px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col justify-between p-4"
+          style={{ transform: 'rotate(7deg) skewY(-7deg)' }}
+        >
+          <div className="h-px w-full bg-gradient-to-r from-white/70 via-[#D4B996]/60 to-transparent" />
+          <div className="h-px w-3/4 bg-gradient-to-r from-[#D4B996]/50 to-transparent" />
+        </div>
+
+        {/* Slab 3 (Foreground Right Bleeding Edge) */}
+        <div
+          className="absolute -right-4 bottom-2 w-40 h-48 rounded-3xl border border-[#D4B996]/45 bg-gradient-to-tr from-[#B54D28]/30 via-white/[0.08] to-transparent backdrop-blur-md shadow-2xl overflow-hidden"
+          style={{ transform: 'rotate(-10deg) skewX(6deg)' }}
+        >
+          <div className="h-px w-full bg-gradient-to-r from-[#D4B996]/70 to-transparent" />
+        </div>
+      </motion.div>
     </div>
   );
 }

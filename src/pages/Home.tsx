@@ -145,8 +145,8 @@ export function Home() {
       </section>
 
       {/* 3. 01 // SELECTED WORK (#FAF8F3) */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-16 md:py-24">
-        <div className="mb-10 sm:mb-12 max-w-2xl">
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-24 md:py-32">
+        <div className="mb-12 max-w-2xl">
           <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] block mb-2.5">
             01 // SELECTED WORK
           </span>
@@ -167,7 +167,7 @@ export function Home() {
           {/* SteelKhata AI (7 cols) */}
           <Link
             to={`/work/${SITE_CONFIG.concepts[0].slug}`}
-            className="lg:col-span-7 group rounded-2xl overflow-hidden border border-[#E6E0D4] bg-white flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-15px_rgba(22,21,19,0.12)]"
+            className="lg:col-span-7 group rounded-2xl overflow-hidden border border-[#E6E0D4] bg-white flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B54D28]/45 hover:shadow-[0_20px_50px_-15px_rgba(22,21,19,0.1)]"
           >
             <div className="flex-1 min-h-[260px] sm:min-h-[340px]">
               <ConceptMockup id={SITE_CONFIG.concepts[0].id} />
@@ -187,7 +187,7 @@ export function Home() {
                 </h3>
                 <p className="text-sm text-[#66615A]">{SITE_CONFIG.concepts[0].problemLine}</p>
               </div>
-              <span className="font-sans text-sm font-semibold text-[#B54D28] shrink-0 group-hover:translate-x-0.5 transition-transform">
+              <span className="font-sans text-sm font-semibold text-[#B54D28] shrink-0 group-hover:translate-x-0.5 transition-transform duration-200">
                 {SITE_CONFIG.concepts[0].ctaLabel}
               </span>
             </div>
@@ -199,7 +199,7 @@ export function Home() {
               <Link
                 key={concept.id}
                 to={`/work/${concept.slug}`}
-                className="group rounded-2xl overflow-hidden border border-[#E6E0D4] bg-white flex-1 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-15px_rgba(22,21,19,0.12)]"
+                className="group rounded-2xl overflow-hidden border border-[#E6E0D4] bg-white flex-1 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B54D28]/45 hover:shadow-[0_20px_50px_-15px_rgba(22,21,19,0.1)]"
               >
                 <div className="min-h-[168px] flex-1">
                   <ConceptMockup id={concept.id} />
@@ -219,7 +219,7 @@ export function Home() {
                     </h3>
                     <p className="text-xs sm:text-sm text-[#66615A]">{concept.problemLine}</p>
                   </div>
-                  <span className="font-sans text-xs sm:text-sm font-semibold text-[#B54D28] shrink-0">
+                  <span className="font-sans text-xs sm:text-sm font-semibold text-[#B54D28] shrink-0 group-hover:translate-x-0.5 transition-transform duration-200">
                     {concept.ctaLabel}
                   </span>
                 </div>
@@ -230,7 +230,7 @@ export function Home() {
           {/* The Royal Meridian (Full 12 cols) */}
           <Link
             to={`/work/${SITE_CONFIG.concepts[3].slug}`}
-            className="lg:col-span-12 group rounded-2xl overflow-hidden border border-[#E6E0D4] bg-white flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-15px_rgba(22,21,19,0.14)]"
+            className="lg:col-span-12 group rounded-2xl overflow-hidden border border-[#E6E0D4] bg-white flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B54D28]/45 hover:shadow-[0_20px_50px_-15px_rgba(22,21,19,0.1)]"
           >
             <div className="h-[220px] sm:h-[290px]">
               <ConceptMockup id={SITE_CONFIG.concepts[3].id} />
@@ -250,28 +250,30 @@ export function Home() {
                 </h3>
                 <p className="text-sm text-[#66615A]">{SITE_CONFIG.concepts[3].problemLine}</p>
               </div>
-              <span className="font-sans text-sm font-semibold text-[#B54D28] shrink-0">
+              <span className="font-sans text-sm font-semibold text-[#B54D28] shrink-0 group-hover:translate-x-0.5 transition-transform duration-200">
                 {SITE_CONFIG.concepts[3].ctaLabel}
               </span>
             </div>
           </Link>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-[#E6E0D4] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="mt-6 pt-5 border-t border-[#E6E0D4] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <p className="font-mono text-xs text-[#66615A]">
             Studio concepts built to demonstrate my approach.
           </p>
           <Link
             to="/work"
-            className="inline-flex items-center gap-2 text-base font-semibold text-[#161513] hover:text-[#B54D28] transition-colors min-h-[44px]"
+            className="group inline-flex items-center gap-2 text-base font-semibold text-[#161513] hover:text-[#B54D28] transition-colors duration-200 min-h-[44px]"
           >
-            <span>View All Work →</span>
+            <span className="group-hover:translate-x-0.5 transition-transform duration-200">
+              View All Work →
+            </span>
           </Link>
         </div>
       </section>
 
       {/* 4. 02 // SERVICES — 3 PILLARS (#F2EDE2 + GLASS ZONE 4) */}
-      <section className="relative bg-[#F2EDE2] border-y border-[#E6E0D4] py-16 md:py-24 overflow-hidden">
+      <section className="relative bg-[#F2EDE2] border-y border-[#E6E0D4] py-24 md:py-32 overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 right-1/4 w-[520px] h-[360px] rounded-full blur-3xl opacity-45"
@@ -295,15 +297,15 @@ export function Home() {
             </SplitHeadline>
           </div>
 
-          {/* 3 Glassmorphic Pillar Cards (BUILD widest flagship emphasis) */}
-          <div className="grid grid-cols-1 lg:grid-cols-[1.28fr_1fr_1fr] gap-5 sm:gap-6 items-stretch">
+          {/* 3 Glassmorphic Pillar Cards (BUILD flagship 1.4fr widest + taller emphasis on desktop) */}
+          <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr_1fr] gap-5 sm:gap-6 items-stretch">
             {SITE_CONFIG.pillars.map((pillar) => (
               <div
                 key={pillar.id}
-                className={`rounded-2xl bg-white/60 backdrop-blur-md p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 ${
+                className={`rounded-2xl bg-white/60 backdrop-blur-md p-6 sm:p-8 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 ${
                   pillar.featured
-                    ? 'border-2 border-[#B54D28] shadow-[0_24px_60px_-20px_rgba(181,77,40,0.2)]'
-                    : 'border border-[#E6E0D4]'
+                    ? 'lg:min-h-[430px] border-2 border-[#B54D28] shadow-[0_24px_60px_-20px_rgba(181,77,40,0.2)]'
+                    : 'border border-[#E6E0D4] hover:border-[#B54D28]/45 hover:shadow-[0_18px_44px_-15px_rgba(22,21,19,0.08)]'
                 }`}
               >
                 <div>
@@ -319,7 +321,7 @@ export function Home() {
                     </span>
                     {pillar.featured && (
                       <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#B54D28] font-medium">
-                        Core Pillar
+                        Flagship Pillar
                       </span>
                     )}
                   </div>
@@ -345,13 +347,15 @@ export function Home() {
 
                 <Link
                   to={pillar.href}
-                  className={`inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-full text-base font-semibold transition-colors ${
+                  className={`group inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-full text-base font-semibold transition-colors duration-200 ${
                     pillar.featured
                       ? 'bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3]'
-                      : 'bg-white hover:bg-[#FAF8F3] border border-[#E6E0D4] text-[#161513]'
+                      : 'bg-white hover:bg-[#FAF8F3] border border-[#E6E0D4] hover:border-[#161513]/40 text-[#161513]'
                   }`}
                 >
-                  <span>{pillar.ctaLabel}</span>
+                  <span className="group-hover:translate-x-0.5 transition-transform duration-200">
+                    {pillar.ctaLabel}
+                  </span>
                 </Link>
               </div>
             ))}
@@ -360,16 +364,18 @@ export function Home() {
           <div className="mt-8 text-center">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-[#161513] hover:text-[#B54D28] transition-colors min-h-[44px]"
+              className="group inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-[#161513] hover:text-[#B54D28] transition-colors duration-200 min-h-[44px]"
             >
-              <span>Not sure which one you need? Tell me what you&apos;re building →</span>
+              <span className="group-hover:translate-x-0.5 transition-transform duration-200">
+                Not sure which one you need? Tell me what you&apos;re building →
+              </span>
             </Link>
           </div>
         </div>
       </section>
 
       {/* 5. 03 // PHILOSOPHY (#0B0F0D DARK OBSIDIAN + GLASS ZONE 5 + CSS/SVG SCULPTURES) */}
-      <section className="relative bg-[#0B0F0D] text-[#FAF8F3] py-16 md:py-24 overflow-hidden">
+      <section className="relative bg-[#0B0F0D] text-[#FAF8F3] py-24 md:py-32 overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-0 right-1/6 w-[560px] h-[380px] rounded-full blur-3xl opacity-50"
@@ -427,9 +433,9 @@ export function Home() {
         </div>
       </section>
 
-      {/* 6. 04 // PROCESS (#FAF8F3 WITH FRAMER MOTION useScroll PROGRESS BAR) */}
-      <section ref={processSectionRef} className="max-w-7xl mx-auto px-5 sm:px-8 py-16 md:py-24">
-        <div className="mb-10 max-w-xl">
+      {/* 6. 04 // PROCESS (#FAF8F3 WITH FRAMER MOTION useScroll DOCKED PROGRESS BAR) */}
+      <section ref={processSectionRef} className="max-w-7xl mx-auto px-5 sm:px-8 py-24 md:py-32">
+        <div className="mb-12 max-w-xl">
           <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] block mb-2.5">
             04 // PROCESS
           </span>
@@ -441,7 +447,7 @@ export function Home() {
           </SplitHeadline>
         </div>
 
-        <div className="rounded-2xl bg-white border border-[#E6E0D4] overflow-hidden">
+        <div className="rounded-2xl bg-white border border-[#E6E0D4] lg:border-t-0 overflow-hidden">
           <div aria-hidden="true" className="hidden lg:block h-[2px] w-full bg-[#E6E0D4]">
             <ProcessScrollBar targetRef={processSectionRef} />
           </div>
@@ -462,15 +468,17 @@ export function Home() {
         <div className="mt-8">
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors"
+            className="group inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors duration-200"
           >
-            <span>Start with a Free Call →</span>
+            <span className="group-hover:translate-x-0.5 transition-transform duration-200">
+              Start with a Free Call →
+            </span>
           </Link>
         </div>
       </section>
 
       {/* 7. 05 // STUDIO STRIP — WHO YOU'LL WORK WITH (#F2EDE2) */}
-      <section className="bg-[#F2EDE2] border-y border-[#E6E0D4] py-16 md:py-24">
+      <section className="bg-[#F2EDE2] border-y border-[#E6E0D4] py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-7 space-y-6">
             <div>
@@ -491,9 +499,11 @@ export function Home() {
 
             <Link
               to="/studio"
-              className="inline-flex items-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors"
+              className="group inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors duration-200"
             >
-              <span>Meet the Founder →</span>
+              <span className="group-hover:translate-x-0.5 transition-transform duration-200">
+                Meet the Founder →
+              </span>
             </Link>
           </div>
 
@@ -520,10 +530,10 @@ export function Home() {
         </div>
       </section>
 
-      {/* 8. WHO IT'S FOR (#FAF8F3 — 2-COLUMN SPLIT CARDS) */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-16 md:py-24">
+      {/* 8. WHO IT'S FOR (#FAF8F3 — UNIFORM WHITE SURFACES & BORDERS) */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-24 md:py-32">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-2xl bg-white border border-[#E6E0D4] p-7 sm:p-8">
+          <div className="rounded-2xl bg-white border border-[#E6E0D4] p-7 sm:p-8 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B54D28]/40">
             <h2 className="font-sans text-2xl font-bold text-[#161513] mb-6">A good fit if…</h2>
             <ul className="space-y-4">
               {SITE_CONFIG.fitList.goodFit.map((item) => (
@@ -537,14 +547,14 @@ export function Home() {
             </ul>
           </div>
 
-          <div className="rounded-2xl bg-[#F2EDE2]/65 border border-[#E6E0D4] p-7 sm:p-8">
+          <div className="rounded-2xl bg-white border border-[#E6E0D4] p-7 sm:p-8 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B54D28]/40">
             <h2 className="font-sans text-2xl font-bold text-[#161513] mb-6">
               Probably not a fit if…
             </h2>
             <ul className="space-y-4">
               {SITE_CONFIG.fitList.notAFit.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm sm:text-base text-[#66615A]">
-                  <span className="w-6 h-6 rounded-full bg-white border border-[#E6E0D4] text-[#66615A] flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-6 h-6 rounded-full bg-[#FAF8F3] border border-[#E6E0D4] text-[#66615A] flex items-center justify-center shrink-0 mt-0.5">
                     <X className="w-3.5 h-3.5" strokeWidth={2} />
                   </span>
                   <span>{item}</span>
@@ -556,7 +566,7 @@ export function Home() {
       </section>
 
       {/* 9. FAQ (#F2EDE2 — 2-COLUMN SPLIT + 7-QUESTION ACCORDION) */}
-      <section className="bg-[#F2EDE2] border-y border-[#E6E0D4] py-16 md:py-24">
+      <section className="bg-[#F2EDE2] border-y border-[#E6E0D4] py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-4 space-y-6">
             <div>
@@ -591,9 +601,10 @@ export function Home() {
               ) : (
                 <Link
                   to="/contact"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-base font-semibold text-[#FAF8F3] transition-colors"
+                  className="group w-full inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-base font-semibold text-[#FAF8F3] transition-colors duration-200"
                 >
-                  <span>Start a Project →</span>
+                  <span>Start a Project</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </Link>
               )}
             </div>
@@ -647,7 +658,7 @@ export function Home() {
       </section>
 
       {/* 10. FINAL CTA (#FAF8F3 BAND CONTAINING FLOATING DARK GLASS CARD — GLASS ZONE 6) */}
-      <section className="bg-[#FAF8F3] py-16 md:py-24 px-5 sm:px-8">
+      <section className="bg-[#FAF8F3] py-24 md:py-32 px-5 sm:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="relative overflow-hidden rounded-3xl bg-[#0B0F0D] border border-white/10 text-[#FAF8F3] px-6 py-16 sm:px-14 sm:py-20 text-center">
             <div
@@ -675,9 +686,10 @@ export function Home() {
               <div className="flex flex-wrap items-center justify-center gap-3.5">
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors"
+                  className="group inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors duration-200"
                 >
-                  <span>Start a Project →</span>
+                  <span>Start a Project</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </Link>
 
                 {whatsappUrl && (
@@ -685,9 +697,10 @@ export function Home() {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/20 text-[#FAF8F3] text-base font-semibold transition-colors"
+                    className="group inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/20 text-[#FAF8F3] text-base font-semibold transition-colors duration-200"
                   >
-                    <span>Message on WhatsApp ↗</span>
+                    <span>Message on WhatsApp</span>
+                    <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
                 )}
               </div>
