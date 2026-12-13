@@ -1,4 +1,4 @@
-﻿export interface ConceptCaseStudy {
+export interface ConceptCaseStudy {
   id: string;
   slug: string;
   title: string;
@@ -22,7 +22,7 @@ export interface ServicePillar {
 export const SITE_CONFIG = {
   studioName: 'JUNXION DIGITAL STUDIO',
   tagline: 'Founder-led. Custom-quoted. Built to convert.',
-  whatsappNumber: '923000000000',
+  whatsappNumber: '923025175801',
   email: 'hello@junxion.dev',
   instagram: '',
   linkedin: '',
@@ -45,7 +45,7 @@ export const SITE_CONFIG = {
       title: 'SteelKhata AI',
       categoryLabel: 'SaaS Dashboard',
       problemLine: 'Multi-branch businesses lose hours reconciling stock and cash.',
-      ctaLabel: 'View Case →',
+      ctaLabel: 'View Case ?',
       badge: 'Studio Concept',
     },
     {
@@ -54,7 +54,7 @@ export const SITE_CONFIG = {
       title: 'Insta Skin Clinic',
       categoryLabel: 'Healthcare Website',
       problemLine: "Patients can't tell what treatments cost or how to book.",
-      ctaLabel: 'View Case →',
+      ctaLabel: 'View Case ?',
       badge: 'Studio Concept',
     },
     {
@@ -63,7 +63,7 @@ export const SITE_CONFIG = {
       title: 'Apex Arena Gym',
       categoryLabel: 'Fitness Website',
       problemLine: "Gym sites show photos; they don't sell memberships.",
-      ctaLabel: 'View Case →',
+      ctaLabel: 'View Case ?',
       badge: 'Studio Concept',
     },
     {
@@ -72,7 +72,7 @@ export const SITE_CONFIG = {
       title: 'The Royal Meridian',
       categoryLabel: 'Hospitality Website',
       problemLine: 'Venue enquiries get lost between a gallery and a phone call.',
-      ctaLabel: 'View Case →',
+      ctaLabel: 'View Case ?',
       badge: 'Studio Concept',
     },
   ] as ConceptCaseStudy[],
@@ -84,7 +84,7 @@ export const SITE_CONFIG = {
       title: 'Websites, apps and automation that do real work.',
       summary:
         'Custom websites, web apps and WhatsApp systems built to turn attention into enquiries, bookings and sales.',
-      ctaLabel: 'See Build →',
+      ctaLabel: 'See Build ?',
       href: '/services#build',
       featured: true,
       tags: ['Custom Websites', 'Web Platforms', 'WhatsApp & AI Flows'],
@@ -95,7 +95,7 @@ export const SITE_CONFIG = {
       title: 'An identity people remember.',
       summary:
         'Logos, brand systems, posters and social media designs that make you look as good as you are.',
-      ctaLabel: 'See Brand →',
+      ctaLabel: 'See Brand ?',
       href: '/services#brand',
       tags: ['Identity Systems', 'Posters & Print', 'Social Design Kits'],
     },
@@ -105,7 +105,7 @@ export const SITE_CONFIG = {
       title: 'Creative that earns attention.',
       summary:
         'Social media ad creatives and AI product visuals designed to stop the scroll and sell the offer.',
-      ctaLabel: 'See Grow →',
+      ctaLabel: 'See Grow ?',
       href: '/services#grow',
       tags: ['Ad Creatives', 'AI Product Visuals'],
     },
@@ -166,6 +166,7 @@ export const SITE_CONFIG = {
     notAFit: [
       'You want the cheapest option.',
       'You want a template with your logo on it.',
+      'You want ten stakeholders approving every colour.',
     ],
   },
 
@@ -176,7 +177,7 @@ export const SITE_CONFIG = {
     },
     {
       q: 'How long does it take?',
-      a: 'Landing pages: 1–2 weeks. Business websites: 3–5 weeks. Apps and automation: scoped per project. You get a dated timeline before work starts.',
+      a: 'Landing pages: 1�2 weeks. Business websites: 3�5 weeks. Apps and automation: scoped per project. You get a dated timeline before work starts.',
     },
     {
       q: 'Who will I work with?',
