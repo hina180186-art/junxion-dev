@@ -3,6 +3,9 @@ import { ArrowUpRight } from 'lucide-react';
 import { Logo } from './Logo';
 import { getWhatsappUrl, SITE_CONFIG } from '../config/site';
 
+const FOOTER_LINK_CLASS =
+  'text-sm text-[#FAF8F3]/85 hover:text-[#D4B996] transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4B996] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0F0D]';
+
 export function Footer() {
   const whatsappUrl = getWhatsappUrl(
     `Hi Mohid, I'm interested in a project with ${SITE_CONFIG.studioName}.`
@@ -49,29 +52,29 @@ export function Footer() {
             <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#A3ABA7] mb-5">
               Pages
             </h3>
-            <ul className="space-y-3 text-sm text-[#FAF8F3]/90">
+            <ul className="space-y-3">
               <li>
-                <Link to="/" className="hover:text-[#D4B996] transition-colors">
+                <Link to="/" className={FOOTER_LINK_CLASS}>
                   Home
                 </Link>
               </li>
               <li>
-                <Link to="/work" className="hover:text-[#D4B996] transition-colors">
+                <Link to="/work" className={FOOTER_LINK_CLASS}>
                   Work
                 </Link>
               </li>
               <li>
-                <Link to="/services" className="hover:text-[#D4B996] transition-colors">
+                <Link to="/services" className={FOOTER_LINK_CLASS}>
                   Services
                 </Link>
               </li>
               <li>
-                <Link to="/studio" className="hover:text-[#D4B996] transition-colors">
+                <Link to="/studio" className={FOOTER_LINK_CLASS}>
                   Studio
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-[#D4B996] transition-colors">
+                <Link to="/contact" className={FOOTER_LINK_CLASS}>
                   Contact
                 </Link>
               </li>
@@ -83,34 +86,34 @@ export function Footer() {
             <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#A3ABA7] mb-5">
               Services
             </h3>
-            <ul className="space-y-3 text-sm text-[#A3ABA7]">
+            <ul className="space-y-3">
               <li>
-                <Link to="/services#build" className="hover:text-[#FAF8F3] transition-colors">
+                <Link to="/services#build" className={FOOTER_LINK_CLASS}>
                   Websites
                 </Link>
               </li>
               <li>
-                <Link to="/services#build" className="hover:text-[#FAF8F3] transition-colors">
+                <Link to="/services#build" className={FOOTER_LINK_CLASS}>
                   Apps
                 </Link>
               </li>
               <li>
-                <Link to="/services#build" className="hover:text-[#FAF8F3] transition-colors">
+                <Link to="/services#build" className={FOOTER_LINK_CLASS}>
                   Automation
                 </Link>
               </li>
               <li>
-                <Link to="/services#brand" className="hover:text-[#FAF8F3] transition-colors">
+                <Link to="/services#brand" className={FOOTER_LINK_CLASS}>
                   Branding
                 </Link>
               </li>
               <li>
-                <Link to="/services#brand" className="hover:text-[#FAF8F3] transition-colors">
+                <Link to="/services#brand" className={FOOTER_LINK_CLASS}>
                   Social Media &amp; Print Creatives
                 </Link>
               </li>
               <li>
-                <Link to="/services#grow" className="hover:text-[#FAF8F3] transition-colors">
+                <Link to="/services#grow" className={FOOTER_LINK_CLASS}>
                   Ad Creative &amp; AI Visuals
                 </Link>
               </li>
@@ -123,14 +126,14 @@ export function Footer() {
               <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#A3ABA7] mb-5">
                 Connect
               </h3>
-              <ul className="space-y-3 text-sm text-[#FAF8F3]/90">
+              <ul className="space-y-3">
                 {connectItems.map((item) => (
                   <li key={item.label}>
                     <a
                       href={item.href}
                       target={item.external ? '_blank' : undefined}
                       rel={item.external ? 'noreferrer' : undefined}
-                      className="inline-flex items-center gap-1.5 hover:text-[#D4B996] transition-colors"
+                      className={`inline-flex items-center gap-1.5 ${FOOTER_LINK_CLASS}`}
                     >
                       <span>{item.label}</span>
                       {item.external && <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />}
@@ -145,10 +148,10 @@ export function Footer() {
         <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono uppercase tracking-[0.16em] text-[#A3ABA7]">
           <p>© 2026 {SITE_CONFIG.studioName}</p>
           <div className="flex items-center gap-6">
-            <Link to="/privacy" className="hover:text-[#FAF8F3] transition-colors">
+            <Link to="/privacy" className={FOOTER_LINK_CLASS}>
               Privacy Policy
             </Link>
-            <Link to="/terms" className="hover:text-[#FAF8F3] transition-colors">
+            <Link to="/terms" className={FOOTER_LINK_CLASS}>
               Terms
             </Link>
           </div>

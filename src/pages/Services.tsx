@@ -3,7 +3,15 @@ import { ArrowRight, Check, Info } from 'lucide-react';
 import { FadeUp, SplitHeadline } from '../components/MotionPrimitives';
 import { SeoHead } from '../components/SeoHead';
 
-const BUILD_CARDS = [
+interface ServiceSubCard {
+  code: string;
+  title: string;
+  desc: string;
+  deliverables: string[];
+  note?: string;
+}
+
+const BUILD_CARDS: ServiceSubCard[] = [
   {
     code: '01',
     title: 'Websites',
@@ -44,11 +52,11 @@ const BUILD_CARDS = [
   },
 ];
 
-const BRAND_CARDS = [
+const BRAND_CARDS: ServiceSubCard[] = [
   {
     code: '01',
     title: 'Branding & Logo',
-    desc: 'Cohesive visual identities grounded in clean geometry, strict palette control, and enduring documentation.',
+    desc: 'A logo and a clear brand system you can use on your website, social media and print.',
     deliverables: [
       'Logo suite',
       'Colour and type system',
@@ -60,7 +68,7 @@ const BRAND_CARDS = [
   {
     code: '02',
     title: 'Social Media & Print Creatives',
-    desc: 'Cohesive campaign layouts built directly around your brand voice and visual hierarchy.',
+    desc: 'Posters, post and story designs that look like one brand, ready to publish.',
     note: 'Creative delivery only; no account management.',
     deliverables: [
       'Content direction',
@@ -71,14 +79,14 @@ const BRAND_CARDS = [
   },
 ];
 
-const GROW_CARDS = [
+const GROW_CARDS: ServiceSubCard[] = [
   {
     code: '01',
     title: 'Social Media Ad Creatives',
-    desc: 'Scroll-stopping ad creative visuals built to sharpen offer clarity and feed paid campaigns.',
+    desc: 'Ad designs and copy for Meta and Google, with variations so you can test what works.',
     deliverables: [
       'Static and video ad creatives for Meta and Google',
-      'Concepts and hook copy',
+      'Concepts and ad copy',
       'Multiple variations for testing',
       'Platform-ready sizes',
     ],
@@ -86,7 +94,7 @@ const GROW_CARDS = [
   {
     code: '02',
     title: 'AI Product Visuals',
-    desc: 'High-craft visual scenes tailored for digital commerce, social campaigns, and product launches.',
+    desc: 'Product and lifestyle images for your ads and store, without a photoshoot.',
     deliverables: [
       'AI-generated product shots',
       'Lifestyle scenes',
@@ -102,6 +110,53 @@ const QUOTE_STEPS = [
   { num: '03', text: 'You receive a written scope, timeline and fixed price.' },
   { num: '04', text: '50% starts the work.' },
 ];
+
+function SubgridServiceCard({
+  pillarLabel,
+  card,
+}: {
+  pillarLabel: string;
+  card: ServiceSubCard;
+}) {
+  return (
+    <div className="rounded-2xl bg-white border border-[#E6E0D4] p-7 sm:p-8 flex flex-col gap-5 md:row-span-5 md:grid md:grid-rows-subgrid md:gap-y-0 transition-all duration-200 hover:-translate-y-1 hover:border-[#B54D28]/40 hover:shadow-[0_18px_44px_-15px_rgba(22,21,19,0.08)]">
+      {/* Row 1: Eyebrow + Title */}
+      <div className="pb-2">
+        <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] block mb-3">
+          {pillarLabel} · {card.code}
+        </span>
+        <h3 className="font-sans text-2xl font-bold text-[#161513]">{card.title}</h3>
+      </div>
+
+      {/* Row 2: Description */}
+      <p className="text-sm sm:text-base text-[#66615A] leading-relaxed pb-6">{card.desc}</p>
+
+      {/* Row 3: Hairline Divider + Unified "You get" label */}
+      <div className="pt-5 border-t border-[#E6E0D4] pb-3">
+        <span className="font-mono text-xs tracking-[0.12em] text-[#B54D28] font-medium block">
+          You get
+        </span>
+      </div>
+
+      {/* Row 4: Deliverables List */}
+      <ul className="space-y-2.5 pb-4">
+        {card.deliverables.map((item) => (
+          <li key={item} className="flex items-start gap-2.5 text-sm text-[#161513]">
+            <Check className="w-4 h-4 text-[#B54D28] shrink-0 mt-0.5" strokeWidth={1.75} />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+
+      {/* Row 5: Optional Scope Note pinned consistently at the bottom row */}
+      <div>
+        {card.note ? (
+          <p className="pt-3 text-xs text-[#66615A] leading-relaxed">{card.note}</p>
+        ) : null}
+      </div>
+    </div>
+  );
+}
 
 export function Services() {
   return (
@@ -123,7 +178,9 @@ export function Services() {
 
             <SplitHeadline as="h1" immediate className="font-display-hero text-[#161513] mb-5">
               Three pillars. One person accountable for{' '}
-              <span className="font-serif italic font-normal text-[#B54D28]">all of them.</span>
+              <span className="font-serif italic font-normal text-[#B54D28] lg:whitespace-nowrap">
+                all of them.
+              </span>
             </SplitHeadline>
 
             <FadeUp immediate delay={0.1}>
@@ -155,7 +212,7 @@ export function Services() {
       {/* PILLAR 1 — BUILD (FLAGSHIP LARGEST BLOCK ON #F2EDE2) */}
       <section
         id="build"
-        className="scroll-mt-28 bg-[#F2EDE2] border-b border-[#E6E0D4] py-16 md:py-24"
+        className="scroll-mt-28 bg-[#F2EDE2] border-b border-[#E6E0D4] py-24 md:py-32"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -183,41 +240,9 @@ export function Services() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-6 gap-y-6 md:gap-y-0">
             {BUILD_CARDS.map((card) => (
-              <div
-                key={card.title}
-                className="rounded-2xl bg-white border border-[#E6E0D4] p-7 sm:p-8 flex flex-col justify-between gap-6"
-              >
-                <div>
-                  <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] block mb-3">
-                    BUILD · {card.code}
-                  </span>
-                  <h3 className="font-sans text-2xl font-bold text-[#161513] mb-2.5">
-                    {card.title}
-                  </h3>
-                  <p className="text-sm sm:text-base text-[#66615A] leading-relaxed mb-6">
-                    {card.desc}
-                  </p>
-                </div>
-
-                <div className="pt-5 border-t border-[#E6E0D4]">
-                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#B54D28] font-medium block mb-3">
-                    YOU GET
-                  </span>
-                  <ul className="space-y-2.5">
-                    {card.deliverables.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-sm text-[#161513]">
-                        <Check
-                          className="w-4 h-4 text-[#B54D28] shrink-0 mt-0.5"
-                          strokeWidth={1.75}
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+              <SubgridServiceCard key={card.title} pillarLabel="BUILD" card={card} />
             ))}
           </div>
         </div>
@@ -226,7 +251,7 @@ export function Services() {
       {/* PILLAR 2 — BRAND (#FAF8F3) */}
       <section
         id="brand"
-        className="scroll-mt-28 bg-[#FAF8F3] border-b border-[#E6E0D4] py-16 md:py-24"
+        className="scroll-mt-28 bg-[#FAF8F3] border-b border-[#E6E0D4] py-24 md:py-32"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -254,44 +279,9 @@ export function Services() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6 md:gap-y-0">
             {BRAND_CARDS.map((card) => (
-              <div
-                key={card.title}
-                className="rounded-2xl bg-white border border-[#E6E0D4] p-7 sm:p-8 flex flex-col justify-between gap-6"
-              >
-                <div>
-                  <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] block mb-3">
-                    BRAND · {card.code}
-                  </span>
-                  <h3 className="font-sans text-2xl font-bold text-[#161513] mb-2.5">
-                    {card.title}
-                  </h3>
-                  <p className="text-sm sm:text-base text-[#66615A] leading-relaxed">{card.desc}</p>
-                  {card.note && (
-                    <p className="mt-3 font-mono text-xs text-[#B54D28] font-medium">
-                      {card.note}
-                    </p>
-                  )}
-                </div>
-
-                <div className="pt-5 border-t border-[#E6E0D4]">
-                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#B54D28] font-medium block mb-3">
-                    INCLUDES
-                  </span>
-                  <ul className="space-y-2.5">
-                    {card.deliverables.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-sm text-[#161513]">
-                        <Check
-                          className="w-4 h-4 text-[#B54D28] shrink-0 mt-0.5"
-                          strokeWidth={1.75}
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+              <SubgridServiceCard key={card.title} pillarLabel="BRAND" card={card} />
             ))}
           </div>
         </div>
@@ -300,7 +290,7 @@ export function Services() {
       {/* PILLAR 3 — GROW (#F2EDE2) */}
       <section
         id="grow"
-        className="scroll-mt-28 bg-[#F2EDE2] border-b border-[#E6E0D4] py-16 md:py-24"
+        className="scroll-mt-28 bg-[#F2EDE2] border-b border-[#E6E0D4] py-24 md:py-32"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -328,39 +318,9 @@ export function Services() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-6 md:gap-y-0 mb-6">
             {GROW_CARDS.map((card) => (
-              <div
-                key={card.title}
-                className="rounded-2xl bg-white border border-[#E6E0D4] p-7 sm:p-8 flex flex-col justify-between gap-6"
-              >
-                <div>
-                  <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] block mb-3">
-                    GROW · {card.code}
-                  </span>
-                  <h3 className="font-sans text-2xl font-bold text-[#161513] mb-2.5">
-                    {card.title}
-                  </h3>
-                  <p className="text-sm sm:text-base text-[#66615A] leading-relaxed">{card.desc}</p>
-                </div>
-
-                <div className="pt-5 border-t border-[#E6E0D4]">
-                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#B54D28] font-medium block mb-3">
-                    INCLUDES
-                  </span>
-                  <ul className="space-y-2.5">
-                    {card.deliverables.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-sm text-[#161513]">
-                        <Check
-                          className="w-4 h-4 text-[#B54D28] shrink-0 mt-0.5"
-                          strokeWidth={1.75}
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+              <SubgridServiceCard key={card.title} pillarLabel="GROW" card={card} />
             ))}
           </div>
 
@@ -375,7 +335,7 @@ export function Services() {
       </section>
 
       {/* HOW QUOTES WORK (#FAF8F3 BAND CONTAINING SOLID #0B0F0D DARK CARD) */}
-      <section className="bg-[#FAF8F3] py-16 md:py-24 px-5 sm:px-8">
+      <section className="bg-[#FAF8F3] py-24 md:py-32 px-5 sm:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="rounded-3xl bg-[#0B0F0D] border border-white/10 text-[#FAF8F3] p-8 sm:p-12 lg:p-14">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 pb-8 border-b border-white/10">
@@ -385,7 +345,9 @@ export function Services() {
                 </span>
                 <SplitHeadline as="h2" className="font-section-h2 text-[#FAF8F3]">
                   Custom scope.{' '}
-                  <span className="font-serif italic font-normal text-[#D4B996]">Fixed quote.</span>
+                  <span className="font-serif italic font-normal text-[#D4B996] lg:whitespace-nowrap">
+                    Fixed quote.
+                  </span>
                 </SplitHeadline>
               </div>
 

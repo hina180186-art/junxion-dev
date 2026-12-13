@@ -252,7 +252,9 @@ export function Contact() {
 
             <SplitHeadline as="h1" immediate className="font-display-hero text-[#161513] mb-4">
               Tell me what you&apos;re{' '}
-              <span className="font-serif italic font-normal text-[#B54D28]">building.</span>
+              <span className="font-serif italic font-normal text-[#B54D28] lg:whitespace-nowrap">
+                building.
+              </span>
             </SplitHeadline>
 
             <FadeUp immediate delay={0.1}>

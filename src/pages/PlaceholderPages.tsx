@@ -69,7 +69,9 @@ export function NotFound() {
         </span>
         <h1 className="font-display-hero text-[#161513] mb-4">
           Route not{' '}
-          <span className="font-serif italic font-normal text-[#B54D28]">found.</span>
+          <span className="font-serif italic font-normal text-[#B54D28] lg:whitespace-nowrap">
+            found.
+          </span>
         </h1>
         <p className="font-body-fluid text-[#66615A] mb-8">
           The page you looked for doesn&apos;t exist or has moved cleanly onto our main architecture.

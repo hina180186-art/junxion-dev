@@ -48,7 +48,7 @@ export function Home() {
         />
 
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="max-w-4xl mx-auto text-center">
+          <div className="max-w-5xl mx-auto text-center">
             <FadeUp immediate>
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] mb-5">
                 FOUNDER-LED DIGITAL STUDIO · WEB / APPS / AI SYSTEMS
@@ -59,14 +59,14 @@ export function Home() {
               as="h1"
               immediate
               className="font-display-hero text-[#161513] mb-5"
-              lines={[
-                <span key="h-1">Websites and systems that</span>,
-                <span key="h-2">
-                  turn visitors into{' '}
-                  <span className="font-serif italic font-normal text-[#B54D28]">customers.</span>
-                </span>,
-              ]}
-            />
+            >
+              Websites and systems that
+              <br className="hidden lg:block" />{' '}
+              turn visitors into{' '}
+              <span className="font-serif italic font-normal text-[#B54D28] lg:whitespace-nowrap">
+                customers.
+              </span>
+            </SplitHeadline>
 
             <FadeUp immediate delay={0.1}>
               <p className="font-body-fluid text-[#66615A] max-w-2xl mx-auto mb-8">
@@ -151,8 +151,9 @@ export function Home() {
             01 // SELECTED WORK
           </span>
           <SplitHeadline as="h2" className="font-section-h2 text-[#161513] mb-3">
-            Four studio concepts.{' '}
-            <span className="font-serif italic font-normal text-[#B54D28]">
+            Four studio concepts.
+            <br className="hidden lg:block" />{' '}
+            <span className="font-serif italic font-normal text-[#B54D28] lg:whitespace-nowrap">
               Built like real projects.
             </span>
           </SplitHeadline>
@@ -287,8 +288,10 @@ export function Home() {
             </span>
             <SplitHeadline as="h2" className="font-section-h2 text-[#161513]">
               One studio.{' '}
-              <span className="font-serif italic font-normal text-[#B54D28]">Three ways</span> to
-              grow your business.
+              <span className="font-serif italic font-normal text-[#B54D28] lg:whitespace-nowrap">
+                Three ways
+              </span>{' '}
+              to grow your business.
             </SplitHeadline>
           </div>
 
@@ -384,7 +387,7 @@ export function Home() {
               </span>
               <SplitHeadline as="h2" className="font-section-h2 text-[#FAF8F3] mb-4">
                 Most websites look good and{' '}
-                <span className="font-serif italic font-normal text-[#D4B996]">
+                <span className="font-serif italic font-normal text-[#D4B996] lg:whitespace-nowrap">
                   sell nothing.
                 </span>
               </SplitHeadline>
@@ -432,7 +435,9 @@ export function Home() {
           </span>
           <SplitHeadline as="h2" className="font-section-h2 text-[#161513]">
             Four steps.{' '}
-            <span className="font-serif italic font-normal text-[#B54D28]">No surprises.</span>
+            <span className="font-serif italic font-normal text-[#B54D28] lg:whitespace-nowrap">
+              No surprises.
+            </span>
           </SplitHeadline>
         </div>
 
@@ -474,7 +479,7 @@ export function Home() {
               </span>
               <SplitHeadline as="h2" className="font-section-h2 text-[#161513] mb-4">
                 No account managers. Just the person{' '}
-                <span className="font-serif italic font-normal text-[#B54D28]">
+                <span className="font-serif italic font-normal text-[#B54D28] lg:whitespace-nowrap">
                   building your project.
                 </span>
               </SplitHeadline>
@@ -657,7 +662,7 @@ export function Home() {
             <div className="relative z-10 max-w-2xl mx-auto rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md p-8 sm:p-10">
               <SplitHeadline as="h2" className="font-section-h2 text-[#FAF8F3] mb-4">
                 Ready for a website that works{' '}
-                <span className="font-serif italic font-normal text-[#D4B996]">
+                <span className="font-serif italic font-normal text-[#D4B996] lg:whitespace-nowrap">
                   as hard as you do?
                 </span>
               </SplitHeadline>

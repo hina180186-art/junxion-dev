@@ -171,7 +171,7 @@ export function HeroShowcase() {
             </span>
           </div>
           <p className="text-xs text-[#66615A] leading-relaxed">
-            Bespoke React + TypeScript interface with zero template clutter.
+            Custom React + TypeScript interface with zero template clutter.
           </p>
         </div>
 
