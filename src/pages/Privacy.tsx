@@ -13,7 +13,7 @@ export function Privacy() {
     <div className="bg-[#FAF8F3] text-[#161513]">
       <SeoHead
         title="Privacy Policy — JUNXION DIGITAL STUDIO"
-        description="Privacy policy explaining how project enquiry details, Web3Forms submissions, Vercel hosting, and Google Fonts requests are handled on junxion.dev."
+        description="Privacy policy explaining how project enquiry details, Web3Forms submissions, Cloudflare Pages hosting, and Google Fonts requests are handled on junxion.dev."
       />
 
       <section className="relative bg-architectural-grid pt-14 pb-16 sm:pt-20 sm:pb-20 border-b border-[#E6E0D4]">
@@ -60,7 +60,7 @@ export function Privacy() {
             <p className="font-body-fluid text-[#66615A]">
               Contact form submissions are routed through Web3Forms and delivered to the JUNXION
               studio inbox solely for the purpose of reviewing and replying to your project enquiry.
-              This website is hosted on Vercel, which may maintain standard server and access logs
+              This website is hosted on Cloudflare Pages, which may maintain standard server and access logs
               (such as IP address, browser user agent, and request timestamps) required to operate
               and secure hosting delivery.
             </p>
