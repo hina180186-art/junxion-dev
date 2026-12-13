@@ -5,10 +5,13 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { Home } from './pages/Home';
 import { Portfolio } from './pages/Portfolio';
+import { CaseStudy } from './pages/CaseStudy';
 import { Services } from './pages/Services';
 import { Studio } from './pages/Studio';
 import { Contact } from './pages/Contact';
-import { CaseStudyPlaceholder, NotFound, PhaseTwoPlaceholder } from './pages/PlaceholderPages';
+import { Privacy } from './pages/Privacy';
+import { Terms } from './pages/Terms';
+import { NotFound } from './pages/PlaceholderPages';
 
 function ScrollToHash() {
   const { pathname, hash } = useLocation();
@@ -61,32 +64,14 @@ export function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/work" element={<Portfolio />} />
-              <Route path="/work/:slug" element={<CaseStudyPlaceholder />} />
+              <Route path="/work/:slug" element={<CaseStudy />} />
               <Route path="/services" element={<Services />} />
               <Route path="/studio" element={<Studio />} />
               <Route path="/about" element={<Navigate to="/studio" replace />} />
               <Route path="/portfolio" element={<Navigate to="/work" replace />} />
               <Route path="/contact" element={<Contact />} />
-              <Route
-                path="/privacy"
-                element={
-                  <PhaseTwoPlaceholder
-                    routeLabel="LEGAL // PRIVACY"
-                    title="Privacy Policy"
-                    description="Privacy policy covering project inquiries and client communications coming in Phase 2."
-                  />
-                }
-              />
-              <Route
-                path="/terms"
-                element={
-                  <PhaseTwoPlaceholder
-                    routeLabel="LEGAL // TERMS"
-                    title="Terms of Service"
-                    description="Scope terms, milestone schedules, and IP handover policy coming in Phase 2."
-                  />
-                }
-              />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route path="/terms" element={<Terms />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
