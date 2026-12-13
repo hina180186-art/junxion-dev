@@ -1,336 +1,694 @@
-﻿import { useState, FormEvent } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { MessageCircle, Copy, Check, CheckCircle2, MapPin } from 'lucide-react';
-import { SITE_CONFIG } from '../config/site';
-import { ContactGravityWell } from '../components/ContactGravityWell';
-import { RevealLine, EDITORIAL_EASE } from '../components/MotionPrimitives';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import {
+  AlertCircle,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  CheckCircle2,
+  Copy,
+  Mail,
+  MessageCircle,
+} from 'lucide-react';
+import { getWhatsappUrl, SITE_CONFIG } from '../config/site';
+import { FadeUp, SplitHeadline } from '../components/MotionPrimitives';
+import { SeoHead } from '../components/SeoHead';
 
-const SERVICE_PILLS = [
-  { label: 'Next.js Custom Build', timeline: '4–6 Working Days' },
-  { label: 'SteelKhata ERP & Automation', timeline: '10–18 Working Days' },
-  { label: 'AI Commercial Ads', timeline: '48 Hours' },
-  { label: 'Local SEO Audit & Strategy', timeline: '3–4 Working Days' },
+const SERVICE_OPTIONS = [
+  'Website',
+  'App / Web Platform',
+  'Automation & WhatsApp',
+  'Branding & Logo',
+  'Social Media & Print Creatives',
+  'Ad Creative',
+  'AI Product Visuals',
+  'Not sure yet',
 ] as const;
 
-const BUDGET_PILLS = [
-  '10K–15K PKR',
-  '15K–28K PKR',
-  '28K–45K PKR',
-  '45K–120K+ PKR',
+const BUDGET_OPTIONS = [
+  'Under $1,500',
+  '$1,500–$3,000',
+  '$3,000–$7,500',
+  '$7,500–$15,000',
+  '$15,000+',
+  'Not sure yet',
 ] as const;
+
+const TIMELINE_OPTIONS = [
+  'ASAP (under 2 weeks)',
+  '2–4 weeks',
+  '1–2 months',
+  'Flexible',
+] as const;
+
+const contactSchema = z.object({
+  services: z.array(z.string()).min(1, 'Select at least one service option.'),
+  budget: z.string().min(1, 'Select an estimated budget range.'),
+  timeline: z.string().min(1, 'Select a target timeline.'),
+  details: z
+    .string()
+    .trim()
+    .min(20, 'Please describe your business and goals in at least 20 characters.'),
+  name: z.string().trim().min(2, 'Please enter your name.'),
+  email: z.string().trim().email('Please enter a valid email address.'),
+  whatsapp: z.string().optional(),
+  botcheck: z.string().optional(),
+});
+
+type ContactFormValues = z.infer<typeof contactSchema>;
+
+function resolveServicesFromQuery(param: string | null): string[] {
+  const normalized = (param ?? '').trim().toLowerCase();
+  if (normalized === 'build') {
+    return ['Website', 'App / Web Platform', 'Automation & WhatsApp'];
+  }
+  if (normalized === 'brand') {
+    return ['Branding & Logo', 'Social Media & Print Creatives'];
+  }
+  if (normalized === 'grow') {
+    return ['Ad Creative', 'AI Product Visuals'];
+  }
+  return [];
+}
+
+function truncateDetails(text: string, maxLen = 600): string {
+  const trimmed = text.trim();
+  if (!trimmed) return '[Project goals & context]';
+  if (trimmed.length <= maxLen) return trimmed;
+  return `${trimmed.slice(0, maxLen).trimEnd()}...`;
+}
 
 export function Contact() {
   const [searchParams] = useSearchParams();
   const serviceParam = searchParams.get('service');
-  const estimateParam = searchParams.get('estimate');
-  const daysParam = searchParams.get('days');
-  const addonsParam = searchParams.get('addons');
 
-  const initialService =
-    serviceParam === 'ai-systems'
-      ? SERVICE_PILLS[1].label
-      : serviceParam === 'ai-ads-motion'
-      ? SERVICE_PILLS[2].label
-      : SERVICE_PILLS[0].label;
-
-  const initialBudget = (() => {
-    const est = Number(estimateParam);
-    if (!est) return BUDGET_PILLS[1];
-    if (est <= 15000) return BUDGET_PILLS[0];
-    if (est <= 28000) return BUDGET_PILLS[1];
-    if (est <= 45000) return BUDGET_PILLS[2];
-    return BUDGET_PILLS[3];
-  })();
-
-  const [selectedService, setSelectedService] = useState<string>(initialService);
-  const [budget, setBudget] = useState<string>(initialBudget);
-  const [businessName, setBusinessName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [city, setCity] = useState('');
-  const [notes, setNotes] = useState(
-    estimateParam
-      ? `Configured Scope: ~${Number(estimateParam).toLocaleString('en-PK')} PKR (${daysParam || '5'} Days)${
-          addonsParam ? ` | Add-ons: ${addonsParam}` : ''
-        }`
-      : ''
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>(
+    'idle'
   );
-  const [copied, setCopied] = useState(false);
-  const [locked, setLocked] = useState(false);
+  const [cooldownSeconds, setCooldownSeconds] = useState(0);
 
-  const matchedService =
-    SERVICE_PILLS.find((s) => s.label === selectedService) ?? SERVICE_PILLS[0];
-  const timelineDisplay = daysParam ? `${daysParam} Working Days` : matchedService.timeline;
+  const {
+    register,
+    handleSubmit,
+    watch,
+    setValue,
+    formState: { errors },
+  } = useForm<ContactFormValues>({
+    resolver: zodResolver(contactSchema),
+    defaultValues: {
+      services: resolveServicesFromQuery(serviceParam),
+      budget: '',
+      timeline: '',
+      details: '',
+      name: '',
+      email: '',
+      whatsapp: '',
+      botcheck: '',
+    },
+  });
 
-  const formattedBrief = `Assalam-o-Alaikum ${SITE_CONFIG.brandName}!
-PROJECT: ${selectedService}
-BUDGET RANGE: ${budget}${estimateParam ? ` (~${Number(estimateParam).toLocaleString('en-PK')} PKR)` : ''}
-TIMELINE: ${timelineDisplay}
-EST. SERVER OVERHEAD: 0 PKR
-CLIENT: ${businessName || 'Pakistani Brand Partner'} · ${city || 'Nationwide'}
-WHATSAPP: ${phone || 'Pending'}
-NOTES: ${notes || 'Ready to launch high-speed digital infrastructure.'}`;
+  useEffect(() => {
+    const prefilled = resolveServicesFromQuery(serviceParam);
+    if (prefilled.length > 0) {
+      setValue('services', prefilled, { shouldValidate: false });
+    }
+  }, [serviceParam, setValue]);
 
-  const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
-    formattedBrief
-  )}`;
+  useEffect(() => {
+    if (cooldownSeconds <= 0) return;
+    const timer = window.setInterval(() => {
+      setCooldownSeconds((prev) => (prev <= 1 ? 0 : prev - 1));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [cooldownSeconds]);
 
-  const copyBrief = () => {
-    navigator.clipboard.writeText(formattedBrief);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const selectedServices = watch('services');
+  const selectedBudget = watch('budget');
+  const selectedTimeline = watch('timeline');
+  const watchedDetails = watch('details');
+  const watchedName = watch('name');
+  const watchedEmail = watch('email');
+  const watchedWhatsapp = watch('whatsapp');
+
+  const toggleService = (service: string) => {
+    if (service === 'Not sure yet') {
+      const alreadyOnlyNotSure =
+        selectedServices.length === 1 && selectedServices[0] === 'Not sure yet';
+      setValue('services', alreadyOnlyNotSure ? [] : ['Not sure yet'], { shouldValidate: true });
+      return;
+    }
+
+    const withoutNotSure = selectedServices.filter((s) => s !== 'Not sure yet');
+    const exists = withoutNotSure.includes(service);
+    const updated = exists
+      ? withoutNotSure.filter((s) => s !== service)
+      : [...withoutNotSure, service];
+
+    setValue('services', updated, { shouldValidate: true });
   };
 
-  const handleLock = (e: FormEvent) => {
-    e.preventDefault();
-    setLocked(true);
+  const handleCopyEmail = async () => {
+    if (!SITE_CONFIG.email.trim()) return;
+    try {
+      await navigator.clipboard.writeText(SITE_CONFIG.email.trim());
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2400);
+    } catch {
+      setCopiedEmail(false);
+    }
+  };
+
+  const liveBriefText = [
+    `Hi Mohid, I'm interested in a project with JUNXION.`,
+    `Name: ${watchedName.trim() || '[Your Name]'}`,
+    `Email: ${watchedEmail.trim() || '[Your Email]'}`,
+    `WhatsApp: ${watchedWhatsapp?.trim() || 'Not provided'}`,
+    `Services: ${selectedServices.length > 0 ? selectedServices.join(', ') : '[Select services]'}`,
+    `Budget: ${selectedBudget || '[Select budget range]'}`,
+    `Timeline: ${selectedTimeline || '[Select timeline]'}`,
+    `Details: ${truncateDetails(watchedDetails, 600)}`,
+  ].join('\n');
+
+  const directWhatsappHref = getWhatsappUrl(
+    `Hi Mohid, I'm interested in a project with JUNXION. Here's what I need: `
+  );
+  const briefWhatsappHref = getWhatsappUrl(liveBriefText);
+  const mailtoHref = SITE_CONFIG.email.trim()
+    ? `mailto:${SITE_CONFIG.email.trim()}?subject=${encodeURIComponent(
+        `JUNXION Project Brief from ${watchedName.trim() || 'Prospective Client'}`
+      )}&body=${encodeURIComponent(liveBriefText)}`
+    : null;
+
+  const onSubmit = async (data: ContactFormValues) => {
+    if (cooldownSeconds > 0) return;
+
+    // Quietly bail out if honeypot is populated
+    if (data.botcheck && data.botcheck.trim().length > 0) {
+      return;
+    }
+
+    const accessKey = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined)?.trim();
+    if (!accessKey || accessKey === 'your_web3forms_access_key_here') {
+      setSubmitStatus('error');
+      return;
+    }
+
+    setSubmitStatus('submitting');
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `New JUNXION enquiry from ${data.name.trim()}`,
+          from_name: 'JUNXION Website',
+          name: data.name.trim(),
+          email: data.email.trim(),
+          whatsapp: data.whatsapp?.trim() || 'Not provided',
+          services: data.services.join(', '),
+          budget: data.budget,
+          timeline: data.timeline,
+          message: data.details.trim(),
+          botcheck: data.botcheck ?? '',
+        }),
+      });
+
+      const result = (await response.json()) as { success?: boolean };
+      if (!response.ok || result.success !== true) {
+        throw new Error('Submission rejected');
+      }
+
+      setSubmitStatus('success');
+      setCooldownSeconds(10);
+    } catch {
+      setSubmitStatus('error');
+    }
   };
 
   return (
-    <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-8 pb-20">
-      {/* Editorial Header Flanked by Floating 3D Tech Spheres */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
-        <div className="lg:col-span-7">
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#C6865A] block mb-3">
-            05 // BRIEF ESTIMATOR
-          </span>
-          <h1 className="font-display uppercase text-5xl sm:text-7xl lg:text-[5.25rem] leading-[0.94] text-[#F5F0E8] mb-5">
-            <RevealLine>LET’S BUILD SOMETHING</RevealLine>
-            <RevealLine delay={0.08}>
-              <span className="text-[#D95D39]">EXTRAORDINARY.</span>
-            </RevealLine>
-          </h1>
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.16, ease: EDITORIAL_EASE }}
-            className="text-base sm:text-lg text-[#B8AEA2] max-w-xl leading-relaxed"
-          >
-            Select your architecture, PKR range, and city below to generate an instant executive brief for direct WhatsApp dispatch.
-          </motion.p>
-        </div>
+    <div className="bg-[#FAF8F3] text-[#161513]">
+      <SeoHead
+        title="Contact — Tell Me What You're Building | JUNXION DIGITAL STUDIO"
+        description="Answer four quick questions and hear back directly from Mohid within 24 hours with honest next steps for your project."
+      />
 
-        <div className="lg:col-span-5 smoked-glass w-full h-[340px] sm:h-[380px] rounded-3xl overflow-hidden">
-          <ContactGravityWell />
-        </div>
-      </div>
-
-      {/* Split Interactive Estimator & Elevated Glass Brief Preview */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
-        {/* Left Column: 01 / BUILD YOUR PROJECT BRIEF */}
-        <form
-          onSubmit={handleLock}
-          className="lg:col-span-7 smoked-glass rounded-[30px] p-7 sm:p-10 space-y-7"
-        >
-          <div className="pb-4 border-b border-[#F5EFE6]/12 flex items-center justify-between">
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#C6865A]">
-              01 / BUILD YOUR PROJECT BRIEF
-            </span>
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8FB996]">
-              &lt; 30 MIN REPLY
-            </span>
-          </div>
-
-          <div>
-            <label className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#F5F0E8] block mb-3">
-              Select Service Scope
-            </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {SERVICE_PILLS.map((pill) => {
-                const active = selectedService === pill.label;
-                return (
-                  <button
-                    key={pill.label}
-                    type="button"
-                    onClick={() => setSelectedService(pill.label)}
-                    data-cursor="SELECT"
-                    className={`p-3.5 rounded-2xl text-left text-xs font-medium border transition-all ${
-                      active
-                        ? 'bg-[#D95D39] text-[#F5F0E8] border-[#D95D39] shadow-[0_8px_20px_rgba(217,93,57,0.3)]'
-                        : 'bg-[#0D0B0A]/65 text-[#F5F0E8]/85 border-[#F5EFE6]/12 hover:border-[#C6865A]/50'
-                    }`}
-                  >
-                    {pill.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div>
-            <label className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#F5F0E8] block mb-3">
-              Budget Range (PKR)
-            </label>
-            <div className="flex flex-wrap gap-2">
-              {BUDGET_PILLS.map((b) => {
-                const active = budget === b;
-                return (
-                  <button
-                    key={b}
-                    type="button"
-                    onClick={() => setBudget(b)}
-                    data-cursor="SELECT"
-                    className={`px-4 py-2 rounded-full font-mono text-[11px] uppercase tracking-[0.08em] border transition-all ${
-                      active
-                        ? 'bg-[#C6865A]/25 text-[#F5F0E8] border-[#C6865A] font-semibold'
-                        : 'bg-[#0D0B0A]/65 text-[#B8AEA2] border-[#F5EFE6]/12 hover:text-[#F5F0E8]'
-                    }`}
-                  >
-                    {b}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#B8AEA2] block mb-1.5">
-                Name / Business Name *
-              </label>
-              <input
-                required
-                value={businessName}
-                onChange={(e) => setBusinessName(e.target.value)}
-                placeholder="e.g. Bilal · SteelWorks"
-                className="w-full px-4 py-3 rounded-xl bg-[#0D0B0A]/75 border border-[#F5EFE6]/15 text-sm text-[#F5F0E8] placeholder:text-[#B8AEA2]/45 focus:outline-none focus:border-[#C6865A] transition-colors"
-              />
-            </div>
-
-            <div>
-              <label className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#B8AEA2] block mb-1.5">
-                Phone / WhatsApp *
-              </label>
-              <input
-                required
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="0300-XXXXXXX"
-                className="w-full px-4 py-3 rounded-xl bg-[#0D0B0A]/75 border border-[#F5EFE6]/15 text-sm text-[#F5F0E8] placeholder:text-[#B8AEA2]/45 focus:outline-none focus:border-[#C6865A] transition-colors"
-              />
-            </div>
-
-            <div>
-              <label className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#B8AEA2] block mb-1.5">
-                City *
-              </label>
-              <input
-                required
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-                placeholder="Lahore, Gujranwala..."
-                className="w-full px-4 py-3 rounded-xl bg-[#0D0B0A]/75 border border-[#F5EFE6]/15 text-sm text-[#F5F0E8] placeholder:text-[#B8AEA2]/45 focus:outline-none focus:border-[#C6865A] transition-colors"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#B8AEA2] block mb-1.5">
-              Project Notes / Links
-            </label>
-            <textarea
-              rows={2}
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              placeholder="Share target launch date, pages needed, or reference URLs..."
-              className="w-full px-4 py-3 rounded-xl bg-[#0D0B0A]/75 border border-[#F5EFE6]/15 text-sm text-[#F5F0E8] placeholder:text-[#B8AEA2]/45 focus:outline-none focus:border-[#C6865A] transition-colors"
-            />
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            <button
-              type="submit"
-              data-cursor="LOCK"
-              className="px-6 py-3.5 rounded-full bg-[#1C1613] border border-[#C6865A]/45 text-[#F5F0E8] text-xs font-mono uppercase tracking-[0.12em] font-semibold hover:bg-[#C6865A]/25 transition-colors"
-            >
-              Lock Brief Summary
-            </button>
-            {locked && (
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#8FB996]">
-                <CheckCircle2 className="w-4 h-4" /> Brief locked — ready to dispatch
+      {/* HERO (#FAF8F3) */}
+      <section className="relative bg-architectural-grid pt-12 pb-12 sm:pt-16 sm:pb-14 border-b border-[#E6E0D4]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="max-w-3xl">
+            <FadeUp immediate>
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] block mb-4">
+                CONTACT
               </span>
-            )}
+            </FadeUp>
+
+            <SplitHeadline as="h1" immediate className="font-display-hero text-[#161513] mb-4">
+              Tell me what you&apos;re{' '}
+              <span className="font-serif italic font-normal text-[#B54D28]">building.</span>
+            </SplitHeadline>
+
+            <FadeUp immediate delay={0.1}>
+              <p className="font-body-fluid text-[#66615A] max-w-2xl">
+                Answer four questions. You&apos;ll hear back within 24 hours with honest next steps,
+                even if that means I&apos;m not the right fit.
+              </p>
+            </FadeUp>
           </div>
-        </form>
+        </div>
+      </section>
 
-        {/* Right Column: Elevated Accent Glass LIVE ESTIMATED BRIEF PREVIEW */}
-        <div className="lg:col-span-5">
-          <div className="accent-glass rounded-[30px] p-7 sm:p-9 sticky top-28">
-            <div className="flex items-center justify-between gap-2 pb-4 mb-6 border-b border-[#F5EFE6]/15">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#C6865A] font-semibold">
-                LIVE ESTIMATED BRIEF PREVIEW
-              </span>
-              <button
-                type="button"
-                onClick={copyBrief}
-                data-cursor="COPY"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0D0B0A]/70 border border-[#C6865A]/35 text-[#F5F0E8] font-mono text-[10px] uppercase tracking-[0.1em] hover:bg-[#D95D39] transition-colors"
-              >
-                {copied ? <Check className="w-3.5 h-3.5 text-[#8FB996]" /> : <Copy className="w-3.5 h-3.5 text-[#C6865A]" />}
-                {copied ? 'Copied' : 'Copy Brief'}
-              </button>
-            </div>
+      {/* RESPONSIVE SPLIT LAYOUT (Form FIRST on < 768px mobile, Right on >= 768px desktop) */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* DIRECT CONTACT DARK CARD: Second on Mobile, Left on Desktop */}
+          <aside className="order-2 md:order-1 md:col-span-5">
+            <div className="rounded-2xl bg-[#0B0F0D] border border-white/10 text-[#FAF8F3] p-7 sm:p-8 space-y-6">
+              <div>
+                <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#D4B996] block mb-3">
+                  DIRECT FOUNDER LINE
+                </span>
+                <h2 className="font-sans text-2xl sm:text-3xl font-bold text-[#FAF8F3] mb-3">
+                  Prefer to talk now?
+                </h2>
+                <p className="text-sm sm:text-base text-[#A3ABA7] leading-relaxed mb-6">
+                  Message me on WhatsApp. Tell me what you need in one sentence and I&apos;ll reply
+                  with next steps.
+                </p>
 
-            <div className="space-y-3.5 mb-7">
-              {[
-                { label: 'PROJECT', val: selectedService },
-                { label: 'BUDGET RANGE', val: budget },
-                { label: 'TIMELINE', val: timelineDisplay },
-                { label: 'EST. SERVER OVERHEAD', val: '0 PKR', highlight: true },
-                {
-                  label: 'CLIENT',
-                  val: `${businessName || 'Pending Input'}${city ? ` · ${city}` : ''}`,
-                },
-              ].map((row) => (
-                <div
-                  key={row.label}
-                  className="flex items-baseline justify-between gap-4 pb-2.5 border-b border-[#F5EFE6]/12"
-                >
-                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#B8AEA2]">
-                    {row.label}
+                {directWhatsappHref && (
+                  <a
+                    href={directWhatsappHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4" strokeWidth={1.75} />
+                    <span>Message on WhatsApp ↗</span>
+                  </a>
+                )}
+              </div>
+
+              {SITE_CONFIG.email.trim() && (
+                <div className="pt-5 border-t border-white/10">
+                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#A3ABA7] block mb-2.5">
+                    EMAIL DIRECTLY
                   </span>
-                  <span
-                    className={`font-mono text-xs font-semibold text-right ${
-                      row.highlight ? 'text-[#8FB996]' : 'text-[#F5F0E8]'
-                    }`}
-                  >
-                    {row.val}
+                  <div className="rounded-xl bg-[#141917] border border-white/10 px-4 py-3 flex items-center justify-between gap-3">
+                    <a
+                      href={`mailto:${SITE_CONFIG.email.trim()}`}
+                      className="inline-flex items-center gap-2 text-sm font-medium text-[#FAF8F3] hover:text-[#D4B996] transition-colors truncate"
+                    >
+                      <Mail className="w-4 h-4 text-[#D4B996] shrink-0" strokeWidth={1.5} />
+                      <span className="truncate">{SITE_CONFIG.email.trim()}</span>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 font-mono text-xs text-[#FAF8F3] shrink-0 transition-colors"
+                    >
+                      {copiedEmail ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-[#D4B996]" strokeWidth={1.75} />
+                          <span className="text-[#D4B996]">Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              <p className="pt-4 border-t border-white/10 font-mono text-xs text-[#A3ABA7] leading-relaxed">
+                Based in Pakistan. Working with clients across time zones.
+              </p>
+            </div>
+          </aside>
+
+          {/* SMART BRIEF FORM: First on Mobile, Right on Desktop */}
+          <div className="order-1 md:order-2 md:col-span-7">
+            <form
+              noValidate
+              onSubmit={handleSubmit(onSubmit)}
+              className="rounded-2xl bg-white border border-[#E6E0D4] p-6 sm:p-9 space-y-7 shadow-[0_20px_50px_-15px_rgba(22,21,19,0.06)]"
+            >
+              {/* Hidden honeypot */}
+              <input
+                type="text"
+                {...register('botcheck')}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
+
+              {/* 1. SERVICE (MULTI-SELECT, REQUIRED) */}
+              <div>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#161513] font-medium">
+                    1. Service (Select one or more) *
+                  </span>
+                  <span className="font-mono text-xs text-[#66615A]">
+                    {selectedServices.length} selected
                   </span>
                 </div>
-              ))}
-            </div>
 
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              data-cursor="WHATSAPP ↗"
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-[#D95D39] hover:bg-[#C6865A] text-[#F5F0E8] font-mono text-xs uppercase tracking-[0.12em] font-semibold transition-colors shadow-[0_12px_28px_rgba(217,93,57,0.3)]"
-            >
-              <MessageCircle className="w-4 h-4" /> SEND INSTANT WHATSAPP BRIEF
-            </a>
+                <div
+                  role="group"
+                  aria-label="Service selection"
+                  aria-invalid={Boolean(errors.services)}
+                  className="flex flex-wrap gap-2"
+                >
+                  {SERVICE_OPTIONS.map((service) => {
+                    const active = selectedServices.includes(service);
+                    return (
+                      <button
+                        key={service}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => toggleService(service)}
+                        className={`px-4 py-2.5 min-h-[44px] rounded-full text-xs sm:text-sm font-medium border transition-colors ${
+                          active
+                            ? 'bg-[#B54D28] border-[#B54D28] text-[#FAF8F3]'
+                            : 'bg-[#FAF8F3] border-[#E6E0D4] text-[#161513] hover:border-[#B54D28]'
+                        }`}
+                      >
+                        {service}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {errors.services && (
+                  <p role="alert" className="mt-2 text-xs font-medium text-[#C81E1E]">
+                    {errors.services.message}
+                  </p>
+                )}
+              </div>
+
+              {/* 2. BUDGET RANGE (SINGLE-SELECT, REQUIRED) */}
+              <div>
+                <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#161513] font-medium block mb-3">
+                  2. Budget Range *
+                </span>
+
+                <div
+                  role="radiogroup"
+                  aria-label="Budget range"
+                  aria-invalid={Boolean(errors.budget)}
+                  className="flex flex-wrap gap-2"
+                >
+                  {BUDGET_OPTIONS.map((budget) => {
+                    const active = selectedBudget === budget;
+                    return (
+                      <button
+                        key={budget}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        onClick={() => setValue('budget', budget, { shouldValidate: true })}
+                        className={`px-4 py-2.5 min-h-[44px] rounded-full text-xs sm:text-sm font-medium border transition-colors ${
+                          active
+                            ? 'bg-[#0B0F0D] border-[#0B0F0D] text-[#FAF8F3]'
+                            : 'bg-[#FAF8F3] border-[#E6E0D4] text-[#161513] hover:border-[#161513]'
+                        }`}
+                      >
+                        {budget}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {selectedBudget === 'Under $1,500' && (
+                  <p className="mt-3 rounded-xl bg-[#F2EDE2] border border-[#E6E0D4] px-4 py-3 text-xs sm:text-sm text-[#161513] leading-relaxed">
+                    Projects usually start above this range. Tell me what&apos;s essential and
+                    I&apos;ll tell you honestly what&apos;s possible.
+                  </p>
+                )}
+
+                {errors.budget && (
+                  <p role="alert" className="mt-2 text-xs font-medium text-[#C81E1E]">
+                    {errors.budget.message}
+                  </p>
+                )}
+              </div>
+
+              {/* 3. TIMELINE (SINGLE-SELECT, REQUIRED) */}
+              <div>
+                <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#161513] font-medium block mb-3">
+                  3. Timeline *
+                </span>
+
+                <div
+                  role="radiogroup"
+                  aria-label="Timeline"
+                  aria-invalid={Boolean(errors.timeline)}
+                  className="flex flex-wrap gap-2"
+                >
+                  {TIMELINE_OPTIONS.map((option) => {
+                    const active = selectedTimeline === option;
+                    return (
+                      <button
+                        key={option}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        onClick={() => setValue('timeline', option, { shouldValidate: true })}
+                        className={`px-4 py-2.5 min-h-[44px] rounded-full text-xs sm:text-sm font-medium border transition-colors ${
+                          active
+                            ? 'bg-[#0B0F0D] border-[#0B0F0D] text-[#FAF8F3]'
+                            : 'bg-[#FAF8F3] border-[#E6E0D4] text-[#161513] hover:border-[#161513]'
+                        }`}
+                      >
+                        {option}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {errors.timeline && (
+                  <p role="alert" className="mt-2 text-xs font-medium text-[#C81E1E]">
+                    {errors.timeline.message}
+                  </p>
+                )}
+              </div>
+
+              {/* 4. PROJECT DETAILS (REQUIRED MIN 20 CHARS) */}
+              <div>
+                <label
+                  htmlFor="project-details"
+                  className="font-mono text-xs uppercase tracking-[0.16em] text-[#161513] font-medium block mb-2.5"
+                >
+                  4. Project Details *
+                </label>
+                <textarea
+                  id="project-details"
+                  rows={4}
+                  aria-invalid={Boolean(errors.details)}
+                  {...register('details')}
+                  placeholder="What does your business do, and what should this project achieve? Add a link to your current site if you have one."
+                  className="w-full rounded-xl bg-[#FAF8F3] border border-[#E6E0D4] px-4 py-3 text-sm sm:text-base text-[#161513] placeholder:text-[#66615A]/70 focus:border-[#B54D28]"
+                />
+                {errors.details && (
+                  <p role="alert" className="mt-2 text-xs font-medium text-[#C81E1E]">
+                    {errors.details.message}
+                  </p>
+                )}
+              </div>
+
+              {/* 5. CONTACT INFO */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label
+                    htmlFor="contact-name"
+                    className="font-mono text-xs uppercase tracking-[0.14em] text-[#161513] font-medium block mb-2"
+                  >
+                    Name *
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    autoComplete="name"
+                    aria-invalid={Boolean(errors.name)}
+                    {...register('name')}
+                    placeholder="Your name"
+                    className="w-full min-h-[44px] rounded-xl bg-[#FAF8F3] border border-[#E6E0D4] px-4 py-2.5 text-sm text-[#161513]"
+                  />
+                  {errors.name && (
+                    <p role="alert" className="mt-1.5 text-xs font-medium text-[#C81E1E]">
+                      {errors.name.message}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="font-mono text-xs uppercase tracking-[0.14em] text-[#161513] font-medium block mb-2"
+                  >
+                    Email *
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    autoComplete="email"
+                    aria-invalid={Boolean(errors.email)}
+                    {...register('email')}
+                    placeholder="you@company.com"
+                    className="w-full min-h-[44px] rounded-xl bg-[#FAF8F3] border border-[#E6E0D4] px-4 py-2.5 text-sm text-[#161513]"
+                  />
+                  {errors.email && (
+                    <p role="alert" className="mt-1.5 text-xs font-medium text-[#C81E1E]">
+                      {errors.email.message}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-whatsapp"
+                    className="font-mono text-xs uppercase tracking-[0.14em] text-[#161513] font-medium block mb-2"
+                  >
+                    WhatsApp (optional)
+                  </label>
+                  <input
+                    id="contact-whatsapp"
+                    type="tel"
+                    autoComplete="tel"
+                    {...register('whatsapp')}
+                    placeholder="+92 300 ..."
+                    className="w-full min-h-[44px] rounded-xl bg-[#FAF8F3] border border-[#E6E0D4] px-4 py-2.5 text-sm text-[#161513]"
+                  />
+                </div>
+              </div>
+
+              {/* LIVE BRIEF SUMMARY BOX */}
+              <div className="rounded-xl bg-[#FAF8F3] border border-[#E6E0D4] p-4">
+                <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#66615A] block mb-2">
+                  LIVE BRIEF SUMMARY
+                </span>
+                <pre className="font-mono text-xs leading-relaxed text-[#161513] whitespace-pre-wrap break-words">
+                  {liveBriefText}
+                </pre>
+              </div>
+
+              {/* ARIA-LIVE SUBMISSION STATUS REGION */}
+              <div aria-live="polite">
+                {submitStatus === 'success' && (
+                  <div className="rounded-xl bg-[#F2EDE2] border border-[#E6E0D4] p-4 flex items-start gap-3 text-sm text-[#161513]">
+                    <CheckCircle2
+                      className="w-5 h-5 text-[#123C2D] shrink-0 mt-0.5"
+                      strokeWidth={1.75}
+                    />
+                    <div>
+                      <p className="font-semibold">
+                        Received. I&apos;ll reply within 24 hours with next steps.
+                      </p>
+                      {cooldownSeconds > 0 && (
+                        <p className="font-mono text-xs text-[#66615A] mt-1">
+                          Another submission enabled in {cooldownSeconds}s.
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {submitStatus === 'error' && (
+                  <div className="rounded-xl bg-[#F2EDE2] border border-[#C81E1E]/35 p-4 space-y-3 text-sm text-[#161513]">
+                    <div className="flex items-start gap-2.5">
+                      <AlertCircle
+                        className="w-5 h-5 text-[#C81E1E] shrink-0 mt-0.5"
+                        strokeWidth={1.75}
+                      />
+                      <p className="font-medium">
+                        Couldn&apos;t send that. Please message me on WhatsApp or email instead.
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2.5">
+                      {briefWhatsappHref && (
+                        <a
+                          href={briefWhatsappHref}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-full bg-[#B54D28] text-[#FAF8F3] text-xs font-semibold"
+                        >
+                          <span>Open WhatsApp Brief ↗</span>
+                        </a>
+                      )}
+                      {mailtoHref && (
+                        <a
+                          href={mailtoHref}
+                          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-full bg-white border border-[#E6E0D4] text-[#161513] text-xs font-semibold"
+                        >
+                          <span>Email Brief</span>
+                        </a>
+                      )}
+                      {SITE_CONFIG.email.trim() && (
+                        <button
+                          type="button"
+                          onClick={handleCopyEmail}
+                          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-full bg-white border border-[#E6E0D4] text-[#161513] text-xs font-semibold"
+                        >
+                          <span>{copiedEmail ? 'Email Copied' : 'Copy Email'}</span>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* SUBMIT & SECONDARY WHATSAPP BRIEF ACTIONS */}
+              <div className="flex flex-col sm:flex-row gap-3">
+                <button
+                  type="submit"
+                  disabled={submitStatus === 'submitting' || cooldownSeconds > 0}
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] disabled:opacity-60 disabled:cursor-not-allowed text-[#FAF8F3] text-base font-semibold transition-colors"
+                >
+                  <span>
+                    {submitStatus === 'submitting'
+                      ? 'Sending Brief...'
+                      : cooldownSeconds > 0
+                      ? `Sent (${cooldownSeconds}s)`
+                      : 'Send Project Details'}
+                  </span>
+                  {submitStatus !== 'submitting' && cooldownSeconds === 0 && (
+                    <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
+                  )}
+                </button>
+
+                {briefWhatsappHref && (
+                  <a
+                    href={briefWhatsappHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-[#FAF8F3] hover:bg-[#F2EDE2] border border-[#E6E0D4] text-[#161513] text-base font-semibold transition-colors"
+                  >
+                    <span>Send Brief via WhatsApp</span>
+                    <ArrowUpRight className="w-4 h-4 text-[#B54D28]" strokeWidth={1.75} />
+                  </a>
+                )}
+              </div>
+
+              <p className="font-mono text-xs text-[#66615A]">
+                Your details stay private. No newsletters.
+              </p>
+            </form>
           </div>
         </div>
-      </div>
-
-      {/* Nationwide Studio Presence Bar */}
-      <div className="smoked-glass rounded-[26px] overflow-hidden">
-        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#F5EFE6]/12">
-          {SITE_CONFIG.presenceCities.map((item) => (
-            <div key={item.city} className="p-5 sm:p-6 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <MapPin className="w-3.5 h-3.5 text-[#C6865A]" />
-                <span className="font-mono text-xs uppercase tracking-[0.12em] text-[#F5F0E8] font-medium">
-                  {item.city}
-                </span>
-              </div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8FB996]">
-                {item.status}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
+      </section>
     </div>
   );
 }

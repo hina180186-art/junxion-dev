@@ -1,99 +1,76 @@
-import { ReactNode, useEffect, useRef, useState } from 'react';
-import { motion, useInView, useMotionValue, useSpring } from 'framer-motion';
+import { ReactNode, RefObject, useSyncExternalStore } from 'react';
+import { motion, useReducedMotion, useScroll } from 'framer-motion';
 
-export const EDITORIAL_SPRING = {
-  type: 'spring' as const,
-  stiffness: 260,
-  damping: 24,
-};
+export const JUNXION_EASE = [0.22, 1, 0.36, 1] as const;
 
-export const EDITORIAL_EASE = [0.16, 1, 0.3, 1] as const;
+function subscribeFinePointer(onStoreChange: () => void) {
+  const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
+  mq.addEventListener('change', onStoreChange);
+  window.addEventListener('resize', onStoreChange, { passive: true });
+  return () => {
+    mq.removeEventListener('change', onStoreChange);
+    window.removeEventListener('resize', onStoreChange);
+  };
+}
+
+function getFinePointerSnapshot(): boolean {
+  return (
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches && window.innerWidth >= 1024
+  );
+}
+
+function getFinePointerServerSnapshot(): boolean {
+  return false;
+}
 
 /**
- * Masked line-by-line text reveal (overflow-hidden + y: 100% -> 0%)
+ * Enables desktop-only cursor tilt only on fine-pointer viewports >= 1024px.
+ * Automatically disabled on touch screens (< 1024px) and under prefers-reduced-motion.
  */
-export function RevealLine({
+export function useDesktopFinePointer(): boolean {
+  const prefersReduced = useReducedMotion();
+  const fineWide = useSyncExternalStore(
+    subscribeFinePointer,
+    getFinePointerSnapshot,
+    getFinePointerServerSnapshot
+  );
+  return !prefersReduced && fineWide;
+}
+
+/**
+ * Lightweight Framer Motion elevation reveal safe on mobile and desktop.
+ */
+export function FadeUp({
   children,
   delay = 0,
+  immediate = false,
   className = '',
-  inView = false,
 }: {
   children: ReactNode;
   delay?: number;
+  immediate?: boolean;
   className?: string;
-  inView?: boolean;
 }) {
-  if (inView) {
+  if (immediate) {
     return (
-      <span className={`block overflow-hidden pb-2 -mb-2 ${className}`}>
-        <motion.span
-          className="block"
-          initial={{ y: '105%', opacity: 0 }}
-          whileInView={{ y: '0%', opacity: 1 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.72, delay, ease: EDITORIAL_EASE }}
-        >
-          {children}
-        </motion.span>
-      </span>
+      <motion.div
+        initial={{ opacity: 0.94, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, delay, ease: JUNXION_EASE }}
+        className={className}
+      >
+        {children}
+      </motion.div>
     );
   }
 
   return (
-    <span className={`block overflow-hidden pb-2 -mb-2 ${className}`}>
-      <motion.span
-        className="block"
-        initial={{ y: '105%', opacity: 0 }}
-        animate={{ y: '0%', opacity: 1 }}
-        transition={{ duration: 0.75, delay, ease: EDITORIAL_EASE }}
-      >
-        {children}
-      </motion.span>
-    </span>
-  );
-}
-
-/**
- * Subtle magnetic hover wrapper for links and buttons
- */
-export function Magnetic({
-  children,
-  strength = 0.22,
-  className = '',
-}: {
-  children: ReactNode;
-  strength?: number;
-  className?: string;
-}) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-
-  const springX = useSpring(x, { stiffness: 260, damping: 20 });
-  const springY = useSpring(y, { stiffness: 260, damping: 20 });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const el = ref.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    x.set((e.clientX - cx) * strength);
-    y.set((e.clientY - cy) * strength);
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  return (
     <motion.div
-      ref={ref}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{ x: springX, y: springY }}
-      className={`inline-block ${className}`}
+      initial={{ opacity: 0.92, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: 0.42, delay, ease: JUNXION_EASE }}
+      className={className}
     >
       {children}
     </motion.div>
@@ -101,52 +78,73 @@ export function Magnetic({
 }
 
 /**
- * Animated count-up number triggered once on scroll into view
+ * Masked editorial headline reveal padded cleanly (`pt-1 pb-3`) so tall Fraunces italic
+ * ascenders and descenders never clip.
  */
-export function CountUpMetric({
-  target,
-  prefix = '',
-  suffix = '',
-  durationMs = 1100,
+export function SplitHeadline({
+  as = 'h2',
+  lines,
+  children,
+  immediate = false,
+  className = '',
 }: {
-  target: number;
-  prefix?: string;
-  suffix?: string;
-  durationMs?: number;
+  as?: 'h1' | 'h2';
+  lines?: ReactNode[];
+  children?: ReactNode;
+  immediate?: boolean;
+  className?: string;
 }) {
-  const ref = useRef<HTMLSpanElement | null>(null);
-  const isInView = useInView(ref, { once: true, margin: '-40px' });
-  const [display, setDisplay] = useState(0);
-
-  useEffect(() => {
-    if (!isInView) return;
-    if (target === 0) {
-      setDisplay(0);
-      return;
-    }
-
-    let start: number | null = null;
-    let raf = 0;
-
-    const tick = (timestamp: number) => {
-      if (start === null) start = timestamp;
-      const progress = Math.min(1, (timestamp - start) / durationMs);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplay(Math.round(eased * target));
-      if (progress < 1) {
-        raf = requestAnimationFrame(tick);
-      }
-    };
-
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [isInView, target, durationMs]);
+  const Tag = as;
+  const content = lines ?? [children];
 
   return (
-    <span ref={ref}>
-      {prefix}
-      {display}
-      {suffix}
-    </span>
+    <Tag className={className}>
+      {content.map((line, idx) => (
+        <span key={idx} className="block overflow-hidden pt-1 pb-3 -mb-2">
+          {immediate ? (
+            <motion.span
+              className="block"
+              initial={{ y: '48%' }}
+              animate={{ y: '0%' }}
+              transition={{ duration: 0.52, delay: idx * 0.08, ease: JUNXION_EASE }}
+            >
+              {line}
+            </motion.span>
+          ) : (
+            <motion.span
+              className="block"
+              initial={{ y: '44%' }}
+              whileInView={{ y: '0%' }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.48, delay: idx * 0.07, ease: JUNXION_EASE }}
+            >
+              {line}
+            </motion.span>
+          )}
+        </span>
+      ))}
+    </Tag>
+  );
+}
+
+/**
+ * Framer Motion `useScroll` horizontal progress line for the 4-step Process section.
+ */
+export function ProcessScrollBar({ targetRef }: { targetRef: RefObject<HTMLElement | null> }) {
+  const prefersReduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: targetRef,
+    offset: ['start 82%', 'end 62%'],
+  });
+
+  if (prefersReduced) {
+    return <div className="h-[2px] w-full bg-[#B54D28]" />;
+  }
+
+  return (
+    <motion.div
+      style={{ scaleX: scrollYProgress, transformOrigin: 'left center' }}
+      className="h-[2px] w-full bg-[#B54D28]"
+    />
   );
 }

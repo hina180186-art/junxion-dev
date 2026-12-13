@@ -2,110 +2,116 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-ivory: #FAF8F3;
+  --bg-cream: #F2EDE2;
+  --bg-surface: #FFFFFF;
+  --border-hairline: #E6E0D4;
+  --bg-obsidian: #0B0F0D;
+  --accent-crimson: #C81E1E;
+  --accent-terracotta: #B54D28;
+  --accent-terracotta-hover: #9A3F1F;
+  --glow-emerald: #123C2D;
+  --accent-champagne: #D4B996;
+  --ink-primary: #161513;
+  --ink-muted: #66615A;
+  --ink-dark-primary: #FAF8F3;
+  --ink-dark-muted: #A3ABA7;
+}
+
 @layer base {
-  html {
-    scroll-behavior: auto;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    background-color: #0D0B0A;
-    color: #F5F0E8;
+  html,
+  body {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: var(--bg-ivory);
+    color: var(--ink-primary);
     font-feature-settings: 'ss01' on, 'cv02' on;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.035em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B54D28;
+    outline-offset: 2px;
   }
 }
 
-/* Hide native cursor cleanly on fine-pointer desktop when CustomCursor is mounted */
-@media (pointer: fine) {
-  html.custom-cursor-active,
-  html.custom-cursor-active body,
-  html.custom-cursor-active a,
-  html.custom-cursor-active button,
-  html.custom-cursor-active [role='button'],
-  html.custom-cursor-active input,
-  html.custom-cursor-active textarea,
-  html.custom-cursor-active select {
-    cursor: none !important;
-  }
+.font-display-hero {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(2.45rem, 5.4vw, 4.6rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.07;
 }
 
-/* Unified Deep Roasted Obsidian Canvas with Warm Bronze Glow & Architectural Grid */
-.bg-obsidian-canvas {
-  background-color: #0D0B0A;
+.font-section-h2 {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(1.9rem, 3.8vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.font-body-fluid {
+  font-size: clamp(0.97rem, 1.1vw, 1.08rem);
+  line-height: 1.65;
+}
+
+.bg-architectural-grid {
   background-image:
-    radial-gradient(circle at 75% 20%, rgba(198, 134, 90, 0.14), transparent 55%),
-    linear-gradient(to right, rgba(234, 227, 216, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(234, 227, 216, 0.04) 1px, transparent 1px);
-  background-size: 100% 100%, 72px 72px, 72px 72px;
+    linear-gradient(to right, rgba(22, 21, 19, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 21, 19, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
-/* Fine Architectural Grain */
-.bg-paper-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  opacity: 0.035;
-}
-
-/* Primary Glass Card Surface: Multi-Layered Smoked Obsidian */
-.smoked-glass {
-  background: linear-gradient(
-    135deg,
-    rgba(36, 29, 25, 0.7),
-    rgba(22, 18, 16, 0.6),
-    rgba(15, 12, 10, 0.75)
-  );
-  backdrop-filter: blur(24px) saturate(150%);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
-  border: 1px solid rgba(245, 239, 230, 0.15);
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 rgba(255, 248, 240, 0.16);
-}
-
-/* Elevated Accent Glass Card: Brushed Bronze & Smoked Obsidian */
-.accent-glass {
-  background: linear-gradient(
-    135deg,
-    rgba(198, 134, 90, 0.18),
-    rgba(28, 22, 19, 0.75),
-    rgba(18, 14, 12, 0.85)
-  );
-  backdrop-filter: blur(24px) saturate(150%);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
-  border: 1px solid rgba(198, 134, 90, 0.35);
-  box-shadow:
-    0 28px 70px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(245, 223, 198, 0.25);
-  color: #F5F0E8;
-}
-
-/* Smooth Editorial Marquee */
-@keyframes marquee {
+@keyframes junxion-marquee {
   0% {
-    transform: translateX(0%);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
-.animate-marquee {
+.animate-junxion-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 34s linear infinite;
+  animation: junxion-marquee 32s linear infinite;
 }
 
-.animate-marquee:hover {
+.marquee-wrap:hover .animate-junxion-marquee {
   animation-play-state: paused;
 }
 
-/* Custom Scrollbar */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+
+  .animate-junxion-marquee {
+    animation: none;
+  }
+}
+
+/* Subtle Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0D0B0A;
+  background: #FAF8F3;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(198, 134, 90, 0.35);
+  background: #D4CCC0;
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #D95D39;
+  background: #B54D28;
 }

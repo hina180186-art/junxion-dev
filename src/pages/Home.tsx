@@ -1,409 +1,690 @@
-﻿import { useState } from 'react';
+﻿import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, ExternalLink, Check, Minus } from 'lucide-react';
-import { SITE_CONFIG } from '../config/site';
-import { HeroSculpture } from '../components/HeroSculpture';
-import { TechStackSpheres, SphereFilterGroup } from '../components/TechStackSpheres';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
-  SteelKhataPreview,
-  InstaSkinSliderPreview,
-  SupercarHudPreview,
-} from '../components/PortfolioPreviews';
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  MessageCircle,
+  Minus,
+  Plus,
+  X,
+} from 'lucide-react';
+import { getWhatsappUrl, SITE_CONFIG } from '../config/site';
 import {
-  CountUpMetric,
-  Magnetic,
-  EDITORIAL_EASE,
-  EDITORIAL_SPRING,
+  FadeUp,
+  JUNXION_EASE,
+  ProcessScrollBar,
+  SplitHeadline,
 } from '../components/MotionPrimitives';
-
-const SPHERE_FILTERS: SphereFilterGroup[] = [
-  'All 16',
-  'Frontend & Motion',
-  'Backend & Cloud',
-  'AI & Automation',
-];
-
-const COMPARISON_ROWS = [
-  {
-    criterion: 'Mobile Speed (Pakistani 4G)',
-    freelancer: '4–7s sluggish WordPress themes',
-    agency: 'Heavy bloated templates & trackers',
-    zentra: '0.4s First Paint · 98–100 Lighthouse',
-  },
-  {
-    criterion: 'Delivery Timeline',
-    freelancer: 'Unpredictable delays',
-    agency: '6–8 weeks of slow meetings',
-    zentra: '4–6 working days rapid launch',
-  },
-  {
-    criterion: 'Hosting & Maintenance',
-    freelancer: 'Cheap cPanel downtime',
-    agency: 'Monthly retainer lock-in fees',
-    zentra: '0 PKR Cloudflare Edge overhead',
-  },
-  {
-    criterion: 'AI & Conversion Funnel',
-    freelancer: 'Generic contact form only',
-    agency: 'Extra charges for ads & copy',
-    zentra: 'WhatsApp routing + 1 Free AI Video Ad',
-  },
-  {
-    criterion: 'Investment (PKR)',
-    freelancer: 'Low upfront, costly rebuild later',
-    agency: '150,000+ PKR agency markup',
-    zentra: '15,000 – 28,000 PKR transparent build',
-  },
-];
+import { HeroShowcase } from '../components/HeroShowcase';
+import { ConceptMockup, PhilosophyGlassSculpture } from '../components/ConceptVisuals';
+import { SeoHead } from '../components/SeoHead';
 
 export function Home() {
-  const [sphereFilter, setSphereFilter] = useState<SphereFilterGroup>('All 16');
-  const featuredProjects = SITE_CONFIG.projects.filter((p) => p.featuredOnHome);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const processSectionRef = useRef<HTMLElement>(null);
 
-  const renderShowcasePreview = (id: string) => {
-    if (id === 'steelkhata-ai') return <SteelKhataPreview compact />;
-    if (id === 'insta-skin-clinic') return <InstaSkinSliderPreview compact />;
-    return <SupercarHudPreview compact />;
-  };
+  const whatsappUrl = getWhatsappUrl(
+    `Hi Mohid, I'm interested in a project with ${SITE_CONFIG.studioName}.`
+  );
 
   return (
-    <div className="relative z-10">
-      {/* FULL-BLEED EDITORIAL HERO: Monumental Anton Display + Raymarched GLSL Sculpture */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 pt-6 pb-16 lg:pt-10 lg:pb-24">
-        <div className="relative flex flex-col items-center text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
-            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full smoked-glass font-mono text-[11px] uppercase tracking-[0.14em] text-[#B8AEA2] mb-6"
-          >
-            <span className="w-2 h-2 rounded-full bg-[#8FB996] animate-pulse" />
-            <span>{SITE_CONFIG.location}</span>
-          </motion.div>
+    <div className="bg-[#FAF8F3] text-[#161513]">
+      <SeoHead
+        title="JUNXION — Founder-Led Digital Studio | Websites, Apps & AI Systems"
+        description="I design and build websites, apps and automation for businesses that are done with templates. Work directly with the person building it."
+      />
 
-          <div className="relative w-full py-3 sm:py-5 flex flex-col items-center justify-center overflow-visible">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: EDITORIAL_EASE }}
-              className="font-display uppercase text-[3.2rem] sm:text-[5.5rem] lg:text-[7.5rem] leading-[0.94] tracking-[0.01em] text-[#F5F0E8] select-none"
-            >
-              <span className="block">ARCHITECTS OF</span>
-              <span className="block text-[#D95D39]">DIGITAL DOMINANCE</span>
-            </motion.h1>
+      {/* 1. HERO (#FAF8F3) */}
+      <section className="relative bg-architectural-grid overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-20 border-b border-[#E6E0D4]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[min(920px,95vw)] h-[360px] rounded-full blur-3xl opacity-55"
+          style={{
+            background:
+              'radial-gradient(ellipse at 50% 45%, rgba(181, 77, 40, 0.14), rgba(18, 60, 45, 0.12) 55%, transparent 80%)',
+          }}
+        />
 
-            {/* GLSL Raymarched Smooth Liquid Bronze & Obsidian Sculpture */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.14, ease: EDITORIAL_EASE }}
-              className="-mt-6 sm:-mt-10 relative z-20 overflow-visible"
-            >
-              <HeroSculpture />
-            </motion.div>
+        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="max-w-4xl mx-auto text-center">
+            <FadeUp immediate>
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] mb-5">
+                FOUNDER-LED DIGITAL STUDIO · WEB / APPS / AI SYSTEMS
+              </p>
+            </FadeUp>
+
+            <SplitHeadline
+              as="h1"
+              immediate
+              className="font-display-hero text-[#161513] mb-5"
+              lines={[
+                <span key="h-1">Websites and systems that</span>,
+                <span key="h-2">
+                  turn visitors into{' '}
+                  <span className="font-serif italic font-normal text-[#B54D28]">customers.</span>
+                </span>,
+              ]}
+            />
+
+            <FadeUp immediate delay={0.1}>
+              <p className="font-body-fluid text-[#66615A] max-w-2xl mx-auto mb-8">
+                I design and build websites, apps and automation for businesses that are done with
+                templates. You work directly with the person building it.
+              </p>
+
+              <div className="flex flex-wrap items-center justify-center gap-3.5 mb-4">
+                <Link
+                  to="/contact"
+                  className="group inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors shadow-[0_10px_28px_-8px_rgba(181,77,40,0.45)]"
+                >
+                  <span>Book a Project Call</span>
+                  <ArrowRight
+                    className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                    strokeWidth={1.75}
+                  />
+                </Link>
+
+                <Link
+                  to="/work"
+                  className="group inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-white hover:bg-[#F2EDE2] border border-[#E6E0D4] text-[#161513] text-base font-semibold transition-colors"
+                >
+                  <span>See the Work</span>
+                  <ArrowUpRight
+                    className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    strokeWidth={1.75}
+                  />
+                </Link>
+              </div>
+
+              <p className="font-mono text-xs text-[#66615A] mb-7">Replies within 24 hours.</p>
+
+              {/* Glass Zone 2: Hero Floating Telemetry Pills */}
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                {SITE_CONFIG.telemetryPills.map((pill) => (
+                  <span
+                    key={pill}
+                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/60 backdrop-blur-md border border-[#E6E0D4] font-mono text-xs uppercase tracking-[0.16em] text-[#161513]"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C81E1E]" />
+                    <span>{pill}</span>
+                  </span>
+                ))}
+              </div>
+            </FadeUp>
           </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.24, ease: EDITORIAL_EASE }}
-            className="text-base sm:text-lg text-[#B8AEA2] max-w-2xl leading-relaxed mt-4 mb-8"
-          >
-            We engineer custom{' '}
-            <span className="font-serif italic text-xl sm:text-2xl text-[#F5F0E8]">
-              Next.js edge websites,
-            </span>{' '}
-            real-time AI khata software, and studio-grade commercial video ads for high-growth Pakistani brands.
-          </motion.p>
+          <FadeUp immediate delay={0.16}>
+            <HeroShowcase />
+          </FadeUp>
+        </div>
+      </section>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.32, ease: EDITORIAL_EASE }}
-            className="flex flex-wrap items-center justify-center gap-4 mb-14"
-          >
-            <Magnetic strength={0.16}>
-              <Link
-                to="/portfolio"
-                data-cursor="EXPLORE"
-                className="group relative inline-flex items-center gap-2 px-7 py-4 rounded-full bg-[#D95D39] text-[#F5F0E8] text-sm font-medium overflow-hidden shadow-[0_12px_32px_rgba(217,93,57,0.35)]"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-[#C6865A] translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                />
-                <span className="relative z-10 inline-flex items-center gap-2">
-                  Explore Live Systems <ArrowUpRight className="w-4 h-4" />
-                </span>
-              </Link>
-            </Magnetic>
-
-            <Magnetic strength={0.14}>
-              <Link
-                to="/contact"
-                data-cursor="ESTIMATE"
-                className="inline-flex items-center gap-2 px-7 py-4 rounded-full smoked-glass text-[#F5F0E8] text-sm font-medium hover:border-[#C6865A]/50 transition-colors"
-              >
-                Estimate Your Build
-              </Link>
-            </Magnetic>
-          </motion.div>
-
-          {/* 4 Live Verified Metrics Strip */}
-          <div className="w-full max-w-5xl smoked-glass rounded-[28px] overflow-hidden">
-            <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#F5EFE6]/12">
-              {SITE_CONFIG.heroMetrics.map((m) => (
-                <div key={m.label} className="py-5 px-4 text-center">
-                  <div className="font-display text-2xl sm:text-4xl text-[#F5F0E8] tracking-wide">
-                    <CountUpMetric
-                      target={m.numericTarget}
-                      prefix={m.prefix ?? ''}
-                      suffix={m.suffix}
-                    />
-                  </div>
-                  <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#B8AEA2] mt-1">
-                    {m.label}
-                  </div>
+      {/* 2. MARQUEE (#0B0F0D) */}
+      <section
+        aria-label="Studio capabilities ticker"
+        className="marquee-wrap bg-[#0B0F0D] text-[#FAF8F3] py-4 border-b border-white/10 overflow-hidden select-none"
+      >
+        <div className="animate-junxion-marquee">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex items-center shrink-0">
+              {SITE_CONFIG.marqueeItems.map((item) => (
+                <div key={`${dup}-${item}`} className="flex items-center shrink-0">
+                  <span className="font-mono text-xs uppercase tracking-[0.18em] px-5 sm:px-7 whitespace-nowrap text-[#FAF8F3]">
+                    {item}
+                  </span>
+                  <span aria-hidden="true" className="text-[#D4B996] text-xs">
+                    •
+                  </span>
                 </div>
               ))}
             </div>
-          </div>
+          ))}
         </div>
       </section>
 
-      {/* SELECTED LIVE SYSTEMS: Architectural Smoked-Glass Pedestal Showcase */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-24 border-t border-[#F5EFE6]/10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#C6865A] block mb-3">
-              01 // SELECTED LIVE SYSTEMS
+      {/* 3. 01 // SELECTED WORK (#FAF8F3) */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-16 md:py-24">
+        <div className="mb-10 sm:mb-12 max-w-2xl">
+          <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] block mb-2.5">
+            01 // SELECTED WORK
+          </span>
+          <SplitHeadline as="h2" className="font-section-h2 text-[#161513] mb-3">
+            Four studio concepts.{' '}
+            <span className="font-serif italic font-normal text-[#B54D28]">
+              Built like real projects.
             </span>
-            <h2 className="font-display uppercase text-4xl sm:text-6xl leading-[0.95] text-[#F5F0E8]">
-              BUILT FOR{' '}
-              <span className="font-serif italic font-normal capitalize text-[#C6865A]">
-                Velocity &amp; Conversion.
+          </SplitHeadline>
+          <p className="font-body-fluid text-[#66615A]">
+            Each one starts with a business problem, not a template. Here is what I built and why.
+          </p>
+        </div>
+
+        {/* Asymmetric Editorial Grid (7-col SteelKhata + 5-col stacked Clinic/Gym + 12-col Royal Meridian) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+          {/* SteelKhata AI (7 cols) */}
+          <Link
+            to={`/work/${SITE_CONFIG.concepts[0].slug}`}
+            className="lg:col-span-7 group rounded-2xl overflow-hidden border border-[#E6E0D4] bg-white flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-15px_rgba(22,21,19,0.12)]"
+          >
+            <div className="flex-1 min-h-[260px] sm:min-h-[340px]">
+              <ConceptMockup id={SITE_CONFIG.concepts[0].id} />
+            </div>
+            <div className="p-6 border-t border-[#E6E0D4] bg-white flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <div className="flex flex-wrap items-center gap-2 mb-2">
+                  <span className="font-mono text-xs uppercase tracking-[0.16em] px-2.5 py-0.5 rounded-full bg-[#F2EDE2] border border-[#E6E0D4] text-[#161513]">
+                    {SITE_CONFIG.concepts[0].badge}
+                  </span>
+                  <span className="font-mono text-xs text-[#66615A]">
+                    {SITE_CONFIG.concepts[0].categoryLabel}
+                  </span>
+                </div>
+                <h3 className="font-sans text-xl font-bold text-[#161513] mb-1">
+                  {SITE_CONFIG.concepts[0].title}
+                </h3>
+                <p className="text-sm text-[#66615A]">{SITE_CONFIG.concepts[0].problemLine}</p>
+              </div>
+              <span className="font-sans text-sm font-semibold text-[#B54D28] shrink-0 group-hover:translate-x-0.5 transition-transform">
+                {SITE_CONFIG.concepts[0].ctaLabel}
               </span>
-            </h2>
+            </div>
+          </Link>
+
+          {/* Insta Skin Clinic + Apex Arena Gym (Stacked 5 cols) */}
+          <div className="lg:col-span-5 flex flex-col gap-5 sm:gap-6">
+            {SITE_CONFIG.concepts.slice(1, 3).map((concept) => (
+              <Link
+                key={concept.id}
+                to={`/work/${concept.slug}`}
+                className="group rounded-2xl overflow-hidden border border-[#E6E0D4] bg-white flex-1 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_50px_-15px_rgba(22,21,19,0.12)]"
+              >
+                <div className="min-h-[168px] flex-1">
+                  <ConceptMockup id={concept.id} />
+                </div>
+                <div className="p-5 border-t border-[#E6E0D4] bg-white flex items-end justify-between gap-3">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                      <span className="font-mono text-xs uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full bg-[#F2EDE2] border border-[#E6E0D4] text-[#161513]">
+                        {concept.badge}
+                      </span>
+                      <span className="font-mono text-xs text-[#66615A]">
+                        {concept.categoryLabel}
+                      </span>
+                    </div>
+                    <h3 className="font-sans text-lg font-bold text-[#161513] mb-0.5">
+                      {concept.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#66615A]">{concept.problemLine}</p>
+                  </div>
+                  <span className="font-sans text-xs sm:text-sm font-semibold text-[#B54D28] shrink-0">
+                    {concept.ctaLabel}
+                  </span>
+                </div>
+              </Link>
+            ))}
           </div>
 
+          {/* The Royal Meridian (Full 12 cols) */}
           <Link
-            to="/portfolio"
-            data-cursor="VIEW ALL"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#F5F0E8] hover:text-[#D95D39] transition-colors group shrink-0"
+            to={`/work/${SITE_CONFIG.concepts[3].slug}`}
+            className="lg:col-span-12 group rounded-2xl overflow-hidden border border-[#E6E0D4] bg-white flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_24px_60px_-15px_rgba(22,21,19,0.14)]"
           >
-            EXPLORE PROJECTS
-            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            <div className="h-[220px] sm:h-[290px]">
+              <ConceptMockup id={SITE_CONFIG.concepts[3].id} />
+            </div>
+            <div className="p-6 sm:px-8 border-t border-[#E6E0D4] bg-white flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <div className="flex flex-wrap items-center gap-2 mb-2">
+                  <span className="font-mono text-xs uppercase tracking-[0.16em] px-2.5 py-0.5 rounded-full bg-[#F2EDE2] border border-[#E6E0D4] text-[#161513]">
+                    {SITE_CONFIG.concepts[3].badge}
+                  </span>
+                  <span className="font-mono text-xs text-[#66615A]">
+                    {SITE_CONFIG.concepts[3].categoryLabel}
+                  </span>
+                </div>
+                <h3 className="font-sans text-xl font-bold text-[#161513] mb-1">
+                  {SITE_CONFIG.concepts[3].title}
+                </h3>
+                <p className="text-sm text-[#66615A]">{SITE_CONFIG.concepts[3].problemLine}</p>
+              </div>
+              <span className="font-sans text-sm font-semibold text-[#B54D28] shrink-0">
+                {SITE_CONFIG.concepts[3].ctaLabel}
+              </span>
+            </div>
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {featuredProjects.map((project, idx) => {
-            const isExternal = project.liveUrl.startsWith('http');
-            return (
-              <motion.article
-                key={project.id}
-                data-cursor="VIEW ↗"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                whileHover={{ y: -5 }}
-                transition={EDITORIAL_SPRING}
-                className={`group rounded-[30px] p-5 sm:p-6 flex flex-col justify-between transition-colors ${
-                  idx === 0 ? 'accent-glass' : 'smoked-glass hover:border-[#C6865A]/45'
+        <div className="mt-8 pt-6 border-t border-[#E6E0D4] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="font-mono text-xs text-[#66615A]">
+            Studio concepts built to demonstrate my approach.
+          </p>
+          <Link
+            to="/work"
+            className="inline-flex items-center gap-2 text-base font-semibold text-[#161513] hover:text-[#B54D28] transition-colors min-h-[44px]"
+          >
+            <span>View All Work →</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* 4. 02 // SERVICES — 3 PILLARS (#F2EDE2 + GLASS ZONE 4) */}
+      <section className="relative bg-[#F2EDE2] border-y border-[#E6E0D4] py-16 md:py-24 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-1/4 w-[520px] h-[360px] rounded-full blur-3xl opacity-45"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(181, 77, 40, 0.2), rgba(212, 185, 150, 0.25) 55%, transparent 78%)',
+          }}
+        />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="mb-12 max-w-2xl">
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] block mb-2.5">
+              02 // SERVICES
+            </span>
+            <SplitHeadline as="h2" className="font-section-h2 text-[#161513]">
+              One studio.{' '}
+              <span className="font-serif italic font-normal text-[#B54D28]">Three ways</span> to
+              grow your business.
+            </SplitHeadline>
+          </div>
+
+          {/* 3 Glassmorphic Pillar Cards (BUILD widest flagship emphasis) */}
+          <div className="grid grid-cols-1 lg:grid-cols-[1.28fr_1fr_1fr] gap-5 sm:gap-6 items-stretch">
+            {SITE_CONFIG.pillars.map((pillar) => (
+              <div
+                key={pillar.id}
+                className={`rounded-2xl bg-white/60 backdrop-blur-md p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 ${
+                  pillar.featured
+                    ? 'border-2 border-[#B54D28] shadow-[0_24px_60px_-20px_rgba(181,77,40,0.2)]'
+                    : 'border border-[#E6E0D4]'
                 }`}
               >
                 <div>
-                  {renderShowcasePreview(project.id)}
-
-                  <div className="mt-6 flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#B8AEA2]">
-                      {project.number} // {project.category}
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span
+                      className={`font-mono text-xs uppercase tracking-[0.18em] px-3 py-1 rounded-full font-medium ${
+                        pillar.featured
+                          ? 'bg-[#B54D28] text-[#FAF8F3]'
+                          : 'bg-[#FAF8F3] border border-[#E6E0D4] text-[#161513]'
+                      }`}
+                    >
+                      {pillar.label}
                     </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1 rounded-full bg-[#8FB996]/15 border border-[#8FB996]/40 text-[#8FB996] font-medium">
-                      Lighthouse {project.lighthouseScore}
-                    </span>
+                    {pillar.featured && (
+                      <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#B54D28] font-medium">
+                        Core Pillar
+                      </span>
+                    )}
                   </div>
 
-                  <h3 className="font-sans text-2xl font-semibold tracking-[-0.02em] text-[#F5F0E8] mt-3 mb-1.5 group-hover:text-[#C6865A] transition-colors">
-                    {project.title}
+                  <h3 className="font-sans text-xl sm:text-2xl font-bold text-[#161513] mb-3 leading-snug">
+                    {pillar.title}
                   </h3>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#C6865A] mb-3">
-                    {project.clientType}
+                  <p className="text-sm sm:text-base text-[#66615A] leading-relaxed mb-6">
+                    {pillar.summary}
                   </p>
-                  <p className="text-sm text-[#B8AEA2] leading-relaxed mb-5">
-                    {project.summary}
-                  </p>
-                </div>
 
-                <div className="pt-4 border-t border-[#F5EFE6]/10 flex items-center justify-between gap-3">
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.stack.slice(0, 3).map((tech) => (
+                  <div className="flex flex-wrap gap-1.5 mb-7">
+                    {pillar.tags.map((tag) => (
                       <span
-                        key={tech}
-                        className="font-mono text-[10px] px-2.5 py-1 rounded-full bg-[#0D0B0A]/70 border border-[#F5EFE6]/12 text-[#B8AEA2]"
+                        key={tag}
+                        className="font-mono text-xs px-2.5 py-1 rounded-full bg-white/80 border border-[#E6E0D4] text-[#66615A]"
                       >
-                        {tech}
+                        {tag}
                       </span>
                     ))}
                   </div>
-
-                  {isExternal ? (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#D95D39] hover:text-[#F5F0E8] transition-colors shrink-0"
-                    >
-                      Live <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  ) : (
-                    <Link
-                      to={project.liveUrl}
-                      className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[#D95D39] hover:text-[#F5F0E8] transition-colors shrink-0"
-                    >
-                      Demo <ArrowUpRight className="w-3.5 h-3.5" />
-                    </Link>
-                  )}
                 </div>
-              </motion.article>
-            );
-          })}
-        </div>
-      </section>
 
-      {/* INTERACTIVE 16-SPHERE "OUR TECHSTACK" MAGNETIC CLUSTER ARENA */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 pb-20">
-        <div className="relative smoked-glass rounded-[34px] p-6 sm:p-10 overflow-hidden">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-4 border-b border-[#F5EFE6]/12 relative z-10">
-            <div>
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#C6865A] block mb-1.5">
-                02 // 16-SPHERE STUDIO-LIT MAGNETIC CLUSTER
-              </span>
-              <h2 className="font-display uppercase text-3xl sm:text-5xl leading-none text-[#F5F0E8]">
-                OUR{' '}
-                <span className="font-serif italic font-normal capitalize text-[#C6865A]">
-                  Engineering
-                </span>{' '}
-                TECHSTACK
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-2 gap-1.5 rounded-2xl p-1.5 md:inline-flex md:rounded-full bg-[#0D0B0A]/75 border border-[#F5EFE6]/12">
-              {SPHERE_FILTERS.map((group) => {
-                const active = sphereFilter === group;
-                return (
-                  <button
-                    key={group}
-                    type="button"
-                    onClick={() => setSphereFilter(group)}
-                    data-cursor="FILTER"
-                    className={`relative w-full flex items-center justify-center text-center rounded-xl py-2 px-3 text-[11px] md:w-auto md:rounded-full md:px-3.5 md:py-1.5 font-mono md:text-[10px] uppercase tracking-[0.1em] transition-colors ${
-                      active ? 'text-[#F5F0E8]' : 'text-[#B8AEA2] hover:text-[#F5F0E8]'
-                    }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="homeSphereFilterPill"
-                        transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                        className="absolute inset-0 rounded-xl md:rounded-full bg-gradient-to-r from-[#D95D39] to-[#C6865A] -z-10"
-                      />
-                    )}
-                    {group}
-                  </button>
-                );
-              })}
-            </div>
+                <Link
+                  to={pillar.href}
+                  className={`inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-full text-base font-semibold transition-colors ${
+                    pillar.featured
+                      ? 'bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3]'
+                      : 'bg-white hover:bg-[#FAF8F3] border border-[#E6E0D4] text-[#161513]'
+                  }`}
+                >
+                  <span>{pillar.ctaLabel}</span>
+                </Link>
+              </div>
+            ))}
           </div>
 
-          <div className="relative">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
+          <div className="mt-8 text-center">
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-[#161513] hover:text-[#B54D28] transition-colors min-h-[44px]"
             >
-              <span className="font-display uppercase text-[3.5rem] sm:text-[6.5rem] lg:text-[9rem] leading-none text-[#F5EFE6]/[0.05] select-none whitespace-nowrap">
-                OUR TECHSTACK
-              </span>
-            </div>
-
-            <TechStackSpheres
-              filterGroup={sphereFilter}
-              heightClass="h-[460px] sm:h-[520px]"
-            />
-          </div>
-
-          <div className="pt-4 border-t border-[#F5EFE6]/10 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.12em] text-[#B8AEA2]">
-            <span>ZERO-GRAVITY CENTRAL MAGNETIC ATTRACTOR · ELASTIC COLLISIONS</span>
-            <span className="text-[#8FB996]">DRAG, SCATTER OR CLICK ANY SPHERE</span>
+              <span>Not sure which one you need? Tell me what you&apos;re building →</span>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* AGENCY COMPARISON MATRIX */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 pb-12">
-        <div className="accent-glass rounded-[34px] p-7 sm:p-12 overflow-hidden">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#F5EFE6]/12">
-            <div>
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D95D39] block mb-2.5">
-                03 // AGENCY COMPARISON MATRIX
+      {/* 5. 03 // PHILOSOPHY (#0B0F0D DARK OBSIDIAN + GLASS ZONE 5 + CSS/SVG SCULPTURES) */}
+      <section className="relative bg-[#0B0F0D] text-[#FAF8F3] py-16 md:py-24 overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 right-1/6 w-[560px] h-[380px] rounded-full blur-3xl opacity-50"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(18, 60, 45, 0.72), rgba(181, 77, 40, 0.28) 55%, transparent 78%)',
+          }}
+        />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-6">
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#D4B996] block mb-2.5">
+                03 // PHILOSOPHY
               </span>
-              <h2 className="font-display uppercase text-3xl sm:text-5xl leading-[0.96] text-[#F5F0E8]">
-                WHY BRANDS SWITCH TO{' '}
-                <span className="font-serif italic font-normal capitalize text-[#C6865A]">
-                  Zentra Studio.
+              <SplitHeadline as="h2" className="font-section-h2 text-[#FAF8F3] mb-4">
+                Most websites look good and{' '}
+                <span className="font-serif italic font-normal text-[#D4B996]">
+                  sell nothing.
                 </span>
-              </h2>
+              </SplitHeadline>
+              <p className="font-body-fluid text-[#A3ABA7] max-w-lg">
+                Agencies chase awards. I chase enquiries. Every page has one job: move a stranger
+                one step closer to becoming your customer.
+              </p>
             </div>
-            <p className="text-sm sm:text-base text-[#B8AEA2] max-w-md">
-              Built for Pakistani businesses demanding sub-second mobile performance and transparent PKR delivery.
-            </p>
+
+            <div className="lg:col-span-6">
+              <PhilosophyGlassSculpture />
+            </div>
           </div>
 
-          <div className="mt-6 overflow-x-auto">
-            <div className="min-w-[720px]">
-              <div className="grid grid-cols-12 gap-4 pb-4 border-b border-[#F5EFE6]/12 items-center">
-                <div className="col-span-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[#B8AEA2]">
-                  Benchmark
-                </div>
-                <div className="col-span-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[#B8AEA2]">
-                  Freelancers
-                </div>
-                <div className="col-span-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[#B8AEA2]">
-                  Traditional Agencies
-                </div>
-                <div className="col-span-3">
-                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D95D39] text-[#F5F0E8] font-mono text-[11px] uppercase tracking-[0.12em]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#8FB996]" />
-                    {SITE_CONFIG.brandName}
-                  </span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {SITE_CONFIG.philosophyCards.map((card) => (
+              <div
+                key={card.number}
+                className="rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md p-6 flex flex-col justify-between gap-4"
+              >
+                <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#D4B996]">
+                  {card.number}
+                </span>
+                <div>
+                  <h3 className="font-sans text-lg font-bold text-[#FAF8F3] mb-1.5">
+                    {card.title}
+                  </h3>
+                  <p className="text-sm text-[#A3ABA7] leading-relaxed">{card.desc}</p>
                 </div>
               </div>
+            ))}
+          </div>
 
-              <div className="divide-y divide-[#F5EFE6]/10">
-                {COMPARISON_ROWS.map((row) => (
-                  <div
-                    key={row.criterion}
-                    className="grid grid-cols-12 gap-4 py-5 items-center hover:bg-[#F5EFE6]/[0.04] transition-colors px-2 -mx-2 rounded-xl"
+          <p className="font-serif italic text-lg sm:text-xl text-[#D4B996] text-center">
+            Less decoration. More conversion.
+          </p>
+        </div>
+      </section>
+
+      {/* 6. 04 // PROCESS (#FAF8F3 WITH FRAMER MOTION useScroll PROGRESS BAR) */}
+      <section ref={processSectionRef} className="max-w-7xl mx-auto px-5 sm:px-8 py-16 md:py-24">
+        <div className="mb-10 max-w-xl">
+          <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] block mb-2.5">
+            04 // PROCESS
+          </span>
+          <SplitHeadline as="h2" className="font-section-h2 text-[#161513]">
+            Four steps.{' '}
+            <span className="font-serif italic font-normal text-[#B54D28]">No surprises.</span>
+          </SplitHeadline>
+        </div>
+
+        <div className="rounded-2xl bg-white border border-[#E6E0D4] overflow-hidden">
+          <div aria-hidden="true" className="hidden lg:block h-[2px] w-full bg-[#E6E0D4]">
+            <ProcessScrollBar targetRef={processSectionRef} />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E6E0D4]">
+            {SITE_CONFIG.processSteps.map((step) => (
+              <div key={step.num} className="p-6 sm:p-7 space-y-3">
+                <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#B54D28] font-medium block">
+                  {step.num}
+                </span>
+                <h3 className="font-sans text-lg font-bold text-[#161513]">{step.title}</h3>
+                <p className="text-sm text-[#66615A] leading-relaxed">{step.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-8">
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors"
+          >
+            <span>Start with a Free Call →</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* 7. 05 // STUDIO STRIP — WHO YOU'LL WORK WITH (#F2EDE2) */}
+      <section className="bg-[#F2EDE2] border-y border-[#E6E0D4] py-16 md:py-24">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-7 space-y-6">
+            <div>
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] block mb-2.5">
+                05 // WHO YOU&apos;LL WORK WITH
+              </span>
+              <SplitHeadline as="h2" className="font-section-h2 text-[#161513] mb-4">
+                No account managers. Just the person{' '}
+                <span className="font-serif italic font-normal text-[#B54D28]">
+                  building your project.
+                </span>
+              </SplitHeadline>
+              <p className="font-body-fluid text-[#66615A] max-w-xl">
+                JUNXION is founder-led. When you message, you reach the person who designs and
+                builds your project. Decisions are faster and feedback doesn&apos;t get lost.
+              </p>
+            </div>
+
+            <Link
+              to="/studio"
+              className="inline-flex items-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors"
+            >
+              <span>Meet the Founder →</span>
+            </Link>
+          </div>
+
+          <div className="lg:col-span-5 flex lg:justify-end">
+            <div className="relative rounded-2xl bg-white border border-[#E6E0D4] p-3 shadow-[0_20px_50px_-15px_rgba(22,21,19,0.12)] max-w-[340px] w-full">
+              <div className="rounded-xl overflow-hidden border border-[#E6E0D4] aspect-[3/4] bg-[#0B0F0D]">
+                <img
+                  src="/images/founder-mohid.png"
+                  alt="Mohid, founder of JUNXION Digital Studio"
+                  width={377}
+                  height={512}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div className="pt-3 px-1 flex items-center justify-between gap-2">
+                <span className="font-sans text-sm font-bold text-[#161513]">Mohid · Founder</span>
+                <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#66615A]">
+                  Founder-Led
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. WHO IT'S FOR (#FAF8F3 — 2-COLUMN SPLIT CARDS) */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-16 md:py-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="rounded-2xl bg-white border border-[#E6E0D4] p-7 sm:p-8">
+            <h2 className="font-sans text-2xl font-bold text-[#161513] mb-6">A good fit if…</h2>
+            <ul className="space-y-4">
+              {SITE_CONFIG.fitList.goodFit.map((item) => (
+                <li key={item} className="flex items-start gap-3 text-sm sm:text-base text-[#161513]">
+                  <span className="w-6 h-6 rounded-full bg-[#F2EDE2] text-[#B54D28] flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-3.5 h-3.5" strokeWidth={2} />
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-2xl bg-[#F2EDE2]/65 border border-[#E6E0D4] p-7 sm:p-8">
+            <h2 className="font-sans text-2xl font-bold text-[#161513] mb-6">
+              Probably not a fit if…
+            </h2>
+            <ul className="space-y-4">
+              {SITE_CONFIG.fitList.notAFit.map((item) => (
+                <li key={item} className="flex items-start gap-3 text-sm sm:text-base text-[#66615A]">
+                  <span className="w-6 h-6 rounded-full bg-white border border-[#E6E0D4] text-[#66615A] flex items-center justify-center shrink-0 mt-0.5">
+                    <X className="w-3.5 h-3.5" strokeWidth={2} />
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. FAQ (#F2EDE2 — 2-COLUMN SPLIT + 7-QUESTION ACCORDION) */}
+      <section className="bg-[#F2EDE2] border-y border-[#E6E0D4] py-16 md:py-24">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-4 space-y-6">
+            <div>
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] block mb-2.5">
+                06 // FAQ
+              </span>
+              <SplitHeadline as="h2" className="font-section-h2 text-[#161513]">
+                Before you reach out.
+              </SplitHeadline>
+            </div>
+
+            <div className="rounded-2xl bg-[#0B0F0D] text-[#FAF8F3] p-6 space-y-4 border border-white/10">
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#D4B996] block">
+                DIRECT FOUNDER ACCESS
+              </span>
+              <h3 className="font-sans text-lg font-bold">Have a quick question first?</h3>
+              <p className="text-sm text-[#A3ABA7] leading-relaxed">
+                Reach out directly and get honest clarity on timeline, fit, or scope within 24
+                hours.
+              </p>
+
+              {whatsappUrl ? (
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-base font-semibold text-[#FAF8F3] transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" strokeWidth={1.75} />
+                  <span>Message on WhatsApp</span>
+                </a>
+              ) : (
+                <Link
+                  to="/contact"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-base font-semibold text-[#FAF8F3] transition-colors"
+                >
+                  <span>Start a Project →</span>
+                </Link>
+              )}
+            </div>
+          </div>
+
+          <div className="lg:col-span-8 bg-white rounded-2xl border border-[#E6E0D4] divide-y divide-[#E6E0D4] px-6 sm:px-8">
+            {SITE_CONFIG.faqs.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              const panelId = `home-faq-panel-${idx}`;
+              return (
+                <div key={item.q}>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="w-full py-5 text-left flex items-center justify-between gap-4 font-sans text-sm sm:text-base font-semibold text-[#161513] hover:text-[#B54D28] transition-colors min-h-[56px]"
                   >
-                    <div className="col-span-3 text-sm font-semibold text-[#F5F0E8]">
-                      {row.criterion}
-                    </div>
-                    <div className="col-span-3 flex items-start gap-2 text-xs sm:text-sm text-[#B8AEA2]">
-                      <Minus className="w-4 h-4 text-[#B8AEA2]/45 shrink-0 mt-0.5" />
-                      <span>{row.freelancer}</span>
-                    </div>
-                    <div className="col-span-3 flex items-start gap-2 text-xs sm:text-sm text-[#B8AEA2]">
-                      <Minus className="w-4 h-4 text-[#B8AEA2]/45 shrink-0 mt-0.5" />
-                      <span>{row.agency}</span>
-                    </div>
-                    <div className="col-span-3 flex items-start gap-2 text-xs sm:text-sm font-medium text-[#F5F0E8]">
-                      <span className="w-5 h-5 rounded-full bg-[#8FB996] flex items-center justify-center shrink-0 mt-0.5">
-                        <Check className="w-3 h-3 text-[#0D0B0A]" />
-                      </span>
-                      <span>{row.zentra}</span>
-                    </div>
-                  </div>
-                ))}
+                    <span>{item.q}</span>
+                    <span className="shrink-0 text-[#B54D28]">
+                      {isOpen ? (
+                        <Minus className="w-4 h-4" strokeWidth={1.75} />
+                      ) : (
+                        <Plus className="w-4 h-4" strokeWidth={1.75} />
+                      )}
+                    </span>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        id={panelId}
+                        role="region"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.24, ease: JUNXION_EASE }}
+                        className="overflow-hidden"
+                      >
+                        <p className="pb-5 text-sm text-[#66615A] leading-relaxed pr-6">
+                          {item.a}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 10. FINAL CTA (#FAF8F3 BAND CONTAINING FLOATING DARK GLASS CARD — GLASS ZONE 6) */}
+      <section className="bg-[#FAF8F3] py-16 md:py-24 px-5 sm:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="relative overflow-hidden rounded-3xl bg-[#0B0F0D] border border-white/10 text-[#FAF8F3] px-6 py-16 sm:px-14 sm:py-20 text-center">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'radial-gradient(60% 70% at 25% 15%, rgba(18, 60, 45, 0.55), transparent 65%), radial-gradient(60% 70% at 80% 85%, rgba(181, 77, 40, 0.45), transparent 65%)',
+              }}
+            />
+
+            <div className="relative z-10 max-w-2xl mx-auto rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md p-8 sm:p-10">
+              <SplitHeadline as="h2" className="font-section-h2 text-[#FAF8F3] mb-4">
+                Ready for a website that works{' '}
+                <span className="font-serif italic font-normal text-[#D4B996]">
+                  as hard as you do?
+                </span>
+              </SplitHeadline>
+
+              <p className="font-body-fluid text-[#A3ABA7] max-w-xl mx-auto mb-8">
+                Tell me what you&apos;re building. You&apos;ll hear back within 24 hours with
+                honest next steps, even if that means I&apos;m not the right fit.
+              </p>
+
+              <div className="flex flex-wrap items-center justify-center gap-3.5">
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors"
+                >
+                  <span>Start a Project →</span>
+                </Link>
+
+                {whatsappUrl && (
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/20 text-[#FAF8F3] text-base font-semibold transition-colors"
+                  >
+                    <span>Message on WhatsApp ↗</span>
+                  </a>
+                )}
               </div>
             </div>
           </div>

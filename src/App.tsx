@@ -1,122 +1,100 @@
 ﻿import { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { CustomCursor } from './components/CustomCursor';
 import { Home } from './pages/Home';
 import { Portfolio } from './pages/Portfolio';
 import { Services } from './pages/Services';
-import { About } from './pages/About';
+import { Studio } from './pages/Studio';
 import { Contact } from './pages/Contact';
+import { CaseStudyPlaceholder, NotFound, PhaseTwoPlaceholder } from './pages/PlaceholderPages';
 
-gsap.registerPlugin(ScrollTrigger);
-
-function AnimatedRoutes() {
-  const location = useLocation();
+function ScrollToHash() {
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => cancelAnimationFrame(id);
-  }, [location.pathname]);
+    if (!hash) {
+      window.scrollTo(0, 0);
+      return;
+    }
 
-  return (
-    <motion.main
-      key={location.pathname}
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-    >
-      <Routes location={location}>
-        <Route path="/" element={<Home />} />
-        <Route path="/portfolio" element={<Portfolio />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-      </Routes>
-    </motion.main>
-  );
+    const id = hash.slice(1);
+    let attempts = 0;
+    let rafId = 0;
+
+    const tryScroll = () => {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      attempts += 1;
+      if (attempts < 24) {
+        rafId = requestAnimationFrame(tryScroll);
+      }
+    };
+
+    tryScroll();
+    return () => cancelAnimationFrame(rafId);
+  }, [pathname, hash]);
+
+  return null;
 }
 
 export function App() {
-  useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-
-    lenis.on('scroll', ScrollTrigger.update);
-
-    const rafCallback = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-
-    gsap.ticker.add(rafCallback);
-    gsap.ticker.lagSmoothing(0);
-
-    return () => {
-      gsap.ticker.remove(rafCallback);
-      lenis.destroy();
-    };
-  }, []);
-
   return (
-    <BrowserRouter>
-      <div className="min-h-screen flex flex-col bg-obsidian-canvas text-[#F5F0E8] relative overflow-x-hidden">
-        {/* Behind-Glass Slow-Drifting Warm Luxury Glow Orbs */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-        >
-          <motion.div
-            animate={{
-              x: ['0vw', '8vw', '-5vw', '0vw'],
-              y: ['0vh', '7vh', '-4vh', '0vh'],
-            }}
-            transition={{ duration: 24, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute -top-28 right-[8%] w-[36rem] h-[36rem] rounded-full bg-[#C6865A]/15 blur-[120px] will-change-transform"
-          />
-          <motion.div
-            animate={{
-              x: ['0vw', '-7vw', '6vw', '0vw'],
-              y: ['0vh', '-8vh', '5vh', '0vh'],
-            }}
-            transition={{ duration: 28, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute top-[42%] -left-24 w-[34rem] h-[34rem] rounded-full bg-[#D95D39]/10 blur-[130px] will-change-transform"
-          />
-          <motion.div
-            animate={{
-              x: ['0vw', '6vw', '-6vw', '0vw'],
-              y: ['0vh', '-5vh', '7vh', '0vh'],
-            }}
-            transition={{ duration: 26, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute -bottom-24 left-[36%] w-[30rem] h-[30rem] rounded-full bg-[#C6865A]/15 blur-[120px] will-change-transform"
-          />
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <ScrollToHash />
+        <div className="min-h-screen flex flex-col bg-[#FAF8F3] text-[#161513] overflow-x-clip">
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#B54D28] focus:text-[#FAF8F3] focus:font-semibold"
+          >
+            Skip to content
+          </a>
+
+          <Navbar />
+
+          <main id="main-content" className="flex-1">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/work" element={<Portfolio />} />
+              <Route path="/work/:slug" element={<CaseStudyPlaceholder />} />
+              <Route path="/services" element={<Services />} />
+              <Route path="/studio" element={<Studio />} />
+              <Route path="/about" element={<Navigate to="/studio" replace />} />
+              <Route path="/portfolio" element={<Navigate to="/work" replace />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route
+                path="/privacy"
+                element={
+                  <PhaseTwoPlaceholder
+                    routeLabel="LEGAL // PRIVACY"
+                    title="Privacy Policy"
+                    description="Privacy policy covering project inquiries and client communications coming in Phase 2."
+                  />
+                }
+              />
+              <Route
+                path="/terms"
+                element={
+                  <PhaseTwoPlaceholder
+                    routeLabel="LEGAL // TERMS"
+                    title="Terms of Service"
+                    description="Scope terms, milestone schedules, and IP handover policy coming in Phase 2."
+                  />
+                }
+              />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </main>
+
+          <Footer />
         </div>
-
-        {/* Fine Architectural Paper Grain Overlay */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-[1] bg-paper-grain"
-        />
-
-        {/* Precision mix-blend-difference Lens Cursor */}
-        <CustomCursor />
-
-        <Navbar />
-
-        <div className="relative z-10 flex-1 pt-24 sm:pt-28">
-          <AnimatedRoutes />
-        </div>
-
-        <Footer />
-      </div>
-    </BrowserRouter>
+      </BrowserRouter>
+    </MotionConfig>
   );
 }
 

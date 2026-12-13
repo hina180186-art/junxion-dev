@@ -1,139 +1,157 @@
-﻿import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Copy, Check, ArrowUpRight, MapPin } from 'lucide-react';
-import { SITE_CONFIG } from '../config/site';
-import { Magnetic } from './MotionPrimitives';
+﻿import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
+import { Logo } from './Logo';
+import { getWhatsappUrl, SITE_CONFIG } from '../config/site';
 
 export function Footer() {
-  const [copied, setCopied] = useState(false);
+  const whatsappUrl = getWhatsappUrl(
+    `Hi Mohid, I'm interested in a project with ${SITE_CONFIG.studioName}.`
+  );
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText(SITE_CONFIG.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+  const connectItems: Array<{ label: string; href: string; external?: boolean }> = [];
+  if (SITE_CONFIG.email.trim()) {
+    connectItems.push({ label: 'Email', href: `mailto:${SITE_CONFIG.email.trim()}` });
+  }
+  if (whatsappUrl) {
+    connectItems.push({ label: 'WhatsApp', href: whatsappUrl, external: true });
+  }
+  if (SITE_CONFIG.instagram.trim()) {
+    connectItems.push({ label: 'Instagram', href: SITE_CONFIG.instagram.trim(), external: true });
+  }
+  if (SITE_CONFIG.linkedin.trim()) {
+    connectItems.push({ label: 'LinkedIn', href: SITE_CONFIG.linkedin.trim(), external: true });
+  }
 
   return (
-    <footer className="relative z-10 bg-[#0D0B0A] text-[#F5F0E8] pt-24 pb-12 mt-28 border-t border-[#EAE3D8]/12">
+    <footer className="relative bg-[#0B0F0D] text-[#FAF8F3] border-t border-white/10 pt-16 sm:pt-20 pb-10">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 pb-16 border-b border-[#EAE3D8]/12">
-          <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171311] border border-[#C6865A]/40 text-[#EAE3D8] font-mono text-[11px] uppercase tracking-[0.14em] mb-7">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#8FB996] animate-pulse" />
-              {SITE_CONFIG.availability}
-            </div>
-
-            <h2 className="font-sans text-4xl sm:text-6xl font-semibold tracking-[-0.03em] leading-[1.03] text-[#F5F0E8] mb-6">
-              Ready to build a system that{' '}
-              <span className="font-serif italic font-normal text-[#C6865A]">
-                commands your category?
-              </span>
-            </h2>
-
-            <p className="text-[#B8AEA2] text-base sm:text-lg max-w-xl leading-relaxed mb-9">
-              Bespoke Next.js websites, AI khata &amp; inventory dashboards, and studio-grade AI commercial spots engineered for ambitious Pakistani businesses.
+        <div
+          className={`grid grid-cols-1 sm:grid-cols-2 ${
+            connectItems.length > 0 ? 'lg:grid-cols-12' : 'lg:grid-cols-9'
+          } gap-10 pb-14 border-b border-white/10`}
+        >
+          {/* Brand Column */}
+          <div className="lg:col-span-4 space-y-4">
+            <Link to="/" aria-label="JUNXION Home" className="inline-block">
+              <Logo variant="light" className="h-6 w-auto" />
+            </Link>
+            <p className="text-sm text-[#A3ABA7] leading-relaxed max-w-xs">
+              {SITE_CONFIG.tagline}
             </p>
-
-            <div className="flex flex-wrap items-center gap-3.5">
-              <Magnetic strength={0.16}>
-                <Link
-                  to="/contact"
-                  data-cursor="BOOK ↗"
-                  className="group relative inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#D94E34] text-[#F5F0E8] text-sm font-medium overflow-hidden shadow-[0_10px_28px_rgba(217,78,52,0.32)]"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-[#C6865A] translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                  />
-                  <span className="relative z-10 flex items-center gap-2">
-                    Book Your Build <ArrowUpRight className="w-4 h-4" />
-                  </span>
-                </Link>
-              </Magnetic>
-
-              <button
-                type="button"
-                onClick={copyEmail}
-                data-cursor="COPY"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-[#171311] hover:bg-[#EAE3D8]/10 border border-[#EAE3D8]/15 text-xs font-mono uppercase tracking-[0.12em] text-[#EAE3D8] transition-colors"
-              >
-                {copied ? <Check className="w-4 h-4 text-[#8FB996]" /> : <Copy className="w-4 h-4 text-[#C6865A]" />}
-                {copied ? 'Email Copied' : SITE_CONFIG.email}
-              </button>
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono uppercase tracking-[0.16em] text-[#D4B996]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C81E1E]" />
+              <span>Replies within 24 hours</span>
             </div>
           </div>
 
-          <div className="lg:col-span-5 grid grid-cols-2 gap-10 lg:pt-2">
-            <div>
-              <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A39A90] mb-5">
-                Directory
-              </h3>
-              <ul className="space-y-3.5 text-sm text-[#EAE3D8]/85">
-                <li>
-                  <Link to="/" className="hover:text-[#D94E34] transition-colors">
-                    Home
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/portfolio" className="hover:text-[#D94E34] transition-colors">
-                    Portfolio
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/services" className="hover:text-[#D94E34] transition-colors">
-                    Services &amp; PKR
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/about" className="hover:text-[#D94E34] transition-colors">
-                    About Studio
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/contact" className="hover:text-[#D94E34] transition-colors">
-                    Contact Estimator
-                  </Link>
-                </li>
-              </ul>
-            </div>
+          {/* Pages Column */}
+          <div className="lg:col-span-2">
+            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#A3ABA7] mb-5">
+              Pages
+            </h3>
+            <ul className="space-y-3 text-sm text-[#FAF8F3]/90">
+              <li>
+                <Link to="/" className="hover:text-[#D4B996] transition-colors">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link to="/work" className="hover:text-[#D4B996] transition-colors">
+                  Work
+                </Link>
+              </li>
+              <li>
+                <Link to="/services" className="hover:text-[#D4B996] transition-colors">
+                  Services
+                </Link>
+              </li>
+              <li>
+                <Link to="/studio" className="hover:text-[#D4B996] transition-colors">
+                  Studio
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="hover:text-[#D4B996] transition-colors">
+                  Contact
+                </Link>
+              </li>
+            </ul>
+          </div>
 
-            <div>
-              <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A39A90] mb-5">
-                Flagship Systems
+          {/* Services Column */}
+          <div className="lg:col-span-3">
+            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#A3ABA7] mb-5">
+              Services
+            </h3>
+            <ul className="space-y-3 text-sm text-[#A3ABA7]">
+              <li>
+                <Link to="/services#build" className="hover:text-[#FAF8F3] transition-colors">
+                  Websites
+                </Link>
+              </li>
+              <li>
+                <Link to="/services#build" className="hover:text-[#FAF8F3] transition-colors">
+                  Apps
+                </Link>
+              </li>
+              <li>
+                <Link to="/services#build" className="hover:text-[#FAF8F3] transition-colors">
+                  Automation
+                </Link>
+              </li>
+              <li>
+                <Link to="/services#brand" className="hover:text-[#FAF8F3] transition-colors">
+                  Branding
+                </Link>
+              </li>
+              <li>
+                <Link to="/services#brand" className="hover:text-[#FAF8F3] transition-colors">
+                  Social Media &amp; Print Creatives
+                </Link>
+              </li>
+              <li>
+                <Link to="/services#grow" className="hover:text-[#FAF8F3] transition-colors">
+                  Ad Creative &amp; AI Visuals
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Connect Column (hidden automatically if all configured values are empty) */}
+          {connectItems.length > 0 && (
+            <div className="lg:col-span-3">
+              <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#A3ABA7] mb-5">
+                Connect
               </h3>
-              <ul className="space-y-3.5 text-sm text-[#EAE3D8]/75">
-                {SITE_CONFIG.projects.map((p) => (
-                  <li key={p.id}>
-                    {p.liveUrl.startsWith('http') ? (
-                      <a
-                        href={p.liveUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 hover:text-[#C6865A] transition-colors"
-                      >
-                        {p.title}
-                        <ArrowUpRight className="w-3 h-3 opacity-60" />
-                      </a>
-                    ) : (
-                      <Link to={p.liveUrl} className="hover:text-[#C6865A] transition-colors">
-                        {p.title}
-                      </Link>
-                    )}
+              <ul className="space-y-3 text-sm text-[#FAF8F3]/90">
+                {connectItems.map((item) => (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      target={item.external ? '_blank' : undefined}
+                      rel={item.external ? 'noreferrer' : undefined}
+                      className="inline-flex items-center gap-1.5 hover:text-[#D4B996] transition-colors"
+                    >
+                      <span>{item.label}</span>
+                      {item.external && <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.5} />}
+                    </a>
                   </li>
                 ))}
               </ul>
             </div>
-          </div>
+          )}
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.12em] text-[#A39A90]">
-          <p>
-            © {new Date().getFullYear()} {SITE_CONFIG.brandName}. Engineered for Speed.
-          </p>
-          <p className="inline-flex items-center gap-2 text-[#EAE3D8]/80">
-            <MapPin className="w-3.5 h-3.5 text-[#8FB996]" />
-            {SITE_CONFIG.location}
-          </p>
+        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono uppercase tracking-[0.16em] text-[#A3ABA7]">
+          <p>© 2026 {SITE_CONFIG.studioName}</p>
+          <div className="flex items-center gap-6">
+            <Link to="/privacy" className="hover:text-[#FAF8F3] transition-colors">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="hover:text-[#FAF8F3] transition-colors">
+              Terms
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
