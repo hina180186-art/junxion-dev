@@ -1,6 +1,6 @@
 ﻿import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { useForm } from 'react-hook-form';
+import { FieldErrors, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import {
@@ -60,6 +60,24 @@ const contactSchema = z.object({
 
 type ContactFormValues = z.infer<typeof contactSchema>;
 
+const FIELD_ORDER: Array<keyof ContactFormValues> = [
+  'services',
+  'budget',
+  'timeline',
+  'details',
+  'name',
+  'email',
+];
+
+const FIELD_ANCHOR_MAP: Record<string, { containerId: string; focusSelector?: string }> = {
+  services: { containerId: 'field-services', focusSelector: 'button' },
+  budget: { containerId: 'field-budget', focusSelector: '[role="radio"]' },
+  timeline: { containerId: 'field-timeline', focusSelector: '[role="radio"]' },
+  details: { containerId: 'field-details', focusSelector: 'textarea' },
+  name: { containerId: 'field-name', focusSelector: 'input' },
+  email: { containerId: 'field-email', focusSelector: 'input' },
+};
+
 function resolveServicesFromQuery(param: string | null): string[] {
   const normalized = (param ?? '').trim().toLowerCase();
   if (normalized === 'build') {
@@ -96,9 +114,10 @@ export function Contact() {
     handleSubmit,
     watch,
     setValue,
-    formState: { errors },
+    formState: { errors, submitCount },
   } = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
+    shouldFocusError: false,
     defaultValues: {
       services: resolveServicesFromQuery(serviceParam),
       budget: '',
@@ -233,6 +252,24 @@ export function Contact() {
     }
   };
 
+  const errorCount = FIELD_ORDER.filter((key) => Boolean(errors[key])).length;
+
+  const onInvalid = (fieldErrors: FieldErrors<ContactFormValues>) => {
+    const firstKey = FIELD_ORDER.find((key) => Boolean(fieldErrors[key]));
+    if (!firstKey) return;
+    const targetInfo = FIELD_ANCHOR_MAP[firstKey];
+    if (!targetInfo) return;
+
+    const container = document.getElementById(targetInfo.containerId);
+    if (!container) return;
+
+    container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const focusEl = targetInfo.focusSelector
+      ? container.querySelector<HTMLElement>(targetInfo.focusSelector)
+      : container;
+    focusEl?.focus({ preventScroll: true });
+  };
+
   return (
     <div className="bg-[#FAF8F3] text-[#161513]">
       <SeoHead
@@ -262,6 +299,19 @@ export function Contact() {
                 Answer four questions. You&apos;ll hear back within 24 hours with honest next steps,
                 even if that means I&apos;m not the right fit.
               </p>
+
+              {directWhatsappHref && (
+                <p className="mt-4">
+                  <a
+                    href={directWhatsappHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#B54D28] hover:text-[#9A3F1F] underline underline-offset-4 transition-colors py-1"
+                  >
+                    <span>Prefer WhatsApp? Message me →</span>
+                  </a>
+                </p>
+              )}
             </FadeUp>
           </div>
         </div>
@@ -343,9 +393,20 @@ export function Contact() {
           <div className="order-1 md:order-2 md:col-span-7">
             <form
               noValidate
-              onSubmit={handleSubmit(onSubmit)}
+              onSubmit={handleSubmit(onSubmit, onInvalid)}
               className="rounded-2xl bg-white border border-[#E6E0D4] p-6 sm:p-9 space-y-7 shadow-[0_20px_50px_-15px_rgba(22,21,19,0.06)]"
             >
+              <div aria-live="polite">
+                {submitCount > 0 && errorCount > 0 && (
+                  <div
+                    role="alert"
+                    className="rounded-xl bg-[#FAF8F3] border border-[#C81E1E]/40 px-4 py-3 text-sm font-medium text-[#161513]"
+                  >
+                    Please fix {errorCount} {errorCount === 1 ? 'field' : 'fields'}.
+                  </div>
+                )}
+              </div>
+
               {/* Hidden honeypot */}
               <input
                 type="text"
@@ -357,7 +418,7 @@ export function Contact() {
               />
 
               {/* 1. SERVICE (MULTI-SELECT, REQUIRED) */}
-              <div>
+              <div id="field-services" className="scroll-mt-28">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
                   <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#161513] font-medium">
                     1. Service (Select one or more) *
@@ -401,7 +462,7 @@ export function Contact() {
               </div>
 
               {/* 2. BUDGET RANGE (SINGLE-SELECT, REQUIRED) */}
-              <div>
+              <div id="field-budget" className="scroll-mt-28">
                 <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#161513] font-medium block mb-3">
                   2. Budget Range *
                 </span>
@@ -448,7 +509,7 @@ export function Contact() {
               </div>
 
               {/* 3. TIMELINE (SINGLE-SELECT, REQUIRED) */}
-              <div>
+              <div id="field-timeline" className="scroll-mt-28">
                 <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#161513] font-medium block mb-3">
                   3. Timeline *
                 </span>
@@ -488,13 +549,18 @@ export function Contact() {
               </div>
 
               {/* 4. PROJECT DETAILS (REQUIRED MIN 20 CHARS) */}
-              <div>
-                <label
-                  htmlFor="project-details"
-                  className="font-mono text-xs uppercase tracking-[0.16em] text-[#161513] font-medium block mb-2.5"
-                >
-                  4. Project Details *
-                </label>
+              <div id="field-details" className="scroll-mt-28">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
+                  <label
+                    htmlFor="project-details"
+                    className="font-mono text-xs uppercase tracking-[0.16em] text-[#161513] font-medium"
+                  >
+                    4. Project Details *
+                  </label>
+                  <span className="font-mono text-xs text-[#66615A]">
+                    {watchedDetails.trim().length}/20 min chars
+                  </span>
+                </div>
                 <textarea
                   id="project-details"
                   rows={4}
@@ -512,7 +578,7 @@ export function Contact() {
 
               {/* 5. CONTACT INFO */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div>
+                <div id="field-name" className="scroll-mt-28">
                   <label
                     htmlFor="contact-name"
                     className="font-mono text-xs uppercase tracking-[0.14em] text-[#161513] font-medium block mb-2"
@@ -535,7 +601,7 @@ export function Contact() {
                   )}
                 </div>
 
-                <div>
+                <div id="field-email" className="scroll-mt-28">
                   <label
                     htmlFor="contact-email"
                     className="font-mono text-xs uppercase tracking-[0.14em] text-[#161513] font-medium block mb-2"
