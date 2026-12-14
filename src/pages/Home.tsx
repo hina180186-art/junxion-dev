@@ -39,7 +39,7 @@ export function Home() {
       <SeoHead title={DEFAULT_SEO_TITLE} description={DEFAULT_SEO_DESCRIPTION} />
 
       {/* 1. HERO (#FAF8F3) */}
-      <section className="relative bg-architectural-grid overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-20 border-b border-[#E6E0D4]">
+      <section className="relative bg-architectural-grid overflow-hidden pt-7 pb-14 sm:pt-14 sm:pb-20 border-b border-[#E6E0D4]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[min(920px,95vw)] h-[360px] rounded-full blur-3xl opacity-55"
@@ -52,7 +52,7 @@ export function Home() {
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-5xl mx-auto text-center">
             <FadeUp immediate>
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] mb-5">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] mb-4 sm:mb-5">
                 FOUNDER-LED DIGITAL STUDIO · WEB / APPS / AI SYSTEMS
               </p>
             </FadeUp>
@@ -60,7 +60,7 @@ export function Home() {
             <SplitHeadline
               as="h1"
               immediate
-              className="font-display-hero text-[#161513] mb-5"
+              className="font-display-hero text-[#161513] mb-4 sm:mb-5"
             >
               Websites and systems that
               <br className="hidden lg:block" />{' '}
@@ -71,12 +71,16 @@ export function Home() {
             </SplitHeadline>
 
             <FadeUp immediate delay={0.1}>
-              <p className="font-body-fluid text-[#66615A] max-w-2xl mx-auto mb-8">
+              <p className="font-body-fluid text-[#66615A] max-w-2xl mx-auto mb-3">
                 I design and build websites, apps and automation for businesses that are done with
                 templates. You work directly with the person building it.
               </p>
 
-              <div className="flex flex-wrap items-center justify-center gap-3.5 mb-4">
+              <p className="text-sm sm:text-base font-medium text-[#66615A] max-w-2xl mx-auto mb-6 sm:mb-7">
+                Built for clinics, gyms, restaurants, shops and growing startups.
+              </p>
+
+              <div className="flex flex-wrap items-center justify-center gap-3.5 mb-3 sm:mb-4">
                 <Link
                   to="/contact"
                   className="group inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors shadow-[0_10px_28px_-8px_rgba(181,77,40,0.45)]"
@@ -100,10 +104,16 @@ export function Home() {
                 </Link>
               </div>
 
-              <p className="font-mono text-xs text-[#66615A] mb-7">Replies within 24 hours.</p>
+              <p className="font-mono text-xs text-[#66615A] mb-2 md:mb-7">
+                Replies within 24 hours.
+              </p>
+            </FadeUp>
+          </div>
 
-              {/* Glass Zone 2: Hero Floating Telemetry Pills */}
-              <div className="flex flex-wrap items-center justify-center gap-2">
+          <FadeUp immediate delay={0.16}>
+            <div className="flex flex-col">
+              {/* Glass Zone 2: Above showcase on desktop (>= 768px), below device preview on mobile (< 768px) */}
+              <div className="order-2 md:order-1 mt-6 md:mt-0 flex flex-wrap items-center justify-center gap-2">
                 {SITE_CONFIG.telemetryPills.map((pill) => (
                   <span
                     key={pill}
@@ -114,11 +124,11 @@ export function Home() {
                   </span>
                 ))}
               </div>
-            </FadeUp>
-          </div>
 
-          <FadeUp immediate delay={0.16}>
-            <HeroShowcase />
+              <div className="order-1 md:order-2">
+                <HeroShowcase />
+              </div>
+            </div>
           </FadeUp>
         </div>
       </section>

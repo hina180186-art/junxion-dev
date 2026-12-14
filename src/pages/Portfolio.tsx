@@ -100,18 +100,18 @@ export function Portfolio() {
                   {/* Visual Showcase Column */}
                   <div className="lg:col-span-7 relative bg-[#EAE4D8] border-b lg:border-b-0 lg:border-r border-[#E6E0D4] min-h-[280px] sm:min-h-[360px] lg:min-h-[420px] flex flex-col">
                     {/* Top Frame Metadata Bar */}
-                    <div className="h-10 px-4 sm:px-5 bg-[#FAF8F3] border-b border-[#E6E0D4] flex items-center justify-between gap-2 shrink-0">
-                      <div className="flex items-center gap-2.5">
-                        <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#161513] font-medium">
-                          {project.type}
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono text-[11px] uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full bg-[#F2EDE2] border border-[#E6E0D4] text-[#66615A]">
-                          Sample data
-                        </span>
+                    <div className="min-h-[44px] py-2 px-4 sm:px-5 bg-[#FAF8F3] border-b border-[#E6E0D4] flex flex-wrap items-center justify-between gap-2 shrink-0">
+                      <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#161513] font-medium whitespace-nowrap">
+                        {project.type}
+                      </span>
+                      <div className="flex items-center gap-2 shrink-0">
+                        {project.image && (
+                          <span className="font-mono text-[11px] uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full bg-[#F2EDE2] border border-[#E6E0D4] text-[#66615A] whitespace-nowrap">
+                            Sample data
+                          </span>
+                        )}
                         <span
-                          className={`font-mono text-[11px] uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full font-medium ${
+                          className={`font-mono text-[11px] uppercase tracking-[0.12em] px-2.5 py-0.5 rounded-full font-medium whitespace-nowrap ${
                             project.status === 'live'
                               ? 'bg-[#123C2D] text-[#FAF8F3]'
                               : 'bg-white border border-[#E6E0D4] text-[#B54D28]'
@@ -146,7 +146,7 @@ export function Portfolio() {
                               <ConceptMockup id={project.slug} />
                             </div>
 
-                            {/* Scaled companion mobile viewport frame */}
+                            {/* Scaled companion mobile viewport frame (Sample tag suppressed to ensure 1 tag per card) */}
                             <div
                               aria-hidden="true"
                               className="absolute right-5 bottom-4 w-[166px] h-[230px] rounded-[22px] bg-[#0B0F0D] p-2 border border-white/15 shadow-[0_24px_48px_-12px_rgba(11,15,13,0.45)]"
@@ -160,7 +160,7 @@ export function Portfolio() {
                                     transformOrigin: 'top left',
                                   }}
                                 >
-                                  <ConceptMockup id={project.slug} />
+                                  <ConceptMockup id={project.slug} showSampleTag={false} />
                                 </div>
                               </div>
                             </div>

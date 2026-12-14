@@ -1,16 +1,24 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { Calendar, Check } from 'lucide-react';
 
-export function ConceptMockup({ id }: { id: string }) {
+export function ConceptMockup({
+  id,
+  showSampleTag = true,
+}: {
+  id: string;
+  showSampleTag?: boolean;
+}) {
   if (id === 'steelkhata-ai') {
     return (
       <div className="w-full h-full bg-[#ECEAE3] p-4 sm:p-6 flex items-center justify-center overflow-hidden">
         <div className="w-full h-full rounded-xl bg-white border border-[#E6E0D4] shadow-lg flex flex-col overflow-hidden transition-transform duration-500 group-hover:scale-[1.02]">
           <div className="h-8 px-3.5 bg-[#FAF8F3] border-b border-[#E6E0D4] flex items-center justify-between gap-2">
             <span className="font-mono text-[10px] text-[#66615A]">steelkhata.sample</span>
-            <span className="font-mono text-[9px] uppercase px-2 py-0.5 rounded bg-[#F2EDE2] text-[#66615A]">
-              Sample data
-            </span>
+            {showSampleTag && (
+              <span className="font-mono text-[9px] uppercase px-2 py-0.5 rounded bg-[#F2EDE2] text-[#66615A]">
+                Sample data
+              </span>
+            )}
           </div>
           <div className="flex-1 p-3.5 bg-[#FAF8F3] grid grid-cols-12 gap-3 min-h-0">
             <div className="hidden sm:flex col-span-3 flex-col gap-1.5 bg-white rounded-lg border border-[#E6E0D4] p-2">
@@ -89,7 +97,7 @@ export function ConceptMockup({ id }: { id: string }) {
             <div className="space-y-1.5">
               <div className="px-2.5 py-1 rounded bg-white border border-[#E6E0D4] font-mono text-[8px] text-[#66615A] flex justify-between">
                 <span>Consultation</span>
-                <span>Sample data</span>
+                {showSampleTag && <span>Sample data</span>}
               </div>
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#B54D28] text-[#FAF8F3] font-mono text-[8px] font-medium">
                 <Calendar className="w-2.5 h-2.5" /> Book Visit
@@ -112,7 +120,7 @@ export function ConceptMockup({ id }: { id: string }) {
       <div className="w-full h-full bg-[#0B0F0D] p-4 sm:p-5 flex flex-col justify-between text-[#FAF8F3] overflow-hidden transition-transform duration-500 group-hover:scale-[1.02]">
         <div className="flex items-center justify-between font-mono text-[8px] uppercase tracking-[0.16em] text-[#A3ABA7]">
           <span>MEMBERSHIP PORTAL</span>
-          <span className="text-[#D4B996]">Sample data</span>
+          {showSampleTag && <span className="text-[#D4B996]">Sample data</span>}
         </div>
         <p className="font-sans text-lg sm:text-xl font-extrabold tracking-tight leading-none my-auto py-2">
           TRAIN WITH A CLEAR{' '}
@@ -139,7 +147,16 @@ export function ConceptMockup({ id }: { id: string }) {
       <div className="w-full max-w-4xl h-full rounded-xl bg-[#16130F] border border-[#D4B996]/25 flex flex-col overflow-hidden transition-transform duration-500 group-hover:scale-[1.02]">
         <div className="h-8 px-4 bg-[#0B0F0D] border-b border-white/10 flex items-center justify-between font-mono text-[9px] text-[#A3ABA7]">
           <span>royalmeridian.sample</span>
-          <span className="text-[#D4B996] uppercase">Venue Spaces &amp; Inquiry</span>
+          <div className="flex items-center gap-2">
+            <span className="text-[#D4B996] uppercase hidden sm:inline">
+              Venue Spaces &amp; Inquiry
+            </span>
+            {showSampleTag && (
+              <span className="px-2 py-0.5 rounded bg-white/10 text-[#FAF8F3] uppercase text-[8px]">
+                Sample data
+              </span>
+            )}
+          </div>
         </div>
         <div className="relative flex-1 p-5 flex items-center justify-between gap-4 overflow-hidden">
           <svg

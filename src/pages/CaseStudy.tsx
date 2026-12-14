@@ -151,9 +151,11 @@ export function CaseStudy() {
                   {project.slug} // preview
                 </span>
               </div>
-              <span className="font-mono text-xs uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full bg-[#F2EDE2] border border-[#E6E0D4] text-[#66615A]">
-                Sample data
-              </span>
+              {project.image && (
+                <span className="font-mono text-xs uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full bg-[#F2EDE2] border border-[#E6E0D4] text-[#66615A]">
+                  Sample data
+                </span>
+              )}
             </div>
 
             <div className="h-[280px] sm:h-[390px] md:h-[460px] w-full overflow-hidden">

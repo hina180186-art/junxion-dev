@@ -2,7 +2,6 @@ import { MouseEvent, useRef } from 'react';
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { ArrowUpRight, MessageSquare, ShieldCheck } from 'lucide-react';
 import { useDesktopFinePointer } from './MotionPrimitives';
-import { ConceptMockup } from './ConceptVisuals';
 
 /**
  * Multi-device Hero showcase (~1100px max width):
@@ -49,7 +48,7 @@ export function HeroShowcase() {
             ? { rotateX: smoothRotateX, rotateY: smoothRotateY, transformStyle: 'preserve-3d' }
             : undefined
         }
-        className="hidden lg:block relative pt-10 pb-12 px-10"
+        className="hidden lg:block relative pt-10 pb-16 px-10"
       >
         {/* Ambient Emerald + Terracotta Radial Backdrop */}
         <div
@@ -61,16 +60,38 @@ export function HeroShowcase() {
           }}
         />
 
-        {/* BACK LAYER: Website Concept Preview Card (The Royal Meridian) */}
+        {/* BACK LAYER: Text-free architectural preview shell (zero half-cut words) */}
         <div
           aria-hidden="true"
-          className="absolute left-4 top-0 w-[390px] h-[225px] rounded-2xl border border-[#D4B996]/35 overflow-hidden shadow-[0_24px_60px_-15px_rgba(11,15,13,0.35)] z-0 opacity-95"
+          className="absolute left-4 top-0 w-[390px] h-[225px] rounded-2xl bg-[#16130F] border border-[#D4B996]/35 overflow-hidden shadow-[0_24px_60px_-15px_rgba(11,15,13,0.35)] z-0 opacity-95 flex flex-col"
         >
-          <ConceptMockup id="the-royal-meridian" />
+          <div className="h-8 px-4 bg-[#0B0F0D] border-b border-white/10 flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-white/20" />
+            <span className="w-2 h-2 rounded-full bg-white/20" />
+            <span className="w-2 h-2 rounded-full bg-[#D4B996]/60" />
+          </div>
+          <div className="relative flex-1 overflow-hidden">
+            <div
+              className="absolute inset-0 opacity-50"
+              style={{
+                background:
+                  'radial-gradient(circle at 28% 40%, rgba(212, 185, 150, 0.22), transparent 60%)',
+              }}
+            />
+            <svg viewBox="0 0 390 190" aria-hidden="true" className="w-full h-full opacity-55">
+              <path
+                d="M28,190 L28,85 A42,42 0 0,1 112,85 L112,190 M138,190 L138,72 A46,46 0 0,1 230,72 L230,190 M256,190 L256,85 A42,42 0 0,1 340,85 L340,190"
+                fill="none"
+                stroke="#D4B996"
+                strokeOpacity="0.45"
+                strokeWidth="1.5"
+              />
+            </svg>
+          </div>
         </div>
 
         {/* MID LAYER: SteelKhata AI Clean Laptop-Style Browser Frame */}
-        <div className="relative z-10 mx-auto max-w-[710px] mt-10 rounded-2xl bg-white border border-[#E6E0D4] shadow-[0_32px_90px_-18px_rgba(11,15,13,0.22)] overflow-hidden">
+        <div className="relative z-10 mx-auto max-w-[660px] xl:max-w-[710px] mt-10 rounded-2xl bg-white border border-[#E6E0D4] shadow-[0_32px_90px_-18px_rgba(11,15,13,0.22)] overflow-hidden">
           <div className="h-9 px-4 bg-[#FAF8F3] border-b border-[#E6E0D4] flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-[#E6E0D4]" />
@@ -85,7 +106,7 @@ export function HeroShowcase() {
 
           <div className="grid grid-cols-12 bg-[#FAF8F3] min-h-[350px]">
             {/* Left Sidebar */}
-            <div className="col-span-3 bg-white border-r border-[#E6E0D4] p-4 flex flex-col justify-between">
+            <div className="col-span-3 bg-white border-r border-[#E6E0D4] p-4 flex flex-col gap-3">
               <div className="space-y-2">
                 <div className="font-sans text-xs font-bold text-[#161513] pb-2 border-b border-[#E6E0D4]">
                   SteelKhata AI
@@ -165,7 +186,7 @@ export function HeroShowcase() {
                 </svg>
               </div>
 
-              <div className="rounded-xl bg-white border border-[#E6E0D4] divide-y divide-[#E6E0D4] text-xs lg:mr-16">
+              <div className="rounded-xl bg-white border border-[#E6E0D4] divide-y divide-[#E6E0D4] text-xs lg:mr-24 xl:mr-16">
                 {[
                   { item: 'Sample SKU #104 · Coil Stock', status: 'Cash Entry' },
                   { item: 'Sample SKU #208 · Pipe Section', status: 'Credit Ledger' },
@@ -182,8 +203,8 @@ export function HeroShowcase() {
           </div>
         </div>
 
-        {/* Glass Zone 3 Edge HUD 1: Tucked along bottom-left outside mid frame */}
-        <div className="flex flex-col gap-1.5 absolute left-2 bottom-10 w-[195px] rounded-2xl bg-[#FAF8F3]/85 backdrop-blur-md border border-[#E6E0D4] p-4 shadow-[0_20px_48px_-12px_rgba(22,21,19,0.16)] z-20">
+        {/* Glass Zone 3 Edge HUD 1: Tucked cleanly along bottom-left outside mid frame */}
+        <div className="flex flex-col gap-1.5 absolute left-0 -bottom-1 w-[184px] xl:w-[195px] rounded-2xl bg-[#FAF8F3]/85 backdrop-blur-md border border-[#E6E0D4] p-4 shadow-[0_20px_48px_-12px_rgba(22,21,19,0.16)] z-20">
           <div className="flex items-center gap-2 text-[#161513]">
             <ShieldCheck className="w-4 h-4 text-[#B54D28]" strokeWidth={1.5} />
             <span className="font-mono text-[10px] uppercase tracking-[0.16em] font-medium">
