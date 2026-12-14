@@ -79,7 +79,7 @@ export function CaseStudy() {
 
               <Link
                 to="/work"
-                className="group inline-flex items-center gap-2 text-sm font-semibold text-[#161513] hover:text-[#B54D28] transition-colors rounded w-fit"
+                className="group inline-flex items-center gap-2 min-h-[44px] py-2 text-sm font-semibold text-[#161513] hover:text-[#B54D28] transition-colors rounded w-fit"
               >
                 <ArrowLeft
                   className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5"
@@ -93,7 +93,7 @@ export function CaseStudy() {
               className={`font-mono text-xs uppercase tracking-[0.16em] px-3 py-1 rounded-full font-medium ${
                 project.status === 'live'
                   ? 'bg-[#123C2D] text-[#FAF8F3]'
-                  : 'bg-[#F2EDE2] border border-[#E6E0D4] text-[#B54D28]'
+                  : 'bg-[#F2EDE2] border border-[#E6E0D4] text-[#9A3F1F]'
               }`}
             >
               {project.status === 'live' ? 'Live Project' : 'Studio Concept'}
@@ -206,7 +206,7 @@ export function CaseStudy() {
 
               <FadeUp delay={0.05}>
                 <div className="h-full rounded-2xl bg-[#F2EDE2] border border-[#E6E0D4] p-7 sm:p-8 space-y-3">
-                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#B54D28] block">
+                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#9A3F1F] block">
                     ARCHITECTURAL DIRECTION
                   </span>
                   <p className="font-body-fluid text-[#161513] leading-relaxed">
@@ -223,7 +223,7 @@ export function CaseStudy() {
       <section className="py-24 md:py-32 bg-[#F2EDE2] border-b border-[#E6E0D4]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-2xl mb-12">
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#B54D28] font-medium block mb-3">
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#9A3F1F] font-medium block mb-3">
               02 // DESIGN &amp; ARCHITECTURE DECISIONS
             </span>
             <SplitHeadline as="h2" className="font-section-h2 text-[#161513]">
@@ -322,7 +322,7 @@ export function CaseStudy() {
             </span>
             <Link
               to={`/work/${nextProject.slug}`}
-              className="group inline-flex items-center gap-2 font-sans text-xl sm:text-2xl font-bold text-[#161513] hover:text-[#B54D28] transition-colors rounded"
+              className="group inline-flex items-center gap-2 min-h-[44px] py-2 font-sans text-xl sm:text-2xl font-bold text-[#161513] hover:text-[#B54D28] transition-colors rounded"
             >
               <span>{nextProject.title}</span>
               <ArrowRight

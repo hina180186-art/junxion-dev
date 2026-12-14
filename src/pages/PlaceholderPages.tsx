@@ -10,7 +10,7 @@ export function NotFound() {
         noIndex
       />
       <div className="max-w-2xl mx-auto text-center">
-        <span className="inline-block font-mono text-xs uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-[#F2EDE2] border border-[#E6E0D4] text-[#B54D28] font-medium mb-5">
+        <span className="inline-block font-mono text-xs uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-[#F2EDE2] border border-[#E6E0D4] text-[#9A3F1F] font-medium mb-5">
           404 // PAGE NOT FOUND
         </span>
         <h1 className="font-display-hero text-[#161513] mb-4">

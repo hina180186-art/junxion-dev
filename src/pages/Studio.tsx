@@ -123,7 +123,7 @@ export function Studio() {
       <section className="py-24 md:py-32 bg-[#F2EDE2] border-b border-[#E6E0D4]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-2xl mb-12">
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#B54D28] font-medium block mb-3">
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#9A3F1F] font-medium block mb-3">
               HOW I WORK
             </span>
             <SplitHeadline as="h2" className="font-section-h2 text-[#161513]">
@@ -201,7 +201,7 @@ export function Studio() {
       <section className="py-24 md:py-32 bg-[#F2EDE2] border-b border-[#E6E0D4]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-2xl mb-12">
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#B54D28] font-medium block mb-3">
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#9A3F1F] font-medium block mb-3">
               STUDIO FIT
             </span>
             <SplitHeadline as="h2" className="font-section-h2 text-[#161513]">

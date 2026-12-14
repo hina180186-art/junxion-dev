@@ -66,7 +66,7 @@ export function Portfolio() {
                       type="button"
                       aria-pressed={isActive}
                       onClick={() => setActiveCategory(category)}
-                      className={`px-4 py-2 min-h-[42px] rounded-full text-xs sm:text-sm font-mono uppercase tracking-[0.14em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B54D28] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F3] ${
+                      className={`px-4 py-2 min-h-[44px] rounded-full text-xs sm:text-sm font-mono uppercase tracking-[0.14em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B54D28] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F3] ${
                         isActive
                           ? 'bg-[#B54D28] text-[#FAF8F3] font-medium'
                           : 'bg-white border border-[#E6E0D4] text-[#161513] hover:bg-[#F2EDE2]'
@@ -215,7 +215,7 @@ export function Portfolio() {
                     <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-[#E6E0D4]">
                       <Link
                         to={`/work/${project.slug}`}
-                        className="group/link inline-flex items-center gap-2 text-base font-semibold text-[#B54D28] hover:text-[#9A3F1F] transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B54D28]"
+                        className="group/link inline-flex items-center gap-2 min-h-[44px] py-2 text-base font-semibold text-[#B54D28] hover:text-[#9A3F1F] transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B54D28]"
                       >
                         <span>View Case</span>
                         <ArrowRight

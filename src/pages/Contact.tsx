@@ -353,10 +353,10 @@ export function Contact() {
                   <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#A3ABA7] block mb-2.5">
                     EMAIL DIRECTLY
                   </span>
-                  <div className="rounded-xl bg-[#141917] border border-white/10 px-4 py-3 flex items-center justify-between gap-3">
+                  <div className="rounded-xl bg-[#141917] border border-white/10 px-4 py-1.5 flex items-center justify-between gap-3">
                     <a
                       href={`mailto:${SITE_CONFIG.email.trim()}`}
-                      className="inline-flex items-center gap-2 text-sm font-medium text-[#FAF8F3] hover:text-[#D4B996] transition-colors truncate"
+                      className="inline-flex items-center gap-2 min-h-[44px] py-2 text-sm font-medium text-[#FAF8F3] hover:text-[#D4B996] transition-colors truncate"
                     >
                       <Mail className="w-4 h-4 text-[#D4B996] shrink-0" strokeWidth={1.5} />
                       <span className="truncate">{SITE_CONFIG.email.trim()}</span>
@@ -365,7 +365,7 @@ export function Contact() {
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 font-mono text-xs text-[#FAF8F3] shrink-0 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 font-mono text-xs text-[#FAF8F3] shrink-0 transition-colors"
                     >
                       {copiedEmail ? (
                         <>
@@ -567,7 +567,7 @@ export function Contact() {
                   aria-invalid={Boolean(errors.details)}
                   {...register('details')}
                   placeholder="What does your business do, and what should this project achieve? Add a link to your current site if you have one."
-                  className="w-full rounded-xl bg-[#FAF8F3] border border-[#E6E0D4] px-4 py-3 text-sm sm:text-base text-[#161513] placeholder:text-[#66615A]/70 focus:border-[#B54D28]"
+                  className="w-full rounded-xl bg-[#FAF8F3] border border-[#E6E0D4] px-4 py-3 text-sm sm:text-base text-[#161513] placeholder:text-[#66615A] focus:border-[#B54D28]"
                 />
                 {errors.details && (
                   <p role="alert" className="mt-2 text-xs font-medium text-[#C81E1E]">
@@ -691,7 +691,7 @@ export function Contact() {
                           href={briefWhatsappHref}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-full bg-[#B54D28] text-[#FAF8F3] text-xs font-semibold"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-[#B54D28] text-[#FAF8F3] text-xs font-semibold"
                         >
                           <span>Open WhatsApp Brief ↗</span>
                         </a>
@@ -699,7 +699,7 @@ export function Contact() {
                       {mailtoHref && (
                         <a
                           href={mailtoHref}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-full bg-white border border-[#E6E0D4] text-[#161513] text-xs font-semibold"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-white border border-[#E6E0D4] text-[#161513] text-xs font-semibold"
                         >
                           <span>Email Brief</span>
                         </a>
@@ -708,7 +708,7 @@ export function Contact() {
                         <button
                           type="button"
                           onClick={handleCopyEmail}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-full bg-white border border-[#E6E0D4] text-[#161513] text-xs font-semibold"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-white border border-[#E6E0D4] text-[#161513] text-xs font-semibold"
                         >
                           <span>{copiedEmail ? 'Email Copied' : 'Copy Email'}</span>
                         </button>

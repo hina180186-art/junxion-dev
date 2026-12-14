@@ -326,7 +326,7 @@ export function Home() {
                       {pillar.label}
                     </span>
                     {pillar.featured && (
-                      <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#B54D28] font-medium">
+                      <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#9A3F1F] font-medium">
                         Flagship Pillar
                       </span>
                     )}
@@ -544,7 +544,7 @@ export function Home() {
             <ul className="space-y-4">
               {SITE_CONFIG.fitList.goodFit.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm sm:text-base text-[#161513]">
-                  <span className="w-6 h-6 rounded-full bg-[#F2EDE2] text-[#B54D28] flex items-center justify-center shrink-0 mt-0.5">
+                  <span className="w-6 h-6 rounded-full bg-[#F2EDE2] text-[#9A3F1F] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-3.5 h-3.5" strokeWidth={2} />
                   </span>
                   <span>{item}</span>

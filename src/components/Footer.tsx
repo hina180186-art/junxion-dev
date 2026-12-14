@@ -4,7 +4,7 @@ import { Logo } from './Logo';
 import { getWhatsappUrl, SITE_CONFIG } from '../config/site';
 
 const FOOTER_LINK_CLASS =
-  'text-sm text-[#FAF8F3]/85 hover:text-[#D4B996] transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4B996] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0F0D]';
+  'inline-flex items-center min-h-[44px] py-1 md:min-h-0 md:py-0 text-sm text-[#FAF8F3]/85 hover:text-[#D4B996] transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4B996] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0F0D]';
 
 export function Footer() {
   const whatsappUrl = getWhatsappUrl(

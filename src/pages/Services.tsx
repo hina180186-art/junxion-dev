@@ -217,7 +217,7 @@ export function Services() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
-              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#B54D28] font-medium block mb-2.5">
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#9A3F1F] font-medium block mb-2.5">
                 01 // FLAGSHIP PILLAR
               </span>
               <SplitHeadline as="h2" className="font-section-h2 text-[#161513] mb-2">
