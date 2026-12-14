@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { getWhatsappUrl, SITE_CONFIG } from '../config/site';
+import { PROJECTS } from '../data/projects';
 import {
   FadeUp,
   JUNXION_EASE,
@@ -19,7 +20,11 @@ import {
 } from '../components/MotionPrimitives';
 import { HeroShowcase } from '../components/HeroShowcase';
 import { ConceptMockup, PhilosophyGlassSculpture } from '../components/ConceptVisuals';
-import { SeoHead } from '../components/SeoHead';
+import {
+  DEFAULT_SEO_DESCRIPTION,
+  DEFAULT_SEO_TITLE,
+  SeoHead,
+} from '../components/SeoHead';
 
 export function Home() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -31,10 +36,7 @@ export function Home() {
 
   return (
     <div className="bg-[#FAF8F3] text-[#161513]">
-      <SeoHead
-        title="JUNXION — Founder-Led Digital Studio | Websites, Apps & AI Systems"
-        description="I design and build websites, apps and automation for businesses that are done with templates. Work directly with the person building it."
-      />
+      <SeoHead title={DEFAULT_SEO_TITLE} description={DEFAULT_SEO_DESCRIPTION} />
 
       {/* 1. HERO (#FAF8F3) */}
       <section className="relative bg-architectural-grid overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-20 border-b border-[#E6E0D4]">
@@ -166,61 +168,57 @@ export function Home() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
           {/* SteelKhata AI (7 cols) */}
           <Link
-            to={`/work/${SITE_CONFIG.concepts[0].slug}`}
+            to={`/work/${PROJECTS[0].slug}`}
             className="lg:col-span-7 group rounded-2xl overflow-hidden border border-[#E6E0D4] bg-white flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B54D28]/45 hover:shadow-[0_20px_50px_-15px_rgba(22,21,19,0.1)]"
           >
             <div className="flex-1 min-h-[260px] sm:min-h-[340px]">
-              <ConceptMockup id={SITE_CONFIG.concepts[0].id} />
+              <ConceptMockup id={PROJECTS[0].slug} />
             </div>
             <div className="p-6 border-t border-[#E6E0D4] bg-white flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-2">
                   <span className="font-mono text-xs uppercase tracking-[0.16em] px-2.5 py-0.5 rounded-full bg-[#F2EDE2] border border-[#E6E0D4] text-[#161513]">
-                    {SITE_CONFIG.concepts[0].badge}
+                    {PROJECTS[0].status === 'live' ? 'Live Project' : 'Studio Concept'}
                   </span>
-                  <span className="font-mono text-xs text-[#66615A]">
-                    {SITE_CONFIG.concepts[0].categoryLabel}
-                  </span>
+                  <span className="font-mono text-xs text-[#66615A]">{PROJECTS[0].type}</span>
                 </div>
                 <h3 className="font-sans text-xl font-bold text-[#161513] mb-1">
-                  {SITE_CONFIG.concepts[0].title}
+                  {PROJECTS[0].title}
                 </h3>
-                <p className="text-sm text-[#66615A]">{SITE_CONFIG.concepts[0].problemLine}</p>
+                <p className="text-sm text-[#66615A]">{PROJECTS[0].problem}</p>
               </div>
               <span className="font-sans text-sm font-semibold text-[#B54D28] shrink-0 group-hover:translate-x-0.5 transition-transform duration-200">
-                {SITE_CONFIG.concepts[0].ctaLabel}
+                View Case →
               </span>
             </div>
           </Link>
 
           {/* Insta Skin Clinic + Apex Arena Gym (Stacked 5 cols) */}
           <div className="lg:col-span-5 flex flex-col gap-5 sm:gap-6">
-            {SITE_CONFIG.concepts.slice(1, 3).map((concept) => (
+            {PROJECTS.slice(1, 3).map((project) => (
               <Link
-                key={concept.id}
-                to={`/work/${concept.slug}`}
+                key={project.slug}
+                to={`/work/${project.slug}`}
                 className="group rounded-2xl overflow-hidden border border-[#E6E0D4] bg-white flex-1 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B54D28]/45 hover:shadow-[0_20px_50px_-15px_rgba(22,21,19,0.1)]"
               >
                 <div className="min-h-[168px] flex-1">
-                  <ConceptMockup id={concept.id} />
+                  <ConceptMockup id={project.slug} />
                 </div>
                 <div className="p-5 border-t border-[#E6E0D4] bg-white flex items-end justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2 mb-1.5">
                       <span className="font-mono text-xs uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full bg-[#F2EDE2] border border-[#E6E0D4] text-[#161513]">
-                        {concept.badge}
+                        {project.status === 'live' ? 'Live Project' : 'Studio Concept'}
                       </span>
-                      <span className="font-mono text-xs text-[#66615A]">
-                        {concept.categoryLabel}
-                      </span>
+                      <span className="font-mono text-xs text-[#66615A]">{project.type}</span>
                     </div>
                     <h3 className="font-sans text-lg font-bold text-[#161513] mb-0.5">
-                      {concept.title}
+                      {project.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#66615A]">{concept.problemLine}</p>
+                    <p className="text-xs sm:text-sm text-[#66615A]">{project.problem}</p>
                   </div>
                   <span className="font-sans text-xs sm:text-sm font-semibold text-[#B54D28] shrink-0 group-hover:translate-x-0.5 transition-transform duration-200">
-                    {concept.ctaLabel}
+                    View Case →
                   </span>
                 </div>
               </Link>
@@ -229,29 +227,27 @@ export function Home() {
 
           {/* The Royal Meridian (Full 12 cols) */}
           <Link
-            to={`/work/${SITE_CONFIG.concepts[3].slug}`}
+            to={`/work/${PROJECTS[3].slug}`}
             className="lg:col-span-12 group rounded-2xl overflow-hidden border border-[#E6E0D4] bg-white flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B54D28]/45 hover:shadow-[0_20px_50px_-15px_rgba(22,21,19,0.1)]"
           >
             <div className="h-[220px] sm:h-[290px]">
-              <ConceptMockup id={SITE_CONFIG.concepts[3].id} />
+              <ConceptMockup id={PROJECTS[3].slug} />
             </div>
             <div className="p-6 sm:px-8 border-t border-[#E6E0D4] bg-white flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-2">
                   <span className="font-mono text-xs uppercase tracking-[0.16em] px-2.5 py-0.5 rounded-full bg-[#F2EDE2] border border-[#E6E0D4] text-[#161513]">
-                    {SITE_CONFIG.concepts[3].badge}
+                    {PROJECTS[3].status === 'live' ? 'Live Project' : 'Studio Concept'}
                   </span>
-                  <span className="font-mono text-xs text-[#66615A]">
-                    {SITE_CONFIG.concepts[3].categoryLabel}
-                  </span>
+                  <span className="font-mono text-xs text-[#66615A]">{PROJECTS[3].type}</span>
                 </div>
                 <h3 className="font-sans text-xl font-bold text-[#161513] mb-1">
-                  {SITE_CONFIG.concepts[3].title}
+                  {PROJECTS[3].title}
                 </h3>
-                <p className="text-sm text-[#66615A]">{SITE_CONFIG.concepts[3].problemLine}</p>
+                <p className="text-sm text-[#66615A]">{PROJECTS[3].problem}</p>
               </div>
               <span className="font-sans text-sm font-semibold text-[#B54D28] shrink-0 group-hover:translate-x-0.5 transition-transform duration-200">
-                {SITE_CONFIG.concepts[3].ctaLabel}
+                View Case →
               </span>
             </div>
           </Link>

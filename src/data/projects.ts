@@ -14,6 +14,10 @@ export interface ProjectConcept {
   decisions: string[];
   scope: string[];
   builtWith: string;
+  relatedService: {
+    label: string;
+    href: string;
+  };
 }
 
 export const PROJECTS: ProjectConcept[] = [
@@ -39,6 +43,10 @@ export const PROJECTS: ProjectConcept[] = [
       'Trend curve area chart visualization',
     ],
     builtWith: 'Designed and prototyped in React + TypeScript + Tailwind CSS.',
+    relatedService: {
+      label: 'Apps & Web Platforms (BUILD)',
+      href: '/services#build',
+    },
   },
   {
     slug: 'insta-skin-clinic',
@@ -62,6 +70,10 @@ export const PROJECTS: ProjectConcept[] = [
       'Warm cream palette & custom SVG skincare bottle artwork',
     ],
     builtWith: 'Designed and prototyped in React + TypeScript + Tailwind CSS.',
+    relatedService: {
+      label: 'Websites & Automation Systems (BUILD)',
+      href: '/services#build',
+    },
   },
   {
     slug: 'apex-arena-gym',
@@ -84,6 +96,10 @@ export const PROJECTS: ProjectConcept[] = [
       'Direct Join Trial action styling',
     ],
     builtWith: 'Designed and prototyped in React + TypeScript + Tailwind CSS.',
+    relatedService: {
+      label: 'Conversion Websites (BUILD)',
+      href: '/services#build',
+    },
   },
   {
     slug: 'the-royal-meridian',
@@ -106,5 +122,9 @@ export const PROJECTS: ProjectConcept[] = [
       'Bronze, deep obsidian & warm ivory editorial visual system',
     ],
     builtWith: 'Designed and prototyped in React + TypeScript + Tailwind CSS.',
+    relatedService: {
+      label: 'Websites & Enquiry Flows (BUILD)',
+      href: '/services#build',
+    },
   },
 ];

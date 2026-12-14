@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom';
 import { FadeUp, SplitHeadline } from '../components/MotionPrimitives';
-import { SeoHead } from '../components/SeoHead';
+import { DEFAULT_SEO_DESCRIPTION, SeoHead } from '../components/SeoHead';
 
 export function Terms() {
   return (
     <div className="bg-[#FAF8F3] text-[#161513]">
       <SeoHead
-        title="Terms of Service — JUNXION DIGITAL STUDIO"
-        description="Terms governing project scope, fixed quotes, 50/50 payment milestones, revision checkpoints, intellectual property ownership, and third-party licences."
+        title="Terms of Service — JUNXION Digital Studio | Websites, Apps & AI Automation"
+        description={DEFAULT_SEO_DESCRIPTION}
       />
 
       <section className="relative bg-architectural-grid pt-14 pb-16 sm:pt-20 sm:pb-20 border-b border-[#E6E0D4]">

@@ -1,6 +1,6 @@
 import { getWhatsappUrl, SITE_CONFIG } from '../config/site';
 import { FadeUp, SplitHeadline } from '../components/MotionPrimitives';
-import { SeoHead } from '../components/SeoHead';
+import { DEFAULT_SEO_DESCRIPTION, SeoHead } from '../components/SeoHead';
 
 export function Privacy() {
   const emailAddress = SITE_CONFIG.email.trim();
@@ -12,8 +12,8 @@ export function Privacy() {
   return (
     <div className="bg-[#FAF8F3] text-[#161513]">
       <SeoHead
-        title="Privacy Policy — JUNXION DIGITAL STUDIO"
-        description="Privacy policy explaining how project enquiry details, Web3Forms submissions, Cloudflare Pages hosting, and Google Fonts requests are handled on junxion.dev."
+        title="Privacy Policy — JUNXION Digital Studio | Websites, Apps & AI Automation"
+        description={DEFAULT_SEO_DESCRIPTION}
       />
 
       <section className="relative bg-architectural-grid pt-14 pb-16 sm:pt-20 sm:pb-20 border-b border-[#E6E0D4]">

@@ -1,13 +1,3 @@
-export interface ConceptCaseStudy {
-  id: string;
-  slug: string;
-  title: string;
-  categoryLabel: string;
-  problemLine: string;
-  ctaLabel: string;
-  badge: string;
-}
-
 export interface ServicePillar {
   id: 'build' | 'brand' | 'grow';
   label: string;
@@ -38,45 +28,6 @@ export const SITE_CONFIG = {
     'SYSTEMS THAT WORK WHILE YOU SLEEP',
   ],
 
-  concepts: [
-    {
-      id: 'steelkhata-ai',
-      slug: 'steelkhata-ai',
-      title: 'SteelKhata AI',
-      categoryLabel: 'SaaS Dashboard',
-      problemLine: 'Multi-branch businesses lose hours reconciling stock and cash.',
-      ctaLabel: 'View Case ?',
-      badge: 'Studio Concept',
-    },
-    {
-      id: 'insta-skin-clinic',
-      slug: 'insta-skin-clinic',
-      title: 'Insta Skin Clinic',
-      categoryLabel: 'Healthcare Website',
-      problemLine: "Patients can't tell what treatments cost or how to book.",
-      ctaLabel: 'View Case ?',
-      badge: 'Studio Concept',
-    },
-    {
-      id: 'apex-arena-gym',
-      slug: 'apex-arena-gym',
-      title: 'Apex Arena Gym',
-      categoryLabel: 'Fitness Website',
-      problemLine: "Gym sites show photos; they don't sell memberships.",
-      ctaLabel: 'View Case ?',
-      badge: 'Studio Concept',
-    },
-    {
-      id: 'the-royal-meridian',
-      slug: 'the-royal-meridian',
-      title: 'The Royal Meridian',
-      categoryLabel: 'Hospitality Website',
-      problemLine: 'Venue enquiries get lost between a gallery and a phone call.',
-      ctaLabel: 'View Case ?',
-      badge: 'Studio Concept',
-    },
-  ] as ConceptCaseStudy[],
-
   pillars: [
     {
       id: 'build',
@@ -84,7 +35,7 @@ export const SITE_CONFIG = {
       title: 'Websites, apps and automation that do real work.',
       summary:
         'Custom websites, web apps and WhatsApp systems built to turn attention into enquiries, bookings and sales.',
-      ctaLabel: 'See Build ?',
+      ctaLabel: 'See Build →',
       href: '/services#build',
       featured: true,
       tags: ['Custom Websites', 'Web Platforms', 'WhatsApp & AI Flows'],
@@ -95,7 +46,7 @@ export const SITE_CONFIG = {
       title: 'An identity people remember.',
       summary:
         'Logos, brand systems, posters and social media designs that make you look as good as you are.',
-      ctaLabel: 'See Brand ?',
+      ctaLabel: 'See Brand →',
       href: '/services#brand',
       tags: ['Identity Systems', 'Posters & Print', 'Social Design Kits'],
     },
@@ -105,7 +56,7 @@ export const SITE_CONFIG = {
       title: 'Creative that earns attention.',
       summary:
         'Social media ad creatives and AI product visuals designed to stop the scroll and sell the offer.',
-      ctaLabel: 'See Grow ?',
+      ctaLabel: 'See Grow →',
       href: '/services#grow',
       tags: ['Ad Creatives', 'AI Product Visuals'],
     },
@@ -177,7 +128,7 @@ export const SITE_CONFIG = {
     },
     {
       q: 'How long does it take?',
-      a: 'Landing pages: 1�2 weeks. Business websites: 3�5 weeks. Apps and automation: scoped per project. You get a dated timeline before work starts.',
+      a: 'Landing pages: 1–2 weeks. Business websites: 3–5 weeks. Apps and automation: scoped per project. You get a dated timeline before work starts.',
     },
     {
       q: 'Who will I work with?',

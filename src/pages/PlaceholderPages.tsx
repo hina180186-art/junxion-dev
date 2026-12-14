@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom';
-import { SeoHead } from '../components/SeoHead';
+import { DEFAULT_SEO_DESCRIPTION, SeoHead } from '../components/SeoHead';
 
 export function NotFound() {
   return (
     <div className="bg-[#FAF8F3] min-h-[65vh] flex items-center py-20 px-5 sm:px-8 bg-architectural-grid">
       <SeoHead
-        title="Page Not Found — JUNXION DIGITAL STUDIO"
-        description="The requested page could not be found."
+        title="Page Not Found — JUNXION Digital Studio | Websites, Apps & AI Automation"
+        description={DEFAULT_SEO_DESCRIPTION}
+        noIndex
       />
       <div className="max-w-2xl mx-auto text-center">
         <span className="inline-block font-mono text-xs uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-[#F2EDE2] border border-[#E6E0D4] text-[#B54D28] font-medium mb-5">

@@ -1,5 +1,5 @@
 ﻿import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { getWhatsappUrl, SITE_CONFIG } from '../config/site';
 import { FadeUp, SplitHeadline } from '../components/MotionPrimitives';
-import { SeoHead } from '../components/SeoHead';
+import { DEFAULT_SEO_DESCRIPTION, SeoHead } from '../components/SeoHead';
 
 const SERVICE_OPTIONS = [
   'Website',
@@ -236,8 +236,8 @@ export function Contact() {
   return (
     <div className="bg-[#FAF8F3] text-[#161513]">
       <SeoHead
-        title="Contact — Tell Me What You're Building | JUNXION DIGITAL STUDIO"
-        description="Answer four quick questions and hear back directly from Mohid within 24 hours with honest next steps for your project."
+        title="Contact — JUNXION Digital Studio | Websites, Apps & AI Automation"
+        description={DEFAULT_SEO_DESCRIPTION}
       />
 
       {/* HERO (#FAF8F3) */}
@@ -685,7 +685,14 @@ export function Contact() {
               </div>
 
               <p className="font-mono text-xs text-[#66615A]">
-                Your details stay private. No newsletters.
+                Your details stay private. No newsletters.{' '}
+                <Link
+                  to="/privacy"
+                  className="text-[#161513] underline decoration-[#B54D28] underline-offset-4 hover:text-[#B54D28]"
+                >
+                  Privacy Policy
+                </Link>
+                .
               </p>
             </form>
           </div>

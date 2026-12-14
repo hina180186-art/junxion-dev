@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PROJECTS, ProjectCategory } from '../data/projects';
 import { ConceptMockup } from '../components/ConceptVisuals';
 import { FadeUp, SplitHeadline } from '../components/MotionPrimitives';
-import { SeoHead } from '../components/SeoHead';
+import { DEFAULT_SEO_DESCRIPTION, SeoHead } from '../components/SeoHead';
 
 const FILTER_OPTIONS: Array<'All' | ProjectCategory> = [
   'All',
@@ -25,8 +25,8 @@ export function Portfolio() {
   return (
     <div className="bg-[#FAF8F3] text-[#161513]">
       <SeoHead
-        title="Work — Four Studio Concepts Built Like Real Projects | JUNXION DIGITAL STUDIO"
-        description="Explore four self-initiated studio concepts across SaaS, healthcare, fitness, and hospitality—each designed around clear problem solving."
+        title="Work — JUNXION Digital Studio | Websites, Apps & AI Automation"
+        description={DEFAULT_SEO_DESCRIPTION}
       />
 
       {/* WORK HERO (#FAF8F3) */}

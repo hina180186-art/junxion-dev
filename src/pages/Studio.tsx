@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, X } from 'lucide-react';
 import { FadeUp, SplitHeadline } from '../components/MotionPrimitives';
-import { SeoHead } from '../components/SeoHead';
+import { DEFAULT_SEO_DESCRIPTION, SeoHead } from '../components/SeoHead';
 
 const WHY_FOUNDER_LED = [
   {
@@ -58,8 +58,8 @@ export function Studio() {
   return (
     <div className="bg-[#FAF8F3] text-[#161513]">
       <SeoHead
-        title="Studio — Founder-Led Digital Studio | JUNXION DIGITAL STUDIO"
-        description="Meet Mohid, founder of JUNXION Digital Studio. Work directly with the person designing and building your website, app, and automation system."
+        title="Studio — JUNXION Digital Studio | Websites, Apps & AI Automation"
+        description={DEFAULT_SEO_DESCRIPTION}
       />
 
       {/* HERO (#FAF8F3) */}
@@ -275,16 +275,29 @@ export function Studio() {
                 <p className="font-body-fluid text-[#A3ABA7] mb-7">
                   Tell me what you need built. Expect a direct reply within 24 hours.
                 </p>
-                <Link
-                  to="/contact"
-                  className="group inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors duration-200"
-                >
-                  <span>Start a Project</span>
-                  <ArrowRight
-                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                    strokeWidth={1.75}
-                  />
-                </Link>
+                <div className="flex flex-wrap items-center justify-center gap-3.5">
+                  <Link
+                    to="/contact"
+                    className="group inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors duration-200"
+                  >
+                    <span>Start a Project</span>
+                    <ArrowRight
+                      className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                      strokeWidth={1.75}
+                    />
+                  </Link>
+
+                  <Link
+                    to="/work"
+                    className="group inline-flex items-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/20 text-[#FAF8F3] text-base font-semibold transition-colors duration-200"
+                  >
+                    <span>See the Work</span>
+                    <ArrowRight
+                      className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                      strokeWidth={1.75}
+                    />
+                  </Link>
+                </div>
               </FadeUp>
             </div>
           </div>

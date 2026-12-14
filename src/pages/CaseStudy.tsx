@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
+import { SITE_CONFIG } from '../config/site';
 import { PROJECTS } from '../data/projects';
 import { ConceptMockup } from '../components/ConceptVisuals';
 import { FadeUp, SplitHeadline } from '../components/MotionPrimitives';
@@ -16,28 +17,77 @@ export function CaseStudy() {
 
   const project = PROJECTS[projectIndex];
   const nextProject = PROJECTS[(projectIndex + 1) % PROJECTS.length];
+  const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
+
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: `${baseUrl}/`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Work',
+        item: `${baseUrl}/work`,
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: project.title,
+        item: `${baseUrl}/work/${project.slug}`,
+      },
+    ],
+  };
 
   return (
     <div className="bg-[#FAF8F3] text-[#161513]">
       <SeoHead
-        title={`${project.title} — Case Study | JUNXION DIGITAL STUDIO`}
+        title={`${project.title} — JUNXION Digital Studio | Websites, Apps & AI Automation`}
         description={project.decision}
+        jsonLd={breadcrumbJsonLd}
       />
 
       {/* TOP BAR & CASE STUDY HERO (#FAF8F3) */}
       <section className="relative bg-architectural-grid pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-[#E6E0D4]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-8 mb-8 border-b border-[#E6E0D4]">
-            <Link
-              to="/work"
-              className="group inline-flex items-center gap-2 text-sm font-semibold text-[#161513] hover:text-[#B54D28] transition-colors rounded"
-            >
-              <ArrowLeft
-                className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5"
-                strokeWidth={1.75}
-              />
-              <span>Back to All Work</span>
-            </Link>
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-[#E6E0D4]">
+            <div className="flex flex-col gap-2">
+              <nav aria-label="Breadcrumb" className="font-mono text-xs text-[#66615A]">
+                <ol className="flex flex-wrap items-center gap-2">
+                  <li>
+                    <Link to="/" className="hover:text-[#161513] underline underline-offset-4">
+                      Home
+                    </Link>
+                  </li>
+                  <li aria-hidden="true">/</li>
+                  <li>
+                    <Link to="/work" className="hover:text-[#161513] underline underline-offset-4">
+                      Work
+                    </Link>
+                  </li>
+                  <li aria-hidden="true">/</li>
+                  <li aria-current="page" className="text-[#161513] font-medium">
+                    {project.title}
+                  </li>
+                </ol>
+              </nav>
+
+              <Link
+                to="/work"
+                className="group inline-flex items-center gap-2 text-sm font-semibold text-[#161513] hover:text-[#B54D28] transition-colors rounded w-fit"
+              >
+                <ArrowLeft
+                  className="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-0.5"
+                  strokeWidth={1.75}
+                />
+                <span>Back to All Work</span>
+              </Link>
+            </div>
 
             <span
               className={`font-mono text-xs uppercase tracking-[0.16em] px-3 py-1 rounded-full font-medium ${
@@ -237,11 +287,25 @@ export function CaseStudy() {
                 </p>
               </div>
 
-              <p className="text-sm text-[#A3ABA7] leading-relaxed border-t border-white/10 pt-5">
-                {project.status === 'concept'
-                  ? 'Self-initiated concept prototype built in code to demonstrate UX structure, responsive framing, and visual direction.'
-                  : 'Delivered custom build using modern web engineering.'}
-              </p>
+              <div className="space-y-4 border-t border-white/10 pt-5">
+                <p className="text-sm text-[#A3ABA7] leading-relaxed">
+                  {project.status === 'concept'
+                    ? 'Self-initiated concept prototype built in code to demonstrate UX structure, responsive framing, and visual direction.'
+                    : 'Delivered custom build using modern web engineering.'}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+                  <span className="font-mono uppercase tracking-[0.14em] text-[#D4B996]">
+                    Related service:
+                  </span>
+                  <Link
+                    to={project.relatedService.href}
+                    className="font-semibold text-[#FAF8F3] hover:text-[#D4B996] underline underline-offset-4 transition-colors"
+                  >
+                    {project.relatedService.label} →
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </div>

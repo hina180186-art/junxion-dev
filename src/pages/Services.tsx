@@ -1,7 +1,7 @@
 ﻿import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Info } from 'lucide-react';
 import { FadeUp, SplitHeadline } from '../components/MotionPrimitives';
-import { SeoHead } from '../components/SeoHead';
+import { DEFAULT_SEO_DESCRIPTION, SeoHead } from '../components/SeoHead';
 
 interface ServiceSubCard {
   code: string;
@@ -162,8 +162,8 @@ export function Services() {
   return (
     <div className="bg-[#FAF8F3] text-[#161513]">
       <SeoHead
-        title="Services — Build, Brand & Grow | JUNXION DIGITAL STUDIO"
-        description="Every project is custom-scoped and quoted after a short call. Explore Build (Websites, Apps, Automation), Brand (Logo & Creatives), and Grow (Ads & AI Visuals)."
+        title="Services — JUNXION Digital Studio | Websites, Apps & AI Automation"
+        description={DEFAULT_SEO_DESCRIPTION}
       />
 
       {/* HERO (#FAF8F3) */}
@@ -245,6 +245,27 @@ export function Services() {
               <SubgridServiceCard key={card.title} pillarLabel="BUILD" card={card} />
             ))}
           </div>
+
+          <div className="mt-6 pt-5 border-t border-[#E6E0D4] flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+            <span className="font-mono uppercase tracking-[0.14em] text-[#66615A]">
+              Related work:
+            </span>
+            <Link
+              to="/work/steelkhata-ai"
+              className="font-semibold text-[#161513] hover:text-[#B54D28] underline underline-offset-4 transition-colors"
+            >
+              SteelKhata AI →
+            </Link>
+            <span className="text-[#66615A]" aria-hidden="true">
+              ·
+            </span>
+            <Link
+              to="/work/apex-arena-gym"
+              className="font-semibold text-[#161513] hover:text-[#B54D28] underline underline-offset-4 transition-colors"
+            >
+              Apex Arena Gym →
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -283,6 +304,18 @@ export function Services() {
             {BRAND_CARDS.map((card) => (
               <SubgridServiceCard key={card.title} pillarLabel="BRAND" card={card} />
             ))}
+          </div>
+
+          <div className="mt-6 pt-5 border-t border-[#E6E0D4] flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+            <span className="font-mono uppercase tracking-[0.14em] text-[#66615A]">
+              Related work:
+            </span>
+            <Link
+              to="/work"
+              className="font-semibold text-[#161513] hover:text-[#B54D28] underline underline-offset-4 transition-colors"
+            >
+              See studio work →
+            </Link>
           </div>
         </div>
       </section>
@@ -331,6 +364,18 @@ export function Services() {
               buying.
             </p>
           </div>
+
+          <div className="mt-6 pt-5 border-t border-[#E6E0D4] flex flex-wrap items-center gap-3 text-xs sm:text-sm">
+            <span className="font-mono uppercase tracking-[0.14em] text-[#66615A]">
+              Related work:
+            </span>
+            <Link
+              to="/work"
+              className="font-semibold text-[#161513] hover:text-[#B54D28] underline underline-offset-4 transition-colors"
+            >
+              See studio work →
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -351,16 +396,29 @@ export function Services() {
                 </SplitHeadline>
               </div>
 
-              <Link
-                to="/contact"
-                className="group inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors shrink-0 self-start lg:self-auto"
-              >
-                <span>Start a Project</span>
-                <ArrowRight
-                  className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
-                  strokeWidth={1.75}
-                />
-              </Link>
+              <div className="flex flex-wrap items-center gap-3 shrink-0 self-start lg:self-auto">
+                <Link
+                  to="/contact"
+                  className="group inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors"
+                >
+                  <span>Start a Project</span>
+                  <ArrowRight
+                    className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                    strokeWidth={1.75}
+                  />
+                </Link>
+
+                <Link
+                  to="/work"
+                  className="group inline-flex items-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/20 text-[#FAF8F3] text-base font-semibold transition-colors"
+                >
+                  <span>See the Work</span>
+                  <ArrowRight
+                    className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                    strokeWidth={1.75}
+                  />
+                </Link>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
