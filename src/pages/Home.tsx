@@ -32,9 +32,9 @@ import { getWhatsappUrl } from '../config/site';
 const MARQUEE_ITEMS = [
   'WEBSITES THAT CONVERT',
   'CUSTOM WEB & MOBILE APPS',
-  'SEO THAT DOMINATES SEARCH',
+  'SEARCH-READY ARCHITECTURE',
   'AI ADS THAT STOP THE SCROLL',
-  'WHATSAPP SYSTEMS THAT WORK 24/7',
+  'AUTOMATED WHATSAPP FLOWS',
 ];
 
 interface IndustryCardData {
@@ -252,9 +252,9 @@ const TEAM_DISCIPLINES = [
 const FAQS = [
   {
     num: '01',
-    question: 'How long does a typical project take?',
+    question: 'How are project timelines planned?',
     answer:
-      'Focused landing pages ship in 1 to 2 weeks. Multi-page business websites typically take 3 to 5 weeks. Custom web applications, portals, and WhatsApp automation systems are scoped individually with clear milestone dates before we start.',
+      'Timelines depend directly on scope and technical complexity. After our discovery call, you receive a tailored milestone schedule mapping design checkpoints, development builds, and launch preparation.',
   },
   {
     num: '02',
@@ -270,21 +270,21 @@ const FAQS = [
   },
   {
     num: '04',
-    question: 'How do pricing and scoping work?',
+    question: 'How do scoping and pricing work?',
     answer:
-      'Every project is custom-quoted after a brief discovery call. Before any work begins, you receive a written scope detailing deliverables, timeline checkpoints, and a fixed price.',
+      'Every project is custom-quoted after an initial conversation. Before any work begins, you receive a clear written scope detailing deliverables, checkpoints, and the project proposal.',
   },
   {
     num: '05',
     question: 'Can you handle branding, copy, and AI ad visuals together?',
     answer:
-      'Yes. Visual identity, clear conversion copy, product visuals, and ad creative can all be scoped alongside your website or app so every customer touchpoint aligns.',
+      'Yes. Visual identity, conversion messaging, AI product visuals, and ad creative can all be scoped alongside your website or app so every customer touchpoint aligns.',
   },
   {
     num: '06',
-    question: 'What happens after launch?',
+    question: 'What happens at handover and launch?',
     answer:
-      'Once live on your domain, you receive 100% ownership of the codebase, design assets, and walkthrough documentation, plus optional ongoing improvements as your business grows.',
+      'Once tested and launched on your domain, you receive the agreed deliverables, walkthrough documentation, and account handover outlined in your written project proposal.',
   },
 ];
 
@@ -411,7 +411,7 @@ export function Home() {
 
               <Reveal immediate delay={0.3}>
                 <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-[#66615A]">
-                  REPLY WITHIN 24 HOURS · FIXED WRITTEN SCOPE BEFORE WORK STARTS
+                  DIRECT FOUNDER COMMUNICATION · WRITTEN SCOPE BEFORE WORK STARTS
                 </p>
               </Reveal>
             </div>
@@ -677,8 +677,8 @@ export function Home() {
                     Have a specific question?
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#A3ABA7]">
-                    Send a quick message with what you need built. Expect a clear response within 24
-                    hours.
+                    Send a quick message with what you need built for honest next steps directly from
+                    the founder.
                   </p>
                   <div className="mt-5 flex flex-col gap-2.5">
                     {whatsappDirectUrl && (
@@ -796,7 +796,7 @@ export function Home() {
                   </span>
                 </h2>
                 <p className="mt-2.5 text-sm leading-relaxed text-[#A3ABA7] sm:text-base">
-                  Share your project goals and receive a written scope, timeline, and fixed quote
+                  Share your project goals and receive a clear written scope and custom proposal
                   directly from the founder.
                 </p>
               </div>

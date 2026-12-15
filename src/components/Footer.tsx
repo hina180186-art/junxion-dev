@@ -136,16 +136,16 @@ export function Footer() {
               STUDIO
             </h3>
             <ul className="space-y-2.5 text-sm text-[#A3ABA7]">
-              <li>Remote-First · Global Time Zones</li>
-              <li>Direct Founder Execution</li>
-              <li>Replies Within 24 Hours</li>
+              <li>{SITE_CONFIG.availability.studioLocationLine}</li>
+              <li>{SITE_CONFIG.availability.studioModelLine}</li>
+              <li>{SITE_CONFIG.availability.studioScopeLine}</li>
             </ul>
             <div className="pt-4">
               <Link
                 to="/contact"
                 className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#D4B996] hover:text-[#FAF8F3] transition-colors"
               >
-                <span>Book a Project Call</span>
+                <span>Start a Project</span>
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>

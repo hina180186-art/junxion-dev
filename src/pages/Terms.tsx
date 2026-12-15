@@ -29,59 +29,57 @@ export function Terms() {
         </div>
       </section>
 
-      <section className="py-24 md:py-32 bg-[#FAF8F3]">
+      <section className="py-20 md:py-28 bg-[#FAF8F3]">
         <div className="max-w-4xl mx-auto px-5 sm:px-8 space-y-6">
           <article className="rounded-2xl bg-white border border-[#E6E0D4] p-7 sm:p-9 space-y-3">
             <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#B54D28] block">
-              01 // SCOPE &amp; QUOTES
+              01 // SCOPE &amp; AGREEMENTS
             </span>
-            <h2 className="font-sans text-xl font-bold text-[#161513]">Scope &amp; Quotes</h2>
+            <h2 className="font-sans text-xl font-bold text-[#161513]">Scope &amp; Proposals</h2>
             <p className="font-body-fluid text-[#66615A]">
               Every client engagement with JUNXION Digital Studio is governed by a written project
-              scope, dated delivery timeline, and fixed quote agreed upon in writing before work
-              begins. Work outside the agreed scope is quoted separately as an amendment before it
-              starts.
+              proposal outlining deliverables, milestones, timeline estimates, and fee terms agreed
+              upon in writing before work begins. Requests outside the agreed scope are estimated
+              separately prior to implementation.
             </p>
           </article>
 
           <article className="rounded-2xl bg-white border border-[#E6E0D4] p-7 sm:p-9 space-y-3">
             <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#B54D28] block">
-              02 // PAYMENT STRUCTURE
+              02 // PAYMENT &amp; MILESTONES
             </span>
             <h2 className="font-sans text-xl font-bold text-[#161513]">Payment Structure</h2>
             <p className="font-body-fluid text-[#66615A]">
-              Standard projects require 50% upfront to reserve schedule capacity and commence work,
-              with the remaining 50% due upon launch and handover. Larger multi-phase builds may use
-              an agreed milestone payment schedule defined in the written proposal.
+              Payment schedules, deposit requirements, and milestone invoicing are defined
+              specifically inside each written project proposal and mutual agreement.
             </p>
           </article>
 
           <article className="rounded-2xl bg-white border border-[#E6E0D4] p-7 sm:p-9 space-y-3">
             <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#B54D28] block">
-              03 // REVISIONS &amp; REMOTE DELIVERY
+              03 // FEEDBACK &amp; REMOTE DELIVERY
             </span>
             <h2 className="font-sans text-xl font-bold text-[#161513]">
-              Revisions &amp; Remote Delivery
+              Checkpoints &amp; Remote Delivery
             </h2>
             <p className="font-body-fluid text-[#66615A]">
-              Each project includes defined revision rounds aligned to scheduled checkpoints so
-              direction is approved progressively. All projects are delivered remotely across time
-              zones, with asynchronous updates provided via WhatsApp or email.
+              Revision rounds, checkpoint approvals, and communication cadence are set out in each
+              individual project agreement. Projects are delivered remotely across time zones via
+              email and WhatsApp.
             </p>
           </article>
 
           <article className="rounded-2xl bg-white border border-[#E6E0D4] p-7 sm:p-9 space-y-3">
             <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#B54D28] block">
-              04 // OWNERSHIP &amp; THIRD-PARTY LICENCES
+              04 // INTELLECTUAL PROPERTY &amp; THIRD-PARTY LICENCES
             </span>
             <h2 className="font-sans text-xl font-bold text-[#161513]">
-              Ownership &amp; Third-Party Licences
+              Deliverables &amp; Third-Party Licences
             </h2>
             <p className="font-body-fluid text-[#66615A]">
-              Full ownership of custom source code, design files, and project accounts created under
-              the agreed scope transfers to the client upon receipt of final payment. Any
-              third-party materials included in a build—such as typefaces, stock photography, APIs,
-              or AI generation tools—remain governed by their respective third-party licence terms.
+              Deliverable rights and asset handover terms are specified in each project agreement
+              following settlement of agreed fees. Third-party software, fonts, APIs, hosting
+              platforms, and external media remain subject to their respective licence terms.
             </p>
           </article>
 
@@ -93,10 +91,9 @@ export function Terms() {
               No Guarantee of Business Results
             </h2>
             <p className="font-body-fluid text-[#66615A]">
-              JUNXION designs and builds websites, applications, and creative assets to clear
-              usability and conversion standards, but makes no guarantee of specific revenue,
-              search rankings, traffic volume, ad campaign performance, or commercial outcomes after
-              launch.
+              JUNXION designs and engineers websites, applications, and creative assets to high
+              usability and quality standards, but makes no guarantee of revenue, search engine
+              rankings, traffic volume, ad campaign return, or commercial results after launch.
             </p>
           </article>
 

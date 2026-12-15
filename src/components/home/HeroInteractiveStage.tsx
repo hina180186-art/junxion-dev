@@ -216,7 +216,7 @@ export function HeroInteractiveStage() {
                   initial={reducedMotion ? false : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
-                  transition={{ duration: 0.24, ease: JUNXION_EASE }}
+                  transition={{ duration: 0.14, ease: JUNXION_EASE }}
                   className="space-y-4"
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -280,7 +280,7 @@ export function HeroInteractiveStage() {
                   initial={reducedMotion ? false : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
-                  transition={{ duration: 0.24, ease: JUNXION_EASE }}
+                  transition={{ duration: 0.14, ease: JUNXION_EASE }}
                   className="space-y-4"
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -335,7 +335,7 @@ export function HeroInteractiveStage() {
                   initial={reducedMotion ? false : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
-                  transition={{ duration: 0.24, ease: JUNXION_EASE }}
+                  transition={{ duration: 0.14, ease: JUNXION_EASE }}
                   className="space-y-4"
                 >
                   <div>
@@ -377,7 +377,7 @@ export function HeroInteractiveStage() {
                   initial={reducedMotion ? false : { opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
-                  transition={{ duration: 0.24, ease: JUNXION_EASE }}
+                  transition={{ duration: 0.14, ease: JUNXION_EASE }}
                   className="space-y-3"
                 >
                   <div>

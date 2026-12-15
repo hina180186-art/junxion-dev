@@ -16,25 +16,25 @@ const STEPS: ProcessStep[] = [
   {
     num: '01',
     title: 'Discover',
-    duration: 'Day 1–2',
+    duration: 'Alignment',
     description:
-      'We inspect your business goals, target buyers, current bottlenecks, and competitors to pinpoint what will actually move the needle.',
+      'We inspect your business goals, target buyers, current bottlenecks, and competitors to pinpoint what will matter most.',
     threshold: 0.14,
     icon: Compass,
   },
   {
     num: '02',
     title: 'Define',
-    duration: 'Day 3–4',
+    duration: 'Blueprint',
     description:
-      'You receive a clear written scope covering deliverables, technical architecture, timeline checkpoints, and a fixed project quote.',
+      'You receive a clear written scope covering deliverables, technical architecture, checkpoint milestones, and a tailored project proposal.',
     threshold: 0.38,
     icon: FileText,
   },
   {
     num: '03',
     title: 'Design & Build',
-    duration: 'Weekly Builds',
+    duration: 'Checkpoints',
     description:
       'Custom design, clean production code, and automation workflows built step by step with live preview links for direct feedback.',
     threshold: 0.62,
@@ -45,7 +45,7 @@ const STEPS: ProcessStep[] = [
     title: 'Launch & Handover',
     duration: 'Go Live',
     description:
-      'Full deployment on your domain, speed and mobile checks, walkthrough training, and 100% ownership of your code and assets.',
+      'Production deployment on your domain, speed and mobile checks, walkthrough guidance, and delivery of agreed project assets.',
     threshold: 0.84,
     icon: Rocket,
   },

@@ -11,21 +11,33 @@ export interface ServicePillar {
 
 export const SITE_CONFIG = {
   studioName: 'JUNXION DIGITAL STUDIO',
-  tagline: 'Founder-led. Custom-quoted. Built to convert.',
+  founderName: 'Mohid',
+  tagline: 'Founder-led. Custom-scoped. Engineered with care.',
   whatsappNumber: '923025175801',
   email: 'hello@junxion.dev',
   instagram: '',
   linkedin: '',
   siteUrl: 'https://junxion.dev',
 
+  /** Configurable live studio availability status */
+  availability: {
+    showIndicator: true,
+    acceptingProjects: true,
+    badgeLabel: 'Available for Projects',
+    unavailableLabel: 'By Enquiry',
+    studioLocationLine: 'Remote-First · Global Time Zones',
+    studioModelLine: 'Direct Founder Communication',
+    studioScopeLine: 'Custom Written Scope',
+  },
+
   telemetryPills: ['FOUNDER-LED', 'REACT + TYPESCRIPT', 'LAUNCH-READY', 'WHATSAPP-CONNECTED'],
 
   marqueeItems: [
-    'WEBSITES THAT SELL',
-    'APPS PEOPLE USE',
-    'ADS THAT STOP THE SCROLL',
-    'BRANDS THAT STICK',
-    'SYSTEMS THAT WORK WHILE YOU SLEEP',
+    'WEBSITES THAT CONVERT',
+    'CUSTOM WEB & MOBILE APPS',
+    'SEARCH-READY ARCHITECTURE',
+    'AI ADS THAT STOP THE SCROLL',
+    'WHATSAPP SYSTEMS THAT WORK 24/7',
   ],
 
   pillars: [
@@ -45,7 +57,7 @@ export const SITE_CONFIG = {
       label: 'BRAND',
       title: 'An identity people remember.',
       summary:
-        'Logos, brand systems, posters and social media designs that make you look as good as you are.',
+        'Logos, brand systems, posters and social media designs that look consistent across every customer touchpoint.',
       ctaLabel: 'See Brand →',
       href: '/services#brand',
       tags: ['Identity Systems', 'Posters & Print', 'Social Design Kits'],
@@ -55,7 +67,7 @@ export const SITE_CONFIG = {
       label: 'GROW',
       title: 'Creative that earns attention.',
       summary:
-        'Social media ad creatives and AI product visuals designed to stop the scroll and sell the offer.',
+        'Social media ad creatives and AI product visuals designed to communicate the offer clearly.',
       ctaLabel: 'See Grow →',
       href: '/services#grow',
       tags: ['Ad Creatives', 'AI Product Visuals'],
@@ -65,23 +77,23 @@ export const SITE_CONFIG = {
   philosophyCards: [
     {
       number: '01',
-      title: 'Sell first, decorate second.',
-      desc: "If an element doesn't help the visitor decide, it goes.",
+      title: 'Clarity before decoration.',
+      desc: "If an element doesn't help the visitor understand and act, it goes.",
     },
     {
       number: '02',
       title: "Fast or it doesn't ship.",
-      desc: 'Slow sites lose people before they read a word.',
+      desc: 'Clean code and lightweight assets respect your visitors’ time.',
     },
     {
       number: '03',
-      title: 'You talk to the builder.',
-      desc: 'No account managers. No lost briefs.',
+      title: 'Direct to the builder.',
+      desc: 'No account managers. No lost briefs between sales and engineering.',
     },
     {
       number: '04',
-      title: 'You own everything.',
-      desc: 'Code, files, accounts. No lock-in.',
+      title: 'Clear deliverables.',
+      desc: 'Every deliverable, milestone, and licensing term is written upfront.',
     },
   ],
 
@@ -89,66 +101,58 @@ export const SITE_CONFIG = {
     {
       num: '01',
       title: 'Discover',
-      desc: 'A 30-minute call. I learn your business, customers and goals.',
+      desc: 'An introductory call to learn your business, customers, and technical needs.',
     },
     {
       num: '02',
       title: 'Define',
-      desc: 'You get a written scope, timeline and fixed quote.',
+      desc: 'You receive a written scope covering deliverables, checkpoints, and project proposal.',
     },
     {
       num: '03',
       title: 'Design & Build',
-      desc: 'You review progress at set checkpoints, not at the end.',
+      desc: 'You review real progress at agreed checkpoints rather than waiting until the end.',
     },
     {
       num: '04',
       title: 'Launch & Handover',
-      desc: 'I deploy, test and walk you through everything.',
+      desc: 'Deployment, mobile verification, and clean walkthrough of your finished project.',
     },
   ],
 
   fitList: {
     goodFit: [
-      'You want a website or system that performs, not just exists.',
-      'You want a partner, not a vendor.',
-      'You value clear communication and speed.',
+      'You want a website or system engineered around clear business goals.',
+      'You value a direct working relationship with the builder.',
+      'You care about clear communication and thoughtful craft.',
     ],
     notAFit: [
-      'You want the cheapest option.',
-      'You want a template with your logo on it.',
-      'You want ten stakeholders approving every colour.',
+      'Price is your only decision criteria.',
+      'You want an off-the-shelf template with minor swaps.',
+      'You require a multi-layer committee approving every detail.',
     ],
   },
 
   faqs: [
     {
-      q: 'How much does a project cost?',
-      a: 'Every project is quoted after a short call. Scope decides the price, not a rate card. The budget range in the contact form helps me tell you quickly whether we fit.',
+      q: 'How are projects scoped and priced?',
+      a: 'Every project is custom-quoted after an initial conversation. Scope and complexity determine the proposal—not a generic rate card.',
     },
     {
-      q: 'How long does it take?',
-      a: 'Landing pages: 1–2 weeks. Business websites: 3–5 weeks. Apps and automation: scoped per project. You get a dated timeline before work starts.',
+      q: 'How are delivery timelines planned?',
+      a: 'Timelines depend on complexity and scope. Once we review your brief together, you receive an agreed milestone schedule before work starts.',
     },
     {
       q: 'Who will I work with?',
-      a: 'Directly with Mohid, the founder. No handoffs.',
+      a: 'Directly with Mohid, the founder, from initial call through launch.',
     },
     {
-      q: 'Do I own the work?',
-      a: 'Yes. Code, design files and accounts transfer to you on final payment.',
-    },
-    {
-      q: "What if I don't like the design?",
-      a: 'Each project includes defined revision rounds at every approval stage, so direction is fixed early, not after launch.',
-    },
-    {
-      q: 'How does payment work?',
-      a: '50% to start, 50% on launch. Larger projects are split into milestones.',
+      q: 'What does handover include?',
+      a: 'Clean production code, agreed project files, and onboarding notes as defined in your project scope.',
     },
     {
       q: 'Do you work with international clients?',
-      a: 'Yes. Remote, across time zones, with updates on WhatsApp or email.',
+      a: 'Yes. Remote collaboration across time zones with updates over WhatsApp or email.',
     },
   ],
 };

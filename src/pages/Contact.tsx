@@ -296,8 +296,8 @@ export function Contact() {
 
             <FadeUp immediate delay={0.1}>
               <p className="font-body-fluid text-[#66615A] max-w-2xl">
-                Answer four questions. You&apos;ll hear back within 24 hours with honest next steps,
-                even if that means I&apos;m not the right fit.
+                Answer four quick questions. You&apos;ll hear back promptly from the founder with
+                honest next steps, even if that means recommending another path.
               </p>
 
               {directWhatsappHref && (
@@ -322,8 +322,12 @@ export function Contact() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* DIRECT CONTACT DARK CARD: Second on Mobile, Left on Desktop */}
           <aside className="order-2 md:order-1 md:col-span-5">
-            <div className="rounded-2xl bg-[#0B0F0D] border border-white/10 text-[#FAF8F3] p-7 sm:p-8 space-y-6">
-              <div>
+            <div className="relative overflow-hidden rounded-[22px] bg-[#0B0F0D] border border-white/10 text-[#FAF8F3] p-7 sm:p-8 space-y-6 shadow-[0_24px_60px_-15px_rgba(11,15,13,0.4)]">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(18,60,45,0.55),transparent_70%)] blur-xl"
+              />
+              <div className="relative">
                 <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#D4B996] block mb-3">
                   DIRECT FOUNDER LINE
                 </span>
@@ -418,7 +422,7 @@ export function Contact() {
               />
 
               {/* 1. SERVICE (MULTI-SELECT, REQUIRED) */}
-              <div id="field-services" className="scroll-mt-28">
+              <div id="field-services" className="scroll-mt-36">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
                   <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#161513] font-medium">
                     1. Service (Select one or more) *
@@ -662,7 +666,7 @@ export function Contact() {
                     />
                     <div>
                       <p className="font-semibold">
-                        Received. I&apos;ll reply within 24 hours with next steps.
+                        Received. I&apos;ll reply promptly with honest next steps.
                       </p>
                       {cooldownSeconds > 0 && (
                         <p className="font-mono text-xs text-[#66615A] mt-1">

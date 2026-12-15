@@ -15,14 +15,14 @@ const BUILD_CARDS: ServiceSubCard[] = [
   {
     code: '01',
     title: 'Websites',
-    desc: 'Business sites, landing pages and online stores built to turn visits into enquiries and orders.',
+    desc: 'Business sites, landing pages and online stores engineered to turn visits into enquiries and orders.',
     deliverables: [
       'Custom design',
       'Responsive build',
-      'Speed and SEO setup',
+      'Search-ready HTML & metadata',
       'CMS or manageable content',
       'Store setup where needed',
-      'Launch and handover',
+      'Launch and handover guidance',
     ],
   },
   {
@@ -41,7 +41,7 @@ const BUILD_CARDS: ServiceSubCard[] = [
   {
     code: '03',
     title: 'Automation & WhatsApp Systems',
-    desc: 'Repetitive work, handled automatically.',
+    desc: 'Repetitive inquiry intake and routing, handled automatically.',
     deliverables: [
       'WhatsApp enquiry and booking flows',
       'Lead capture',
@@ -56,7 +56,7 @@ const BRAND_CARDS: ServiceSubCard[] = [
   {
     code: '01',
     title: 'Branding & Logo',
-    desc: 'A logo and a clear brand system you can use on your website, social media and print.',
+    desc: 'A wordmark and clear identity system ready for your website, social profiles, and print.',
     deliverables: [
       'Logo suite',
       'Colour and type system',
@@ -68,13 +68,13 @@ const BRAND_CARDS: ServiceSubCard[] = [
   {
     code: '02',
     title: 'Social Media & Print Creatives',
-    desc: 'Posters, post and story designs that look like one brand, ready to publish.',
-    note: 'Creative delivery only; no account management.',
+    desc: 'Posters, post and story designs that align around one identity, ready to publish.',
+    note: 'Creative delivery only; no social account management.',
     deliverables: [
       'Content direction',
       'Posters and print creatives',
       'Post and story templates',
-      'Monthly creative packs',
+      'Campaign creative packs',
     ],
   },
 ];
@@ -83,32 +83,32 @@ const GROW_CARDS: ServiceSubCard[] = [
   {
     code: '01',
     title: 'Social Media Ad Creatives',
-    desc: 'Ad designs and copy for Meta and Google, with variations so you can test what works.',
+    desc: 'Ad creative and copy for Meta and Google with structured variations ready to test.',
     deliverables: [
-      'Static and video ad creatives for Meta and Google',
+      'Static and motion ad creatives for Meta and Google',
       'Concepts and ad copy',
       'Multiple variations for testing',
-      'Platform-ready sizes',
+      'Platform-ready aspect ratios',
     ],
   },
   {
     code: '02',
     title: 'AI Product Visuals',
-    desc: 'Product and lifestyle images for your ads and store, without a photoshoot.',
+    desc: 'Product and lifestyle visual sets generated and refined cleanly without studio shoots.',
     deliverables: [
-      'AI-generated product shots',
-      'Lifestyle scenes',
-      'Hand-refined finals',
-      'Usage-ready files',
+      'AI-generated product scenes',
+      'Lifestyle backdrops',
+      'Refined final exports',
+      'Ad-ready aspect formats',
     ],
   },
 ];
 
 const QUOTE_STEPS = [
-  { num: '01', text: 'You send the brief and a budget range.' },
-  { num: '02', text: 'We talk for 30 minutes.' },
-  { num: '03', text: 'You receive a written scope, timeline and fixed price.' },
-  { num: '04', text: '50% starts the work.' },
+  { num: '01', text: 'Share your project brief and target scope.' },
+  { num: '02', text: 'Connect directly with the founder to align on goals.' },
+  { num: '03', text: 'Review a written scope, checkpoint schedule, and custom proposal.' },
+  { num: '04', text: 'Kick off the build with direct checkpoint previews.' },
 ];
 
 function SubgridServiceCard({
@@ -119,8 +119,7 @@ function SubgridServiceCard({
   card: ServiceSubCard;
 }) {
   return (
-    <div className="rounded-2xl bg-white border border-[#E6E0D4] p-7 sm:p-8 flex flex-col gap-5 md:row-span-5 md:grid md:grid-rows-subgrid md:gap-y-0 transition-all duration-200 hover:-translate-y-1 hover:border-[#B54D28]/40 hover:shadow-[0_18px_44px_-15px_rgba(22,21,19,0.08)]">
-      {/* Row 1: Eyebrow + Title */}
+    <div className="rounded-[22px] bg-white border border-[#E6E0D4] p-7 sm:p-8 flex flex-col gap-5 md:row-span-5 md:grid md:grid-rows-subgrid md:gap-y-0 transition-all duration-200 hover:-translate-y-1 hover:border-[#B54D28]/40 hover:shadow-[0_18px_44px_-15px_rgba(22,21,19,0.08)]">
       <div className="pb-2">
         <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] block mb-3">
           {pillarLabel} · {card.code}
@@ -128,17 +127,14 @@ function SubgridServiceCard({
         <h3 className="font-sans text-2xl font-bold text-[#161513]">{card.title}</h3>
       </div>
 
-      {/* Row 2: Description */}
       <p className="text-sm sm:text-base text-[#66615A] leading-relaxed pb-6">{card.desc}</p>
 
-      {/* Row 3: Hairline Divider + Unified "You get" label */}
       <div className="pt-5 border-t border-[#E6E0D4] pb-3">
         <span className="font-mono text-xs tracking-[0.12em] text-[#B54D28] font-medium block">
-          You get
+          Scope includes
         </span>
       </div>
 
-      {/* Row 4: Deliverables List */}
       <ul className="space-y-2.5 pb-4">
         {card.deliverables.map((item) => (
           <li key={item} className="flex items-start gap-2.5 text-sm text-[#161513]">
@@ -148,7 +144,6 @@ function SubgridServiceCard({
         ))}
       </ul>
 
-      {/* Row 5: Optional Scope Note pinned consistently at the bottom row */}
       <div>
         {card.note ? (
           <p className="pt-3 text-xs text-[#66615A] leading-relaxed">{card.note}</p>
@@ -171,13 +166,13 @@ export function Services() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-4xl">
             <FadeUp immediate>
-              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] block mb-4">
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#9A3F1F] font-medium block mb-4">
                 SERVICES
               </span>
             </FadeUp>
 
             <SplitHeadline as="h1" immediate className="font-display-hero text-[#161513] mb-5">
-              Three pillars. One person accountable for{' '}
+              Three pillars. Direct founder accountability for{' '}
               <span className="font-serif italic font-normal text-[#B54D28] lg:whitespace-nowrap">
                 all of them.
               </span>
@@ -185,8 +180,8 @@ export function Services() {
 
             <FadeUp immediate delay={0.1}>
               <p className="font-body-fluid text-[#66615A] max-w-2xl mb-8">
-                Every project is custom-scoped and quoted after a short call. Below is what each
-                pillar covers and what you receive.
+                Every engagement is custom-scoped in writing after a brief discovery conversation.
+                Inspect what each pillar covers below.
               </p>
 
               <div className="flex flex-wrap gap-2.5">
@@ -212,7 +207,7 @@ export function Services() {
       {/* PILLAR 1 — BUILD (FLAGSHIP LARGEST BLOCK ON #F2EDE2) */}
       <section
         id="build"
-        className="scroll-mt-28 bg-[#F2EDE2] border-b border-[#E6E0D4] py-24 md:py-32"
+        className="scroll-mt-28 bg-[#F2EDE2] border-b border-[#E6E0D4] py-20 md:py-24"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -232,7 +227,7 @@ export function Services() {
               to="/contact?service=build"
               className="group inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors shrink-0 self-start md:self-auto"
             >
-              <span>Get a Build Quote</span>
+              <span>Request a Build Scope</span>
               <ArrowRight
                 className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
                 strokeWidth={1.75}
@@ -272,12 +267,12 @@ export function Services() {
       {/* PILLAR 2 — BRAND (#FAF8F3) */}
       <section
         id="brand"
-        className="scroll-mt-28 bg-[#FAF8F3] border-b border-[#E6E0D4] py-24 md:py-32"
+        className="scroll-mt-28 bg-[#FAF8F3] border-b border-[#E6E0D4] py-20 md:py-24"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
-              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] block mb-2.5">
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#B54D28] block mb-2.5">
                 02 // IDENTITY PILLAR
               </span>
               <SplitHeadline as="h2" className="font-section-h2 text-[#161513] mb-2">
@@ -292,7 +287,7 @@ export function Services() {
               to="/contact?service=brand"
               className="group inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors shrink-0 self-start md:self-auto"
             >
-              <span>Get a Brand Quote</span>
+              <span>Request a Brand Scope</span>
               <ArrowRight
                 className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
                 strokeWidth={1.75}
@@ -323,19 +318,19 @@ export function Services() {
       {/* PILLAR 3 — GROW (#F2EDE2) */}
       <section
         id="grow"
-        className="scroll-mt-28 bg-[#F2EDE2] border-b border-[#E6E0D4] py-24 md:py-32"
+        className="scroll-mt-28 bg-[#F2EDE2] border-b border-[#E6E0D4] py-20 md:py-24"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
-              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] block mb-2.5">
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#9A3F1F] block mb-2.5">
                 03 // CREATIVE PILLAR
               </span>
               <SplitHeadline as="h2" className="font-section-h2 text-[#161513] mb-2">
                 GROW
               </SplitHeadline>
               <p className="font-sans text-lg sm:text-xl font-medium text-[#161513]">
-                Creative that earns attention.
+                Creative built to earn attention.
               </p>
             </div>
 
@@ -343,7 +338,7 @@ export function Services() {
               to="/contact?service=grow"
               className="group inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors shrink-0 self-start md:self-auto"
             >
-              <span>Get a Growth Quote</span>
+              <span>Request a Creative Scope</span>
               <ArrowRight
                 className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
                 strokeWidth={1.75}
@@ -379,19 +374,28 @@ export function Services() {
         </div>
       </section>
 
-      {/* HOW QUOTES WORK (#FAF8F3 BAND CONTAINING SOLID #0B0F0D DARK CARD) */}
-      <section className="bg-[#FAF8F3] py-24 md:py-32 px-5 sm:px-8">
+      {/* HOW SCOPING WORKS (#FAF8F3 CONTAINING OBSIDIAN GLASS CARD) */}
+      <section className="bg-[#FAF8F3] py-16 md:py-20 px-5 sm:px-8">
         <div className="max-w-7xl mx-auto">
-          <div className="rounded-3xl bg-[#0B0F0D] border border-white/10 text-[#FAF8F3] p-8 sm:p-12 lg:p-14">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 pb-8 border-b border-white/10">
+          <div className="relative overflow-hidden rounded-[24px] bg-[#0B0F0D] border border-white/10 text-[#FAF8F3] p-8 sm:p-10 lg:p-12 shadow-[0_28px_70px_-20px_rgba(11,15,13,0.45)]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-20 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(18,60,45,0.6),transparent_70%)] blur-2xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -right-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(181,77,40,0.32),transparent_70%)] blur-2xl"
+            />
+
+            <div className="relative flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 pb-8 border-b border-white/10">
               <div>
                 <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#D4B996] block mb-2.5">
-                  HOW QUOTES WORK
+                  HOW SCOPING WORKS
                 </span>
                 <SplitHeadline as="h2" className="font-section-h2 text-[#FAF8F3]">
                   Custom scope.{' '}
                   <span className="font-serif italic font-normal text-[#D4B996] lg:whitespace-nowrap">
-                    Fixed quote.
+                    Clear plan.
                   </span>
                 </SplitHeadline>
               </div>
@@ -421,11 +425,11 @@ export function Services() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {QUOTE_STEPS.map((step) => (
                 <div
                   key={step.num}
-                  className="rounded-2xl bg-[#111614] border border-white/10 p-6 space-y-3"
+                  className="rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md p-6 space-y-3"
                 >
                   <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#D4B996] block">
                     STEP {step.num}

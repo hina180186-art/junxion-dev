@@ -216,9 +216,11 @@ function CapabilityVisual({ activeId }: { activeId: string }) {
             </span>
           </div>
           <div className="rounded-xl border border-[#E6E0D4] bg-white p-3.5 shadow-sm">
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] text-[#123C2D]">https://yourdomain.com/book</span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#E6F0EC] px-2 py-0.5 font-mono text-[10px] text-[#123C2D]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono text-[10px] text-[#123C2D] break-all">
+                https://yourdomain.com/book
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#E6F0EC] px-2 py-0.5 font-mono text-[10px] text-[#123C2D] shrink-0">
                 <TrendingUp className="h-2.5 w-2.5" /> Schema Valid
               </span>
             </div>

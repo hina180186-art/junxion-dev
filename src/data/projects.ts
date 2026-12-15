@@ -6,6 +6,11 @@ export interface ProjectConcept {
   category: ProjectCategory;
   type: string;
   status: 'concept' | 'live';
+  visualDirection: string;
+  typographyNote: string;
+  paletteTokens: string[];
+  clientName?: string;
+  year?: string;
   liveUrl?: string;
   image?: string;
   imageAlt?: string;
@@ -25,22 +30,25 @@ export const PROJECTS: ProjectConcept[] = [
     slug: 'steelkhata-ai',
     title: 'SteelKhata AI',
     category: 'SaaS',
-    type: 'SaaS Dashboard',
+    type: 'SaaS Operations Platform',
     status: 'concept',
+    visualDirection: 'High-clarity industrial ledger UI on crisp cool-ivory surfaces',
+    typographyNote: 'Plus Jakarta Sans tabular UI paired with JetBrains Mono branch telemetry',
+    paletteTokens: ['#123C2D', '#FAF8F3', '#0B0F0D', '#B54D28'],
     problem:
-      'Multi-branch businesses reconcile stock and cash across spreadsheets. Errors hide until month-end.',
+      'Multi-branch businesses reconcile stock and cash across scattered spreadsheets, hiding discrepancies until month-end.',
     decision:
-      'One dashboard for inventory, finances and branch performance. Numbers first, decoration last.',
+      'Unify stock ledger, branch output, and inventory velocity in a clean single-pane workspace built for daily speed.',
     decisions: [
-      'A dedicated left rail separates Stock Ledger, Cash / Credit, and Branch Reports cleanly so financial views stay uncluttered.',
-      'Top summary cards keep active yards, indexed sample SKUs, and auto-sync status legible above the main workspace.',
-      'A compact Branch A, B, and C unit breakdown pairs directly with a smooth stock trend curve for fast scanning.',
+      'A dedicated left rail separates Stock Ledger, Cash / Credit, and Branch Reports so operational views remain focused.',
+      'Top summary cards keep active yards, indexed sample SKUs, and auto-sync status legible above the main table.',
+      'Branch A, B, and C breakdowns sit beside a clean velocity curve so managers spot inventory swings immediately.',
     ],
     scope: [
-      'SaaS dashboard UI prototype',
-      'Sidebar view structure (Stock Ledger, Cash / Credit, Branch Reports)',
-      'Multi-branch stock table labelled with sample data',
-      'Trend curve area chart visualization',
+      'Desktop + mobile responsive SaaS interface direction',
+      'Navigation structure across Stock, Cash, and Branch views',
+      'Multi-branch ledger table clearly labelled as sample data',
+      'SVG velocity curve and compact mobile supervisor card',
     ],
     builtWith: 'Designed and prototyped in React + TypeScript + Tailwind CSS.',
     relatedService: {
@@ -52,22 +60,25 @@ export const PROJECTS: ProjectConcept[] = [
     slug: 'insta-skin-clinic',
     title: 'Insta Skin Clinic',
     category: 'Healthcare',
-    type: 'Clinic Website + Booking',
+    type: 'Clinical Brand & Booking Site',
     status: 'concept',
+    visualDirection: 'Warm apothecary editorial aesthetic balancing calm trust with booking clarity',
+    typographyNote: 'Fraunces editorial italic headings paired with clean Plus Jakarta Sans copy',
+    paletteTokens: ['#FAF8F3', '#F2EDE2', '#B54D28', '#123C2D'],
     problem:
-      "Patients can't tell which treatment fits them or how to book, so they leave or call.",
+      "Patients struggle to tell which clinical treatment fits their skin concern or where to book, causing them to leave before enquiring.",
     decision:
-      'Treatments organised by concern, with booking one tap away on every screen.',
+      'Lead with concern-first treatment categories, transparent consultation guidance, and a clear booking path.',
     decisions: [
-      'Editorial sans and italic serif typography softens clinical messaging while keeping consultation context scannable.',
-      'A direct Consultation preview row (clearly labelled as sample data) sits immediately above a high-contrast Book Visit button.',
-      'A warm cream asymmetric frame pairs visual product identity beside treatment copy with zero excess visual clutter.',
+      'Editorial sans and italic serif typography softens clinical messaging while keeping treatment guidance easy to scan.',
+      'Interactive concern chips sit directly alongside consultation context and a clear Book Visit call to action.',
+      'Custom vector apothecary vessel illustration and warm ivory surfaces create distinct hospitality-grade warmth.',
     ],
     scope: [
-      'Clinic landing module & booking callout prototype',
-      'Consultation & sample data summary row',
-      'High-contrast Book Visit action trigger',
-      'Warm cream palette & custom SVG skincare bottle artwork',
+      'Editorial clinic landing architecture & visual identity',
+      'Concern-grouped treatment selector & sample consultation summary',
+      'Accessible mobile-first Book Visit conversion flow',
+      'Custom warm-ivory palette and SVG botanical artwork',
     ],
     builtWith: 'Designed and prototyped in React + TypeScript + Tailwind CSS.',
     relatedService: {
@@ -79,21 +90,25 @@ export const PROJECTS: ProjectConcept[] = [
     slug: 'apex-arena-gym',
     title: 'Apex Arena Gym',
     category: 'Fitness',
-    type: 'Fitness Website',
+    type: 'Athletic Club & Membership Site',
     status: 'concept',
-    problem: 'Gym sites show photos but make pricing and programmes hard to find.',
+    visualDirection: 'Bold dark athletic editorial with kinetic contrast and clear tier hierarchy',
+    typographyNote: 'Tight-tracked bold display sans paired with crisp mono timetable labels',
+    paletteTokens: ['#0B0F0D', '#B54D28', '#D4B996', '#FAF8F3'],
+    problem:
+      'Fitness club websites bury membership structure, coaching programmes, and trial signups behind noisy photo sliders.',
     decision:
-      'Membership plans and programmes sit above the fold, with a join action on every section.',
+      'Bring programmes, daily schedule cues, and side-by-side membership passes directly above the fold.',
     decisions: [
-      'High-contrast obsidian surfaces paired with terracotta and warm champagne highlight membership intent ahead of photo sliders.',
-      'Above-the-fold portal headline ("Train with a clear plan.") leads directly into side-by-side plan options.',
-      'Monthly Pass and Coached Tier cards pair structured access summaries with an immediate Join Trial action.',
+      'Deep obsidian grounds contrasted with terracotta and warm champagne draw focus straight to membership action.',
+      'Above-the-fold portal headline pairs with daily Strength Lab and Conditioning schedule indicators.',
+      'Monthly Pass and Coached Tier cards sit cleanly side by side ahead of a prominent Join Trial action.',
     ],
     scope: [
-      'Dark-ground membership portal prototype',
-      'Above-the-fold conversion headline & portal header',
-      'Two-column Monthly Pass and Coached Tier sample tier cards',
-      'Direct Join Trial action styling',
+      'High-contrast athletic web direction & membership flow',
+      'Training programme & timetable preview module',
+      'Side-by-side Monthly Pass vs. Coached Tier sample comparison',
+      'Mobile-ready quick trial enrollment UI',
     ],
     builtWith: 'Designed and prototyped in React + TypeScript + Tailwind CSS.',
     relatedService: {
@@ -105,21 +120,25 @@ export const PROJECTS: ProjectConcept[] = [
     slug: 'the-royal-meridian',
     title: 'The Royal Meridian',
     category: 'Hospitality',
-    type: 'Hospitality Website',
+    type: 'Hospitality & Event Venue Site',
     status: 'concept',
-    problem: 'Venue enquiries stall between a photo gallery and a phone call.',
+    visualDirection: 'Espresso-dark colonnade architecture with classical serif prestige',
+    typographyNote: 'Fraunces display serif paired with refined champagne architectural hairline geometry',
+    paletteTokens: ['#17130E', '#D4B996', '#FAF8F3', '#B54D28'],
+    problem:
+      'Event venue prospects drop off between passive photo galleries and slow, unclear private booking forms.',
     decision:
-      'Each space gets its own page with capacity, use cases and a direct enquiry form.',
+      'Present architectural spaces with instant capacity cues and a direct venue enquiry module in view.',
     decisions: [
-      'Architectural SVG arch linework over a dark warm backdrop establishes hospitality character without bloated media.',
-      'Serif display typography pairs directly with a floating Direct Venue Brief card pinned to the right edge of the hero.',
-      'Browser header bar links Venue Spaces & Inquiry cues directly to a Capacity & Date Check brief action.',
+      'Architectural SVG colonnade arches over a dark warm backdrop communicate venue stature without heavy downloads.',
+      'Classical display serif lettering sits beside an editorial Direct Venue Brief card pinned in the hero.',
+      'Suite options and Capacity & Date Check controls keep private event enquiries structured from step one.',
     ],
     scope: [
-      'Hospitality hero & venue inquiry prototype',
-      'Custom SVG colonnade arch illustration',
-      'Pinned Direct Venue Brief (Capacity & Date Check) action card',
-      'Bronze, deep obsidian & warm ivory editorial visual system',
+      'Hospitality hero direction & architectural venue framing',
+      'Custom SVG colonnade arch composition',
+      'Direct Venue Brief capacity & date check module',
+      'Antique bronze, obsidian & warm ivory visual language',
     ],
     builtWith: 'Designed and prototyped in React + TypeScript + Tailwind CSS.',
     relatedService: {

@@ -81,6 +81,10 @@ export function Navbar() {
   const whatsappHref = getWhatsappUrl(
     `Hi Mohid, I'm interested in a project with ${SITE_CONFIG.studioName}.`
   );
+  const { availability } = SITE_CONFIG;
+  const statusText = availability.acceptingProjects
+    ? availability.badgeLabel
+    : availability.unavailableLabel;
 
   return (
     <>
@@ -140,10 +144,23 @@ export function Navbar() {
           </nav>
 
           <div className="hidden lg:flex items-center gap-3 shrink-0">
-            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#E6F0EC] border border-[#123C2D]/15 font-mono text-xs uppercase tracking-[0.12em] text-[#123C2D] font-medium">
-              <span className="w-2 h-2 rounded-full bg-[#123C2D]" aria-hidden="true" />
-              <span>Accepting Projects</span>
-            </span>
+            {availability.showIndicator && (
+              <span
+                className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border font-mono text-xs uppercase tracking-[0.12em] font-medium ${
+                  availability.acceptingProjects
+                    ? 'bg-[#E6F0EC] border-[#123C2D]/15 text-[#123C2D]'
+                    : 'bg-[#F2EDE2] border-[#E6E0D4] text-[#66615A]'
+                }`}
+              >
+                <span
+                  className={`w-2 h-2 rounded-full ${
+                    availability.acceptingProjects ? 'bg-[#123C2D]' : 'bg-[#66615A]'
+                  }`}
+                  aria-hidden="true"
+                />
+                <span>{statusText}</span>
+              </span>
+            )}
 
             <MagneticNavCta to="/contact" />
           </div>
@@ -185,12 +202,18 @@ export function Navbar() {
                 </button>
               </div>
 
-              <div className="mt-5">
-                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.06] border border-white/15 font-mono text-xs uppercase tracking-[0.14em] text-[#D4B996]">
-                  <span className="w-2 h-2 rounded-full bg-[#123C2D] ring-2 ring-[#D4B996]/40" />
-                  <span>Accepting Projects</span>
-                </span>
-              </div>
+              {availability.showIndicator && (
+                <div className="mt-5">
+                  <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.06] border border-white/15 font-mono text-xs uppercase tracking-[0.14em] text-[#D4B996]">
+                    <span
+                      className={`w-2 h-2 rounded-full ring-2 ring-[#D4B996]/40 ${
+                        availability.acceptingProjects ? 'bg-[#123C2D]' : 'bg-[#66615A]'
+                      }`}
+                    />
+                    <span>{statusText}</span>
+                  </span>
+                </div>
+              )}
 
               <nav className="mt-6 flex flex-col gap-3" aria-label="Mobile Navigation">
                 {[{ label: 'Home', path: '/' }, ...NAV_LINKS].map((item, idx) => (
