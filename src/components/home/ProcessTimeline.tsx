@@ -1,0 +1,188 @@
+import { useRef, useState } from 'react';
+import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
+import { Compass, FileText, Code2, Rocket } from 'lucide-react';
+import { JUNXION_EASE, Reveal, TextReveal, useReducedMotion } from '../MotionPrimitives';
+
+interface ProcessStep {
+  num: string;
+  title: string;
+  duration: string;
+  description: string;
+  threshold: number;
+  icon: typeof Compass;
+}
+
+const STEPS: ProcessStep[] = [
+  {
+    num: '01',
+    title: 'Discover',
+    duration: 'Day 1–2',
+    description:
+      'We inspect your business goals, target buyers, current bottlenecks, and competitors to pinpoint what will actually move the needle.',
+    threshold: 0.15,
+    icon: Compass,
+  },
+  {
+    num: '02',
+    title: 'Define',
+    duration: 'Day 3–4',
+    description:
+      'You receive a clear written scope covering deliverables, technical architecture, timeline checkpoints, and a fixed project quote.',
+    threshold: 0.4,
+    icon: FileText,
+  },
+  {
+    num: '03',
+    title: 'Design & Build',
+    duration: 'Weekly Builds',
+    description:
+      'Custom design, clean production code, and automation workflows built step by step with live preview links for direct feedback.',
+    threshold: 0.65,
+    icon: Code2,
+  },
+  {
+    num: '04',
+    title: 'Launch & Handover',
+    duration: 'Go Live',
+    description:
+      'Full deployment on your domain, speed and mobile checks, walkthrough training, and 100% ownership of your code and assets.',
+    threshold: 0.85,
+    icon: Rocket,
+  },
+];
+
+export function ProcessTimeline() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reducedMotion = useReducedMotion();
+  const [progressValue, setProgressValue] = useState<number>(reducedMotion ? 1 : 0.16);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start 72%', 'end 48%'],
+  });
+
+  const lineScaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const linePercent = useTransform(scrollYProgress, (v) => `${Math.min(100, Math.max(0, v * 100))}%`);
+
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    if (!reducedMotion) {
+      setProgressValue(latest);
+    }
+  });
+
+  return (
+    <section
+      ref={sectionRef}
+      aria-label="Our four-step process"
+      className="relative overflow-hidden bg-[#0B0F0D] py-20 text-[#FAF8F3] md:py-28"
+    >
+      {/* Subtle Emerald Ambient Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(18,60,45,0.45),transparent_70%)] blur-2xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 right-1/4 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(181,77,40,0.16),transparent_70%)] blur-2xl"
+      />
+
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <Reveal>
+              <p className="font-mono text-[12px] font-medium uppercase tracking-[0.18em] text-[#D4B996]">
+                03 // THE PROCESS
+              </p>
+            </Reveal>
+            <TextReveal
+              as="h2"
+              className="font-section-h2 mt-4 font-bold text-[#FAF8F3]"
+            >
+              <span>Four steps. </span>
+              <span className="font-serif font-normal italic text-[#D4B996] lg:whitespace-nowrap">
+                No surprises.
+              </span>
+            </TextReveal>
+          </div>
+          <Reveal delay={0.1}>
+            <p className="max-w-md text-sm leading-relaxed text-[#A3ABA7] sm:text-base">
+              Fixed milestones, regular live preview links, and direct founder accountability from
+              first brief to handover.
+            </p>
+          </Reveal>
+        </div>
+
+        {/* Desktop Scroll-Triggered Progress Track */}
+        <div className="relative mt-14 hidden lg:block" aria-hidden="true">
+          <div className="h-[2px] w-full rounded-full bg-white/10" />
+          <motion.div
+            className="absolute left-0 top-0 h-[2px] w-full origin-left rounded-full bg-gradient-to-r from-[#B54D28] via-[#D4B996] to-[#B54D28]"
+            style={{ scaleX: reducedMotion ? 1 : lineScaleX }}
+          />
+          {!reducedMotion && (
+            <motion.div
+              className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#B54D28] shadow-[0_0_16px_4px_rgba(181,77,40,0.75)]"
+              style={{ left: linePercent }}
+            />
+          )}
+        </div>
+
+        {/* 4 Steps Grid */}
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-8 lg:grid-cols-4">
+          {STEPS.map((step, index) => {
+            const Icon = step.icon;
+            const isActive = reducedMotion || progressValue >= step.threshold;
+
+            return (
+              <motion.div
+                key={step.num}
+                initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.55,
+                  delay: reducedMotion ? 0 : index * 0.08,
+                  ease: JUNXION_EASE,
+                }}
+                className={`relative rounded-2xl border p-6 backdrop-blur-xl transition-all duration-300 ${
+                  isActive
+                    ? 'border-[#B54D28]/55 bg-white/[0.06] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.6)]'
+                    : 'border-white/10 bg-white/[0.03]'
+                }`}
+              >
+                {/* Node Indicator */}
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <span
+                      className={`flex h-10 w-10 items-center justify-center rounded-full border font-mono text-xs font-bold transition-colors duration-300 ${
+                        isActive
+                          ? 'border-[#B54D28] bg-[#B54D28] text-white shadow-[0_0_20px_rgba(181,77,40,0.45)]'
+                          : 'border-white/15 bg-white/5 text-[#A3ABA7]'
+                      }`}
+                    >
+                      {step.num}
+                    </span>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D4B996]">
+                      {step.duration}
+                    </span>
+                  </div>
+                  <Icon
+                    className={`h-4 w-4 transition-colors duration-300 ${
+                      isActive ? 'text-[#D4B996]' : 'text-[#A3ABA7]/60'
+                    }`}
+                    aria-hidden="true"
+                  />
+                </div>
+
+                <h3 className="mt-6 text-xl font-bold tracking-tight text-[#FAF8F3]">
+                  {step.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-[1.65] text-[#A3ABA7]">{step.description}</p>
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

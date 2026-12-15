@@ -1,153 +1,270 @@
-﻿import { useRef, useState } from 'react';
+﻿import { useState, type MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useMotionTemplate, useMotionValue } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
-  Check,
+  Building2,
+  ChevronDown,
+  Dumbbell,
+  Layers,
   MessageCircle,
-  Minus,
-  Plus,
-  X,
+  Rocket,
+  ShieldCheck,
+  ShoppingBag,
+  Stethoscope,
+  Utensils,
 } from 'lucide-react';
-import { getWhatsappUrl, SITE_CONFIG } from '../config/site';
-import { PROJECTS } from '../data/projects';
+import { SeoHead, DEFAULT_SEO_TITLE, DEFAULT_SEO_DESCRIPTION } from '../components/SeoHead';
 import {
-  FadeUp,
   JUNXION_EASE,
-  ProcessScrollBar,
-  SplitHeadline,
+  Reveal,
+  RevealItem,
+  TextReveal,
+  useDesktopFinePointer,
+  useReducedMotion,
 } from '../components/MotionPrimitives';
-import { HeroShowcase } from '../components/HeroShowcase';
-import { ConceptMockup, PhilosophyGlassSculpture } from '../components/ConceptVisuals';
-import {
-  DEFAULT_SEO_DESCRIPTION,
-  DEFAULT_SEO_TITLE,
-  SeoHead,
-} from '../components/SeoHead';
+import { HeroInteractiveStage } from '../components/home/HeroInteractiveStage';
+import { CapabilitiesShowcase } from '../components/home/CapabilitiesShowcase';
+import { ProcessTimeline } from '../components/home/ProcessTimeline';
+import { getWhatsappUrl } from '../config/site';
+
+const MARQUEE_ITEMS = [
+  'WEBSITES THAT CONVERT',
+  'CUSTOM WEB & MOBILE APPS',
+  'SEO THAT DOMINATES SEARCH',
+  'AI ADS THAT CAPTURE ATTENTION',
+  'WHATSAPP SYSTEMS THAT WORK 24/7',
+];
+
+const INDUSTRIES = [
+  {
+    num: '01',
+    title: 'Clinics & Healthcare',
+    summary: 'Patient booking flows, clear service pages, and local search visibility built for trust.',
+    tags: ['Online Booking', 'Patient Intake'],
+    icon: Stethoscope,
+  },
+  {
+    num: '02',
+    title: 'Gyms & Fitness Studios',
+    summary: 'Membership conversion pages, schedule displays, and instant WhatsApp trial capture.',
+    tags: ['Trial Leads', 'Class Schedules'],
+    icon: Dumbbell,
+  },
+  {
+    num: '03',
+    title: 'Restaurants & Hospitality',
+    summary: 'Atmospheric digital menus and direct reservation journeys without heavy third-party fees.',
+    tags: ['Direct Booking', 'Mobile Menus'],
+    icon: Utensils,
+  },
+  {
+    num: '04',
+    title: 'Retail & E-Commerce',
+    summary: 'Fast product storefronts, visual ad creative, and streamlined checkout architecture.',
+    tags: ['Fast Storefronts', 'AI Visuals'],
+    icon: ShoppingBag,
+  },
+  {
+    num: '05',
+    title: 'Real Estate & Property',
+    summary: 'Property showcases paired with automated buyer qualification and scheduled viewings.',
+    tags: ['Lead Filtering', 'WhatsApp Routing'],
+    icon: Building2,
+  },
+  {
+    num: '06',
+    title: 'Startups & B2B',
+    summary: 'Focused launch sites, custom client portals, and operational dashboards engineered for scale.',
+    tags: ['Web Apps', 'Clean Architecture'],
+    icon: Rocket,
+  },
+];
+
+const TEAM_DISCIPLINES = [
+  { role: 'Brand & UI Systems', detail: 'Typography, color tokens & interface direction' },
+  { role: 'Full-Stack Engineering', detail: 'React, TypeScript, Next.js & API integrations' },
+  { role: 'AI & WhatsApp Workflows', detail: 'Automated lead qualification & ad creative' },
+];
+
+const FAQS = [
+  {
+    num: '01',
+    question: 'How long does a typical project take?',
+    answer:
+      'Focused landing pages ship in 1 to 2 weeks. Multi-page business websites typically take 3 to 5 weeks. Custom web applications, portals, and WhatsApp automation systems are scoped individually with clear milestone dates before we start.',
+  },
+  {
+    num: '02',
+    question: 'Who actually designs and builds my project?',
+    answer:
+      'You work directly with founder Mohid from discovery through launch, backed by dedicated design and engineering specialists where needed. There are no layers of account managers translating your feedback.',
+  },
+  {
+    num: '03',
+    question: 'Do you use WordPress templates or custom code?',
+    answer:
+      'Custom design and clean modern code built with React, TypeScript, Next.js, and Tailwind CSS—no heavy templates or bloated third-party page builders slowing down your visitors.',
+  },
+  {
+    num: '04',
+    question: 'How do pricing and scoping work?',
+    answer:
+      'Every project is custom-quoted after a brief discovery call. Before any work begins, you receive a written scope detailing deliverables, timeline checkpoints, and a fixed price.',
+  },
+  {
+    num: '05',
+    question: 'Can you handle branding, copy, and AI ad visuals together?',
+    answer:
+      'Yes. Visual identity, clear conversion copy, product visuals, and ad creative can all be scoped alongside your website or app so every customer touchpoint aligns.',
+  },
+  {
+    num: '06',
+    question: 'What happens after launch?',
+    answer:
+      'Once live on your domain, you receive 100% ownership of the codebase, design assets, and walkthrough documentation, plus optional ongoing improvements as your business grows.',
+  },
+];
 
 export function Home() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const processSectionRef = useRef<HTMLElement>(null);
+  const reducedMotion = useReducedMotion();
+  const isDesktopPointer = useDesktopFinePointer();
 
-  const whatsappUrl = getWhatsappUrl(
-    `Hi Mohid, I'm interested in a project with ${SITE_CONFIG.studioName}.`
+  const spotlightX = useMotionValue(50);
+  const spotlightY = useMotionValue(45);
+  const spotlightBg = useMotionTemplate`radial-gradient(560px circle at ${spotlightX}% ${spotlightY}%, rgba(181, 77, 40, 0.08), rgba(18, 60, 45, 0.05) 45%, transparent 75%)`;
+
+  const handleHeroMouseMove = (e: MouseEvent<HTMLElement>) => {
+    if (!isDesktopPointer || reducedMotion) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    spotlightX.set(((e.clientX - rect.left) / rect.width) * 100);
+    spotlightY.set(((e.clientY - rect.top) / rect.height) * 100);
+  };
+
+  const whatsappDirectUrl = getWhatsappUrl(
+    'Hi Mohid, I have a question about a project for JUNXION Digital Studio.'
+  );
+  const whatsappCtaUrl = getWhatsappUrl(
+    'Hi Mohid, I would like to discuss building a project with JUNXION.'
   );
 
   return (
     <div className="bg-[#FAF8F3] text-[#161513]">
-      <SeoHead title={DEFAULT_SEO_TITLE} description={DEFAULT_SEO_DESCRIPTION} />
+      <SeoHead
+        title={DEFAULT_SEO_TITLE}
+        description={DEFAULT_SEO_DESCRIPTION}
+        canonicalPath="/"
+      />
 
-      {/* 1. HERO (#FAF8F3) */}
-      <section className="relative bg-architectural-grid overflow-hidden pt-7 pb-14 sm:pt-14 sm:pb-20 border-b border-[#E6E0D4]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[min(920px,95vw)] h-[360px] rounded-full blur-3xl opacity-55"
-          style={{
-            background:
-              'radial-gradient(ellipse at 50% 45%, rgba(181, 77, 40, 0.14), rgba(18, 60, 45, 0.12) 55%, transparent 80%)',
-          }}
-        />
+      {/* SECTION 1: KINETIC 3D GLASS HERO */}
+      <section
+        onMouseMove={handleHeroMouseMove}
+        className="bg-architectural-grid relative overflow-x-clip pb-16 pt-10 md:pb-24 md:pt-16"
+      >
+        {isDesktopPointer && !reducedMotion && (
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{ background: spotlightBg }}
+          />
+        )}
 
-        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="max-w-5xl mx-auto text-center">
-            <FadeUp immediate>
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] mb-4 sm:mb-5">
-                FOUNDER-LED DIGITAL STUDIO · WEB / APPS / AI SYSTEMS
-              </p>
-            </FadeUp>
-
-            <SplitHeadline
-              as="h1"
-              immediate
-              className="font-display-hero text-[#161513] mb-4 sm:mb-5"
-            >
-              Websites and systems that
-              <br className="hidden lg:block" />{' '}
-              turn visitors into{' '}
-              <span className="font-serif italic font-normal text-[#B54D28] lg:whitespace-nowrap">
-                customers.
-              </span>
-            </SplitHeadline>
-
-            <FadeUp immediate delay={0.1}>
-              <p className="font-body-fluid text-[#66615A] max-w-2xl mx-auto mb-3">
-                I design and build websites, apps and automation for businesses that are done with
-                templates. You work directly with the person building it.
-              </p>
-
-              <p className="text-sm sm:text-base font-medium text-[#66615A] max-w-2xl mx-auto mb-6 sm:mb-7">
-                Built for clinics, gyms, restaurants, shops and growing startups.
-              </p>
-
-              <div className="flex flex-wrap items-center justify-center gap-3.5 mb-3 sm:mb-4">
-                <Link
-                  to="/contact"
-                  className="group inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors shadow-[0_10px_28px_-8px_rgba(181,77,40,0.45)]"
-                >
-                  <span>Book a Project Call</span>
-                  <ArrowRight
-                    className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
-                    strokeWidth={1.75}
-                  />
-                </Link>
-
-                <Link
-                  to="/work"
-                  className="group inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-white hover:bg-[#F2EDE2] border border-[#E6E0D4] text-[#161513] text-base font-semibold transition-colors"
-                >
-                  <span>See the Work</span>
-                  <ArrowUpRight
-                    className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    strokeWidth={1.75}
-                  />
-                </Link>
-              </div>
-
-              <p className="font-mono text-xs text-[#66615A] mb-2 md:mb-7">
-                Replies within 24 hours.
-              </p>
-            </FadeUp>
-          </div>
-
-          <FadeUp immediate delay={0.16}>
-            <div className="flex flex-col">
-              {/* Glass Zone 2: Above showcase on desktop (>= 768px), below device preview on mobile (< 768px) */}
-              <div className="order-2 md:order-1 mt-6 md:mt-0 flex flex-wrap items-center justify-center gap-2">
-                {SITE_CONFIG.telemetryPills.map((pill) => (
-                  <span
-                    key={pill}
-                    className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/60 backdrop-blur-md border border-[#E6E0D4] font-mono text-xs uppercase tracking-[0.16em] text-[#161513]"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#C81E1E]" />
-                    <span>{pill}</span>
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.15fr_0.95fr] lg:gap-10">
+            {/* Left Staggered Editorial Copy (55%) */}
+            <div className="max-w-2xl">
+              <Reveal immediate y={14}>
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#E6E0D4] bg-white/80 px-3.5 py-1.5 backdrop-blur-md">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#123C2D]" aria-hidden="true" />
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#66615A]">
+                    FOUNDER-LED DIGITAL STUDIO
                   </span>
-                ))}
-              </div>
+                </div>
+              </Reveal>
 
-              <div className="order-1 md:order-2">
-                <HeroShowcase />
-              </div>
+              <TextReveal
+                as="h1"
+                immediate
+                className="font-display-hero mt-6 font-extrabold text-[#161513]"
+              >
+                <span>Websites and systems</span>
+                <br className="hidden lg:block" />
+                <span> that turn visitors into </span>
+                <span className="font-serif font-normal italic text-[#B54D28] lg:whitespace-nowrap">
+                  customers.
+                </span>
+              </TextReveal>
+
+              <Reveal immediate delay={0.12}>
+                <p className="font-body-fluid mt-5 max-w-xl text-[#66615A]">
+                  Custom websites, web apps, SEO, AI ad creative, branding, and WhatsApp automation
+                  built directly with the founder. No agency handoffs or bloated templates.
+                </p>
+              </Reveal>
+
+              <Reveal immediate delay={0.18}>
+                <p className="mt-3 text-sm font-medium text-[#161513]/80">
+                  Built for clinics, gyms, restaurants, retail shops, real estate teams, and B2B
+                  startups.
+                </p>
+              </Reveal>
+
+              <Reveal immediate delay={0.24}>
+                <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                  <Link
+                    to="/contact"
+                    className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-[#B54D28] px-7 py-3 text-sm font-semibold text-white shadow-[0_12px_28px_-8px_rgba(181,77,40,0.45)] transition-all hover:bg-[#9E3F1E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B54D28]"
+                  >
+                    <span>Start a Project</span>
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+
+                  <Link
+                    to="/services"
+                    className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#E6E0D4] bg-white/85 px-6 py-3 text-sm font-semibold text-[#161513] backdrop-blur-md transition-colors hover:border-[#161513]/30 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#161513]"
+                  >
+                    <span>Explore Capabilities</span>
+                    <ArrowUpRight className="h-4 w-4 text-[#66615A]" />
+                  </Link>
+                </div>
+              </Reveal>
+
+              <Reveal immediate delay={0.3}>
+                <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-[#66615A]">
+                  Reply within 24 hours · Fixed written scope before work starts
+                </p>
+              </Reveal>
             </div>
-          </FadeUp>
+
+            {/* Right Interactive 3D Glass Stage (45%) */}
+            <Reveal immediate delay={0.16} y={22}>
+              <HeroInteractiveStage />
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* 2. MARQUEE (#0B0F0D) */}
+      {/* SECTION 2: DARK KINETIC MARQUEE STRIP */}
       <section
-        aria-label="Studio capabilities ticker"
-        className="marquee-wrap bg-[#0B0F0D] text-[#FAF8F3] py-4 border-b border-white/10 overflow-hidden select-none"
+        aria-label="Core studio focus areas"
+        className="overflow-hidden border-y border-white/10 bg-[#0B0F0D] py-4 text-[#FAF8F3]"
       >
-        <div className="animate-junxion-marquee">
-          {[0, 1].map((dup) => (
-            <div key={dup} className="flex items-center shrink-0">
-              {SITE_CONFIG.marqueeItems.map((item) => (
-                <div key={`${dup}-${item}`} className="flex items-center shrink-0">
-                  <span className="font-mono text-xs uppercase tracking-[0.18em] px-5 sm:px-7 whitespace-nowrap text-[#FAF8F3]">
+        <div className="animate-junxion-marquee flex w-max items-center">
+          {[0, 1].map((dupIndex) => (
+            <div
+              key={dupIndex}
+              aria-hidden={dupIndex === 1}
+              className="flex shrink-0 items-center gap-8 pr-8"
+            >
+              {MARQUEE_ITEMS.map((item) => (
+                <div key={`${dupIndex}-${item}`} className="flex items-center gap-8">
+                  <span className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#FAF8F3]/90">
                     {item}
                   </span>
-                  <span aria-hidden="true" className="text-[#D4B996] text-xs">
-                    •
+                  <span className="text-sm text-[#D4B996]" aria-hidden="true">
+                    ✦
                   </span>
                 </div>
               ))}
@@ -156,560 +273,374 @@ export function Home() {
         </div>
       </section>
 
-      {/* 3. 01 // SELECTED WORK (#FAF8F3) */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-24 md:py-32">
-        <div className="mb-12 max-w-2xl">
-          <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] block mb-2.5">
-            01 // SELECTED WORK
-          </span>
-          <SplitHeadline as="h2" className="font-section-h2 text-[#161513] mb-3">
-            Four studio concepts.
-            <br className="hidden lg:block" />{' '}
-            <span className="font-serif italic font-normal text-[#B54D28] lg:whitespace-nowrap">
-              Built like real projects.
-            </span>
-          </SplitHeadline>
-          <p className="font-body-fluid text-[#66615A]">
-            Each one starts with a business problem, not a template. Here is what I built and why.
-          </p>
-        </div>
+      {/* SECTION 3: INTERACTIVE CAPABILITIES SHOWCASE (#F2EDE2) */}
+      <CapabilitiesShowcase />
 
-        {/* Asymmetric Editorial Grid (7-col SteelKhata + 5-col stacked Clinic/Gym + 12-col Royal Meridian) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
-          {/* SteelKhata AI (7 cols) */}
-          <Link
-            to={`/work/${PROJECTS[0].slug}`}
-            className="lg:col-span-7 group rounded-2xl overflow-hidden border border-[#E6E0D4] bg-white flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B54D28]/45 hover:shadow-[0_20px_50px_-15px_rgba(22,21,19,0.1)]"
-          >
-            <div className="flex-1 min-h-[260px] sm:min-h-[340px]">
-              <ConceptMockup id={PROJECTS[0].slug} />
+      {/* SECTION 4: INDUSTRIES & CONVERSION IMPACT (#FAF8F3) */}
+      <section aria-label="Industries we power" className="bg-[#FAF8F3] py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <Reveal>
+                <p className="font-mono text-[12px] font-medium uppercase tracking-[0.18em] text-[#B54D28]">
+                  02 // WHO WE POWER
+                </p>
+              </Reveal>
+              <TextReveal as="h2" className="font-section-h2 mt-4 font-bold text-[#161513]">
+                <span>Built for businesses ready to </span>
+                <span className="font-serif font-normal italic text-[#B54D28] lg:whitespace-nowrap">
+                  grow seriously.
+                </span>
+              </TextReveal>
             </div>
-            <div className="p-6 border-t border-[#E6E0D4] bg-white flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div>
-                <div className="flex flex-wrap items-center gap-2 mb-2">
-                  <span className="font-mono text-xs uppercase tracking-[0.16em] px-2.5 py-0.5 rounded-full bg-[#F2EDE2] border border-[#E6E0D4] text-[#161513]">
-                    {PROJECTS[0].status === 'live' ? 'Live Project' : 'Studio Concept'}
-                  </span>
-                  <span className="font-mono text-xs text-[#66615A]">{PROJECTS[0].type}</span>
-                </div>
-                <h3 className="font-sans text-xl font-bold text-[#161513] mb-1">
-                  {PROJECTS[0].title}
-                </h3>
-                <p className="text-sm text-[#66615A]">{PROJECTS[0].problem}</p>
-              </div>
-              <span className="font-sans text-sm font-semibold text-[#B54D28] shrink-0 group-hover:translate-x-0.5 transition-transform duration-200">
-                View Case →
-              </span>
-            </div>
-          </Link>
-
-          {/* Insta Skin Clinic + Apex Arena Gym (Stacked 5 cols) */}
-          <div className="lg:col-span-5 flex flex-col gap-5 sm:gap-6">
-            {PROJECTS.slice(1, 3).map((project) => (
-              <Link
-                key={project.slug}
-                to={`/work/${project.slug}`}
-                className="group rounded-2xl overflow-hidden border border-[#E6E0D4] bg-white flex-1 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B54D28]/45 hover:shadow-[0_20px_50px_-15px_rgba(22,21,19,0.1)]"
-              >
-                <div className="min-h-[168px] flex-1">
-                  <ConceptMockup id={project.slug} />
-                </div>
-                <div className="p-5 border-t border-[#E6E0D4] bg-white flex items-end justify-between gap-3">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                      <span className="font-mono text-xs uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full bg-[#F2EDE2] border border-[#E6E0D4] text-[#161513]">
-                        {project.status === 'live' ? 'Live Project' : 'Studio Concept'}
-                      </span>
-                      <span className="font-mono text-xs text-[#66615A]">{project.type}</span>
-                    </div>
-                    <h3 className="font-sans text-lg font-bold text-[#161513] mb-0.5">
-                      {project.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#66615A]">{project.problem}</p>
-                  </div>
-                  <span className="font-sans text-xs sm:text-sm font-semibold text-[#B54D28] shrink-0 group-hover:translate-x-0.5 transition-transform duration-200">
-                    View Case →
-                  </span>
-                </div>
-              </Link>
-            ))}
+            <Reveal delay={0.1}>
+              <p className="max-w-md text-sm leading-[1.65] text-[#66615A] sm:text-base">
+                Every industry converts differently. We adapt page hierarchy, booking flows, and
+                automation around how your buyers actually decide.
+              </p>
+            </Reveal>
           </div>
 
-          {/* The Royal Meridian (Full 12 cols) */}
-          <Link
-            to={`/work/${PROJECTS[3].slug}`}
-            className="lg:col-span-12 group rounded-2xl overflow-hidden border border-[#E6E0D4] bg-white flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B54D28]/45 hover:shadow-[0_20px_50px_-15px_rgba(22,21,19,0.1)]"
+          <Reveal
+            staggerChildren={0.07}
+            className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
           >
-            <div className="h-[220px] sm:h-[290px]">
-              <ConceptMockup id={PROJECTS[3].slug} />
-            </div>
-            <div className="p-6 sm:px-8 border-t border-[#E6E0D4] bg-white flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div>
-                <div className="flex flex-wrap items-center gap-2 mb-2">
-                  <span className="font-mono text-xs uppercase tracking-[0.16em] px-2.5 py-0.5 rounded-full bg-[#F2EDE2] border border-[#E6E0D4] text-[#161513]">
-                    {PROJECTS[3].status === 'live' ? 'Live Project' : 'Studio Concept'}
-                  </span>
-                  <span className="font-mono text-xs text-[#66615A]">{PROJECTS[3].type}</span>
-                </div>
-                <h3 className="font-sans text-xl font-bold text-[#161513] mb-1">
-                  {PROJECTS[3].title}
-                </h3>
-                <p className="text-sm text-[#66615A]">{PROJECTS[3].problem}</p>
-              </div>
-              <span className="font-sans text-sm font-semibold text-[#B54D28] shrink-0 group-hover:translate-x-0.5 transition-transform duration-200">
-                View Case →
-              </span>
-            </div>
-          </Link>
-        </div>
+            {INDUSTRIES.map((ind) => {
+              const Icon = ind.icon;
+              return (
+                <RevealItem key={ind.num}>
+                  <article className="group flex h-full flex-col justify-between rounded-[24px] border border-[#E6E0D4] bg-white/75 p-6 shadow-[0_20px_50px_rgba(11,15,13,0.04)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#B54D28]/35 hover:bg-white hover:shadow-[0_24px_60px_-15px_rgba(11,15,13,0.09)]">
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#E6E0D4] bg-[#FAF8F3] text-[#161513] transition-colors group-hover:border-[#B54D28]/30 group-hover:bg-[#B54D28]/10 group-hover:text-[#B54D28]">
+                          <Icon className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <span className="font-mono text-xs font-medium tracking-[0.14em] text-[#66615A]">
+                          {ind.num}
+                        </span>
+                      </div>
+                      <h3 className="mt-5 text-xl font-bold tracking-tight text-[#161513]">
+                        {ind.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-[1.65] text-[#66615A]">{ind.summary}</p>
+                    </div>
 
-        <div className="mt-6 pt-5 border-t border-[#E6E0D4] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <p className="font-mono text-xs text-[#66615A]">
-            Studio concepts built to demonstrate my approach.
-          </p>
-          <Link
-            to="/work"
-            className="group inline-flex items-center gap-2 text-base font-semibold text-[#161513] hover:text-[#B54D28] transition-colors duration-200 min-h-[44px]"
-          >
-            <span className="group-hover:translate-x-0.5 transition-transform duration-200">
-              View All Work →
-            </span>
-          </Link>
+                    <div className="mt-6 flex flex-wrap gap-2 border-t border-[#E6E0D4]/80 pt-4">
+                      {ind.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full border border-[#E6E0D4] bg-[#FAF8F3] px-3 py-1 font-mono text-[11px] text-[#66615A]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </article>
+                </RevealItem>
+              );
+            })}
+          </Reveal>
         </div>
       </section>
 
-      {/* 4. 02 // SERVICES — 3 PILLARS (#F2EDE2 + GLASS ZONE 4) */}
-      <section className="relative bg-[#F2EDE2] border-y border-[#E6E0D4] py-24 md:py-32 overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-1/4 w-[520px] h-[360px] rounded-full blur-3xl opacity-45"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(181, 77, 40, 0.2), rgba(212, 185, 150, 0.25) 55%, transparent 78%)',
-          }}
-        />
+      {/* SECTION 5: SCROLL-TRIGGERED HORIZONTAL PROCESS (#0B0F0D) */}
+      <ProcessTimeline />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="mb-12 max-w-2xl">
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] block mb-2.5">
-              02 // SERVICES
-            </span>
-            <SplitHeadline as="h2" className="font-section-h2 text-[#161513]">
-              One studio.{' '}
-              <span className="font-serif italic font-normal text-[#B54D28] lg:whitespace-nowrap">
-                Three ways
-              </span>{' '}
-              to grow your business.
-            </SplitHeadline>
-          </div>
-
-          {/* 3 Glassmorphic Pillar Cards (BUILD flagship 1.4fr widest + taller emphasis on desktop) */}
-          <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr_1fr] gap-5 sm:gap-6 items-stretch">
-            {SITE_CONFIG.pillars.map((pillar) => (
-              <div
-                key={pillar.id}
-                className={`rounded-2xl bg-white/60 backdrop-blur-md p-6 sm:p-8 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 ${
-                  pillar.featured
-                    ? 'lg:min-h-[430px] border-2 border-[#B54D28] shadow-[0_24px_60px_-20px_rgba(181,77,40,0.2)]'
-                    : 'border border-[#E6E0D4] hover:border-[#B54D28]/45 hover:shadow-[0_18px_44px_-15px_rgba(22,21,19,0.08)]'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span
-                      className={`font-mono text-xs uppercase tracking-[0.18em] px-3 py-1 rounded-full font-medium ${
-                        pillar.featured
-                          ? 'bg-[#B54D28] text-[#FAF8F3]'
-                          : 'bg-[#FAF8F3] border border-[#E6E0D4] text-[#161513]'
-                      }`}
-                    >
-                      {pillar.label}
-                    </span>
-                    {pillar.featured && (
-                      <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#9A3F1F] font-medium">
-                        Flagship Pillar
-                      </span>
-                    )}
+      {/* SECTION 6: LEADERSHIP & STUDIO TEAM (#F2EDE2) */}
+      <section
+        aria-label="Founder and studio team"
+        className="border-y border-[#E6E0D4] bg-[#F2EDE2] py-20 md:py-28"
+      >
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+            {/* Left Arched Portrait + Offset Frosted Team Card */}
+            <Reveal className="lg:col-span-5">
+              <div className="relative mx-auto max-w-[380px] lg:mx-0">
+                <div className="relative overflow-hidden rounded-t-full rounded-b-[28px] border border-[#E6E0D4] bg-[#0B0F0D] p-2 shadow-[0_24px_60px_-15px_rgba(11,15,13,0.18)]">
+                  <div className="overflow-hidden rounded-t-full rounded-b-[22px]">
+                    <img
+                      src="/images/founder-mohid.png"
+                      alt="Mohid, Founder of JUNXION Digital Studio"
+                      width={377}
+                      height={512}
+                      loading="lazy"
+                      className="aspect-[3/4] w-full object-cover object-top"
+                    />
                   </div>
+                  <div className="flex items-center justify-between px-4 py-3.5 text-[#FAF8F3]">
+                    <div>
+                      <div className="text-sm font-bold">Mr. Mohid</div>
+                      <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D4B996]">
+                        Founder &amp; Lead Architect
+                      </div>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#123C2D] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#E6F0EC]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+                      Active
+                    </span>
+                  </div>
+                </div>
 
-                  <h3 className="font-sans text-xl sm:text-2xl font-bold text-[#161513] mb-3 leading-snug">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-sm sm:text-base text-[#66615A] leading-relaxed mb-6">
-                    {pillar.summary}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5 mb-7">
-                    {pillar.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="font-mono text-xs px-2.5 py-1 rounded-full bg-white/80 border border-[#E6E0D4] text-[#66615A]"
-                      >
-                        {tag}
+                {/* Offset Frosted-Glass Team Specialization Card */}
+                <div className="relative z-10 mt-4 rounded-2xl border border-white/90 bg-white/85 p-4 shadow-[0_20px_50px_rgba(11,15,13,0.10)] backdrop-blur-xl sm:ml-10 sm:w-[calc(100%-2.5rem)]">
+                  <div className="flex items-center justify-between border-b border-[#E6E0D4] pb-2.5">
+                    <div className="flex items-center gap-2">
+                      <Layers className="h-4 w-4 text-[#9A3F1F]" aria-hidden="true" />
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#161513]">
+                        Studio Team
                       </span>
+                    </div>
+                    <span className="font-mono text-[10px] text-[#66615A]">3 Disciplines</span>
+                  </div>
+                  <div className="mt-3 space-y-2.5">
+                    {TEAM_DISCIPLINES.map((item) => (
+                      <div key={item.role}>
+                        <div className="text-xs font-bold text-[#161513]">{item.role}</div>
+                        <div className="text-[11px] text-[#66615A]">{item.detail}</div>
+                      </div>
                     ))}
                   </div>
                 </div>
-
-                <Link
-                  to={pillar.href}
-                  className={`group inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-full text-base font-semibold transition-colors duration-200 ${
-                    pillar.featured
-                      ? 'bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3]'
-                      : 'bg-white hover:bg-[#FAF8F3] border border-[#E6E0D4] hover:border-[#161513]/40 text-[#161513]'
-                  }`}
-                >
-                  <span className="group-hover:translate-x-0.5 transition-transform duration-200">
-                    {pillar.ctaLabel}
-                  </span>
-                </Link>
               </div>
-            ))}
-          </div>
+            </Reveal>
 
-          <div className="mt-8 text-center">
-            <Link
-              to="/contact"
-              className="group inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-[#161513] hover:text-[#B54D28] transition-colors duration-200 min-h-[44px]"
-            >
-              <span className="group-hover:translate-x-0.5 transition-transform duration-200">
-                Not sure which one you need? Tell me what you&apos;re building →
-              </span>
-            </Link>
-          </div>
-        </div>
-      </section>
+            {/* Right Copy & Trust Indicators */}
+            <div className="lg:col-span-7">
+              <Reveal>
+                <p className="font-mono text-[12px] font-medium uppercase tracking-[0.18em] text-[#9A3F1F]">
+                  04 // LEADERSHIP &amp; TEAM
+                </p>
+              </Reveal>
 
-      {/* 5. 03 // PHILOSOPHY (#0B0F0D DARK OBSIDIAN + GLASS ZONE 5 + CSS/SVG SCULPTURES) */}
-      <section className="relative bg-[#0B0F0D] text-[#FAF8F3] py-24 md:py-32 overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 right-1/6 w-[560px] h-[380px] rounded-full blur-3xl opacity-50"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(18, 60, 45, 0.72), rgba(181, 77, 40, 0.28) 55%, transparent 78%)',
-          }}
-        />
-
-        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6">
-              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#D4B996] block mb-2.5">
-                03 // PHILOSOPHY
-              </span>
-              <SplitHeadline as="h2" className="font-section-h2 text-[#FAF8F3] mb-4">
-                Most websites look good and{' '}
-                <span className="font-serif italic font-normal text-[#D4B996] lg:whitespace-nowrap">
-                  sell nothing.
+              <TextReveal as="h2" className="font-section-h2 mt-4 font-bold text-[#161513]">
+                <span>Founder-led precision. Backed by a </span>
+                <span className="font-serif font-normal italic text-[#9A3F1F] lg:whitespace-nowrap">
+                  dedicated team.
                 </span>
-              </SplitHeadline>
-              <p className="font-body-fluid text-[#A3ABA7] max-w-lg">
-                Agencies chase awards. I chase enquiries. Every page has one job: move a stranger
-                one step closer to becoming your customer.
-              </p>
-            </div>
+              </TextReveal>
 
-            <div className="lg:col-span-6">
-              <PhilosophyGlassSculpture />
-            </div>
-          </div>
+              <Reveal delay={0.1}>
+                <p className="font-body-fluid mt-5 max-w-2xl text-[#66615A]">
+                  Traditional agencies sell you with a senior pitch, then pass your project down a
+                  chain of junior coordinators. At JUNXION, Mr. Mohid stays directly accountable for
+                  architecture, UX, and launch alongside focused design and engineering specialists.
+                </p>
+              </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {SITE_CONFIG.philosophyCards.map((card) => (
-              <div
-                key={card.number}
-                className="rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md p-6 flex flex-col justify-between gap-4"
-              >
-                <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#D4B996]">
-                  {card.number}
-                </span>
-                <div>
-                  <h3 className="font-sans text-lg font-bold text-[#FAF8F3] mb-1.5">
-                    {card.title}
-                  </h3>
-                  <p className="text-sm text-[#A3ABA7] leading-relaxed">{card.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <p className="font-serif italic text-lg sm:text-xl text-[#D4B996] text-center">
-            Less decoration. More conversion.
-          </p>
-        </div>
-      </section>
-
-      {/* 6. 04 // PROCESS (#FAF8F3 WITH FRAMER MOTION useScroll DOCKED PROGRESS BAR) */}
-      <section ref={processSectionRef} className="max-w-7xl mx-auto px-5 sm:px-8 py-24 md:py-32">
-        <div className="mb-12 max-w-xl">
-          <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] block mb-2.5">
-            04 // PROCESS
-          </span>
-          <SplitHeadline as="h2" className="font-section-h2 text-[#161513]">
-            Four steps.{' '}
-            <span className="font-serif italic font-normal text-[#B54D28] lg:whitespace-nowrap">
-              No surprises.
-            </span>
-          </SplitHeadline>
-        </div>
-
-        <div className="rounded-2xl bg-white border border-[#E6E0D4] lg:border-t-0 overflow-hidden">
-          <div aria-hidden="true" className="hidden lg:block h-[2px] w-full bg-[#E6E0D4]">
-            <ProcessScrollBar targetRef={processSectionRef} />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E6E0D4]">
-            {SITE_CONFIG.processSteps.map((step) => (
-              <div key={step.num} className="p-6 sm:p-7 space-y-3">
-                <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#B54D28] font-medium block">
-                  {step.num}
-                </span>
-                <h3 className="font-sans text-lg font-bold text-[#161513]">{step.title}</h3>
-                <p className="text-sm text-[#66615A] leading-relaxed">{step.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-8">
-          <Link
-            to="/contact"
-            className="group inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors duration-200"
-          >
-            <span className="group-hover:translate-x-0.5 transition-transform duration-200">
-              Start with a Free Call →
-            </span>
-          </Link>
-        </div>
-      </section>
-
-      {/* 7. 05 // STUDIO STRIP — WHO YOU'LL WORK WITH (#F2EDE2) */}
-      <section className="bg-[#F2EDE2] border-y border-[#E6E0D4] py-24 md:py-32">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <div>
-              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] block mb-2.5">
-                05 // WHO YOU&apos;LL WORK WITH
-              </span>
-              <SplitHeadline as="h2" className="font-section-h2 text-[#161513] mb-4">
-                No account managers. Just the person{' '}
-                <span className="font-serif italic font-normal text-[#B54D28] lg:whitespace-nowrap">
-                  building your project.
-                </span>
-              </SplitHeadline>
-              <p className="font-body-fluid text-[#66615A] max-w-xl">
-                JUNXION is founder-led. When you message, you reach the person who designs and
-                builds your project. Decisions are faster and feedback doesn&apos;t get lost.
-              </p>
-            </div>
-
-            <Link
-              to="/studio"
-              className="group inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors duration-200"
-            >
-              <span className="group-hover:translate-x-0.5 transition-transform duration-200">
-                Meet the Founder →
-              </span>
-            </Link>
-          </div>
-
-          <div className="lg:col-span-5 flex lg:justify-end">
-            <div className="relative rounded-2xl bg-white border border-[#E6E0D4] p-3 shadow-[0_20px_50px_-15px_rgba(22,21,19,0.12)] max-w-[340px] w-full">
-              <div className="rounded-xl overflow-hidden border border-[#E6E0D4] aspect-[3/4] bg-[#0B0F0D]">
-                <img
-                  src="/images/founder-mohid.png"
-                  alt="Mohid, founder of JUNXION Digital Studio"
-                  width={377}
-                  height={512}
-                  loading="lazy"
-                  className="w-full h-full object-cover object-top"
-                />
-              </div>
-              <div className="pt-3 px-1 flex items-center justify-between gap-2">
-                <span className="font-sans text-sm font-bold text-[#161513]">Mohid · Founder</span>
-                <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#66615A]">
-                  Founder-Led
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. WHO IT'S FOR (#FAF8F3 — UNIFORM WHITE SURFACES & BORDERS) */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-24 md:py-32">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-2xl bg-white border border-[#E6E0D4] p-7 sm:p-8 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B54D28]/40">
-            <h2 className="font-sans text-2xl font-bold text-[#161513] mb-6">A good fit if…</h2>
-            <ul className="space-y-4">
-              {SITE_CONFIG.fitList.goodFit.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm sm:text-base text-[#161513]">
-                  <span className="w-6 h-6 rounded-full bg-[#F2EDE2] text-[#9A3F1F] flex items-center justify-center shrink-0 mt-0.5">
-                    <Check className="w-3.5 h-3.5" strokeWidth={2} />
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="rounded-2xl bg-white border border-[#E6E0D4] p-7 sm:p-8 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B54D28]/40">
-            <h2 className="font-sans text-2xl font-bold text-[#161513] mb-6">
-              Probably not a fit if…
-            </h2>
-            <ul className="space-y-4">
-              {SITE_CONFIG.fitList.notAFit.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm sm:text-base text-[#66615A]">
-                  <span className="w-6 h-6 rounded-full bg-[#FAF8F3] border border-[#E6E0D4] text-[#66615A] flex items-center justify-center shrink-0 mt-0.5">
-                    <X className="w-3.5 h-3.5" strokeWidth={2} />
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* 9. FAQ (#F2EDE2 — 2-COLUMN SPLIT + 7-QUESTION ACCORDION) */}
-      <section className="bg-[#F2EDE2] border-y border-[#E6E0D4] py-24 md:py-32">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <div className="lg:col-span-4 space-y-6">
-            <div>
-              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] block mb-2.5">
-                06 // FAQ
-              </span>
-              <SplitHeadline as="h2" className="font-section-h2 text-[#161513]">
-                Before you reach out.
-              </SplitHeadline>
-            </div>
-
-            <div className="rounded-2xl bg-[#0B0F0D] text-[#FAF8F3] p-6 space-y-4 border border-white/10">
-              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#D4B996] block">
-                DIRECT FOUNDER ACCESS
-              </span>
-              <h3 className="font-sans text-lg font-bold">Have a quick question first?</h3>
-              <p className="text-sm text-[#A3ABA7] leading-relaxed">
-                Reach out directly and get honest clarity on timeline, fit, or scope within 24
-                hours.
-              </p>
-
-              {whatsappUrl ? (
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-base font-semibold text-[#FAF8F3] transition-colors"
-                >
-                  <MessageCircle className="w-4 h-4" strokeWidth={1.75} />
-                  <span>Message on WhatsApp</span>
-                </a>
-              ) : (
-                <Link
-                  to="/contact"
-                  className="group w-full inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-base font-semibold text-[#FAF8F3] transition-colors duration-200"
-                >
-                  <span>Start a Project</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                </Link>
-              )}
-            </div>
-          </div>
-
-          <div className="lg:col-span-8 bg-white rounded-2xl border border-[#E6E0D4] divide-y divide-[#E6E0D4] px-6 sm:px-8">
-            {SITE_CONFIG.faqs.map((item, idx) => {
-              const isOpen = openFaq === idx;
-              const panelId = `home-faq-panel-${idx}`;
-              return (
-                <div key={item.q}>
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full py-5 text-left flex items-center justify-between gap-4 font-sans text-sm sm:text-base font-semibold text-[#161513] hover:text-[#B54D28] transition-colors min-h-[56px]"
-                  >
-                    <span>{item.q}</span>
-                    <span className="shrink-0 text-[#B54D28]">
-                      {isOpen ? (
-                        <Minus className="w-4 h-4" strokeWidth={1.75} />
-                      ) : (
-                        <Plus className="w-4 h-4" strokeWidth={1.75} />
-                      )}
+              <Reveal delay={0.16}>
+                <div className="mt-7 flex flex-wrap gap-2.5">
+                  {[
+                    'Direct Founder Access',
+                    'Custom Design & Clean Code',
+                    'Fixed Written Scope',
+                  ].map((pill) => (
+                    <span
+                      key={pill}
+                      className="inline-flex items-center gap-2 rounded-full border border-[#E6E0D4] bg-white px-4 py-2 text-xs font-semibold text-[#161513] shadow-sm"
+                    >
+                      <ShieldCheck className="h-4 w-4 text-[#123C2D]" aria-hidden="true" />
+                      {pill}
                     </span>
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        id={panelId}
-                        role="region"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.24, ease: JUNXION_EASE }}
-                        className="overflow-hidden"
-                      >
-                        <p className="pb-5 text-sm text-[#66615A] leading-relaxed pr-6">
-                          {item.a}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  ))}
                 </div>
-              );
-            })}
+              </Reveal>
+
+              <Reveal delay={0.22}>
+                <div className="mt-8">
+                  <Link
+                    to="/studio"
+                    className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-[#161513] px-7 py-3 text-sm font-semibold text-[#FAF8F3] transition-colors hover:bg-[#B54D28] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#161513]"
+                  >
+                    <span>Meet the Full Team &amp; Studio</span>
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                </div>
+              </Reveal>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 10. FINAL CTA (#FAF8F3 BAND CONTAINING FLOATING DARK GLASS CARD — GLASS ZONE 6) */}
-      <section className="bg-[#FAF8F3] py-24 md:py-32 px-5 sm:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="relative overflow-hidden rounded-3xl bg-[#0B0F0D] border border-white/10 text-[#FAF8F3] px-6 py-16 sm:px-14 sm:py-20 text-center">
+      {/* SECTION 7: HIGH-CONTRAST UPGRADED FAQS (#FAF8F3) */}
+      <section aria-label="Frequently asked questions" className="overflow-x-clip bg-[#FAF8F3] py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-12">
+            {/* 4-Col Sticky Sidebar */}
+            <div className="lg:sticky lg:top-28 lg:col-span-4">
+              <Reveal>
+                <p className="font-mono text-[12px] font-medium uppercase tracking-[0.18em] text-[#B54D28]">
+                  05 // QUESTIONS
+                </p>
+              </Reveal>
+              <TextReveal as="h2" className="font-section-h2 mt-4 font-bold text-[#161513]">
+                <span>Before you </span>
+                <span className="font-serif font-normal italic text-[#B54D28] lg:whitespace-nowrap">
+                  reach out.
+                </span>
+              </TextReveal>
+              <Reveal delay={0.1}>
+                <p className="mt-4 text-sm leading-[1.65] text-[#66615A] sm:text-base">
+                  Straight answers on timelines, custom engineering, pricing structure, and handover.
+                </p>
+              </Reveal>
+
+              {/* Dark Quick-Chat Card */}
+              <Reveal delay={0.16}>
+                <div className="mt-8 rounded-2xl border border-white/10 bg-[#0B0F0D] p-6 text-[#FAF8F3] shadow-[0_20px_50px_-15px_rgba(11,15,13,0.3)]">
+                  <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D4B996]">
+                    <span className="h-2 w-2 rounded-full bg-[#10B981]" />
+                    DIRECT LINE
+                  </div>
+                  <h3 className="mt-3 text-lg font-bold text-[#FAF8F3]">
+                    Have a specific question?
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#A3ABA7]">
+                    Send a quick message with what you need built. Expect a clear response within 24
+                    hours.
+                  </p>
+                  <div className="mt-5 flex flex-col gap-2.5">
+                    {whatsappDirectUrl && (
+                      <a
+                        href={whatsappDirectUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#B54D28] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#9E3F1E]"
+                      >
+                        <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                        <span>Chat on WhatsApp</span>
+                      </a>
+                    )}
+                    <Link
+                      to="/contact"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-[#FAF8F3] transition-colors hover:bg-white/10"
+                    >
+                      <span>Use Project Brief Form</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </div>
+              </Reveal>
+            </div>
+
+            {/* 8-Col Bold Accordion List */}
+            <div className="space-y-3.5 lg:col-span-8">
+              {FAQS.map((faq, index) => {
+                const isOpen = openFaq === index;
+                return (
+                  <div
+                    key={faq.num}
+                    className={`rounded-2xl border transition-colors ${
+                      isOpen
+                        ? 'border-[#161513]/20 bg-white shadow-[0_14px_34px_-12px_rgba(11,15,13,0.06)]'
+                        : 'border-[#E6E0D4] bg-white/70 hover:bg-white'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaq(isOpen ? null : index)}
+                      className="flex min-h-[64px] w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-7"
+                    >
+                      <div className="flex items-baseline gap-4">
+                        <span className="font-mono text-xs font-semibold tracking-[0.14em] text-[#B54D28]">
+                          {faq.num}
+                        </span>
+                        <span className="text-base font-bold text-[#161513] sm:text-lg">
+                          {faq.question}
+                        </span>
+                      </div>
+                      <span
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
+                          isOpen
+                            ? 'rotate-180 border-[#B54D28]/30 bg-[#B54D28]/10 text-[#B54D28]'
+                            : 'border-[#E6E0D4] bg-[#FAF8F3] text-[#161513]'
+                        }`}
+                      >
+                        <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={reducedMotion ? { opacity: 1 } : { height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={reducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                          transition={{ duration: reducedMotion ? 0 : 0.25, ease: JUNXION_EASE }}
+                          className="overflow-hidden"
+                        >
+                          <div className="border-t border-[#E6E0D4]/70 px-5 pb-6 pt-4 text-sm leading-[1.7] text-[#66615A] sm:px-7 sm:pl-16 sm:text-base">
+                            {faq.answer}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 8: GLASSMORPHIC DARK FINAL CTA */}
+      <section aria-label="Start a project call to action" className="bg-[#FAF8F3] pb-20 md:pb-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#0B0F0D] px-6 py-16 text-center text-[#FAF8F3] shadow-[0_30px_80px_-20px_rgba(11,15,13,0.45)] sm:px-12 md:py-24">
+            {/* Ambient Emerald & Terracotta Glows */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  'radial-gradient(60% 70% at 25% 15%, rgba(18, 60, 45, 0.55), transparent 65%), radial-gradient(60% 70% at 80% 85%, rgba(181, 77, 40, 0.45), transparent 65%)',
-              }}
+              className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(18,60,45,0.65),transparent_70%)] blur-2xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(181,77,40,0.32),transparent_70%)] blur-2xl"
             />
 
-            <div className="relative z-10 max-w-2xl mx-auto rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md p-8 sm:p-10">
-              <SplitHeadline as="h2" className="font-section-h2 text-[#FAF8F3] mb-4">
-                Ready for a website that works{' '}
-                <span className="font-serif italic font-normal text-[#D4B996] lg:whitespace-nowrap">
-                  as hard as you do?
+            <div className="relative mx-auto max-w-3xl rounded-3xl border border-white/10 bg-white/[0.04] px-6 py-10 backdrop-blur-xl sm:px-10 sm:py-12">
+              <Reveal>
+                <p className="font-mono text-[12px] font-medium uppercase tracking-[0.2em] text-[#D4B996]">
+                  READY WHEN YOU ARE
+                </p>
+              </Reveal>
+
+              <TextReveal as="h2" className="font-section-h2 mt-4 font-bold text-[#FAF8F3]">
+                <span>Ready for a digital presence that works as </span>
+                <span className="font-serif font-normal italic text-[#D4B996] lg:whitespace-nowrap">
+                  hard as you do?
                 </span>
-              </SplitHeadline>
+              </TextReveal>
 
-              <p className="font-body-fluid text-[#A3ABA7] max-w-xl mx-auto mb-8">
-                Tell me what you&apos;re building. You&apos;ll hear back within 24 hours with
-                honest next steps, even if that means I&apos;m not the right fit.
-              </p>
+              <Reveal delay={0.1}>
+                <p className="mx-auto mt-5 max-w-xl text-sm leading-[1.65] text-[#A3ABA7] sm:text-base">
+                  Share what you are building and receive a clear scope, realistic timeline, and
+                  fixed project quote directly from the founder.
+                </p>
+              </Reveal>
 
-              <div className="flex flex-wrap items-center justify-center gap-3.5">
-                <Link
-                  to="/contact"
-                  className="group inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors duration-200"
-                >
-                  <span>Start a Project</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                </Link>
-
-                {whatsappUrl && (
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/20 text-[#FAF8F3] text-base font-semibold transition-colors duration-200"
+              <Reveal delay={0.16}>
+                <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+                  <Link
+                    to="/contact"
+                    className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-[#B54D28] px-7 py-3 text-sm font-semibold text-white shadow-[0_12px_28px_-8px_rgba(181,77,40,0.5)] transition-colors hover:bg-[#9E3F1E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B54D28]"
                   >
-                    <span>Message on WhatsApp</span>
-                    <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </a>
-                )}
-              </div>
+                    <span>Start a Project</span>
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+
+                  {whatsappCtaUrl && (
+                    <a
+                      href={whatsappCtaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-7 py-3 text-sm font-semibold text-[#FAF8F3] transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                      <span>Message on WhatsApp</span>
+                      <ArrowUpRight className="h-4 w-4 text-[#D4B996]" />
+                    </a>
+                  )}
+                </div>
+              </Reveal>
             </div>
           </div>
         </div>

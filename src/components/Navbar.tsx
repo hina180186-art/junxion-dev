@@ -1,10 +1,9 @@
-﻿import { useEffect, useState } from 'react';
+﻿import { useEffect, useState, MouseEvent as ReactMouseEvent } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
+import { ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react';
 import { Logo } from './Logo';
-import { JUNXION_EASE, useReducedMotion } from './MotionPrimitives';
-import { Button } from './ui/Button';
+import { JUNXION_EASE, useDesktopFinePointer, useReducedMotion } from './MotionPrimitives';
 import { getWhatsappUrl, SITE_CONFIG } from '../config/site';
 
 const NAV_LINKS = [
@@ -13,6 +12,48 @@ const NAV_LINKS = [
   { label: 'Studio', path: '/studio', aliases: ['/studio', '/about'] },
   { label: 'Contact', path: '/contact', aliases: ['/contact'] },
 ];
+
+function MagneticNavCta({ to }: { to: string }) {
+  const magneticActive = useDesktopFinePointer();
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const x = useSpring(rawX, { stiffness: 260, damping: 20 });
+  const y = useSpring(rawY, { stiffness: 260, damping: 20 });
+
+  const handleMove = (e: ReactMouseEvent<HTMLDivElement>) => {
+    if (!magneticActive) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const dx = e.clientX - (rect.left + rect.width / 2);
+    const dy = e.clientY - (rect.top + rect.height / 2);
+    rawX.set(Math.max(-6, Math.min(6, dx * 0.16)));
+    rawY.set(Math.max(-5, Math.min(5, dy * 0.16)));
+  };
+
+  const handleLeave = () => {
+    rawX.set(0);
+    rawY.set(0);
+  };
+
+  return (
+    <motion.div
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+      style={magneticActive ? { x, y } : undefined}
+    >
+      <Link
+        to={to}
+        className="group inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full bg-[#B54D28] hover:bg-[#9E3F1E] active:scale-[0.98] text-[#FAF8F3] text-sm font-semibold transition-colors duration-200 shadow-[0_10px_28px_-8px_rgba(181,77,40,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B54D28] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F3]"
+      >
+        <span>Start a Project</span>
+        <ArrowRight
+          className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5"
+          strokeWidth={1.75}
+          aria-hidden="true"
+        />
+      </Link>
+    </motion.div>
+  );
+}
 
 export function Navbar() {
   const [openPathname, setOpenPathname] = useState<string | null>(null);
@@ -42,9 +83,8 @@ export function Navbar() {
 
   return (
     <>
-      {/* Glass Zone 1: Sticky Top Navbar */}
-      <header className="sticky top-0 z-40 w-full bg-[#FAF8F3]/[0.84] backdrop-blur-md border-b border-[#E6E0D4]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-[74px] flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 w-full bg-[#FAF8F3]/80 backdrop-blur-xl border-b border-[#E6E0D4]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-[76px] flex items-center justify-between gap-4">
           <Link
             to="/"
             aria-label="JUNXION Digital Studio Home"
@@ -81,10 +121,13 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="hidden lg:flex items-center shrink-0">
-            <Button variant="primary" size="md" arrow="right" to="/contact">
-              Start a Project
-            </Button>
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#E6F0EC] border border-[#123C2D]/15 font-mono text-xs uppercase tracking-[0.12em] text-[#123C2D] font-medium">
+              <span className="w-2 h-2 rounded-full bg-[#123C2D]" aria-hidden="true" />
+              <span>Accepting Projects</span>
+            </span>
+
+            <MagneticNavCta to="/contact" />
           </div>
 
           <button
@@ -99,7 +142,7 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Solid Obsidian Slide-Over Navigation Drawer */}
+      {/* Mobile Solid Obsidian Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -124,7 +167,14 @@ export function Navbar() {
                 </button>
               </div>
 
-              <nav className="mt-8 flex flex-col gap-3" aria-label="Mobile Navigation">
+              <div className="mt-5">
+                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.06] border border-white/15 font-mono text-xs uppercase tracking-[0.14em] text-[#D4B996]">
+                  <span className="w-2 h-2 rounded-full bg-[#123C2D] ring-2 ring-[#D4B996]/40" />
+                  <span>Accepting Projects</span>
+                </span>
+              </div>
+
+              <nav className="mt-6 flex flex-col gap-3" aria-label="Mobile Navigation">
                 {[{ label: 'Home', path: '/' }, ...NAV_LINKS].map((item, idx) => (
                   <motion.div
                     key={item.path}
@@ -156,13 +206,24 @@ export function Navbar() {
             </div>
 
             <div className="pt-6 border-t border-white/10 space-y-3">
-              <Button variant="primary" size="lg" arrow="right" fullWidth to="/contact">
-                Start a Project
-              </Button>
+              <Link
+                to="/contact"
+                onClick={() => setMobileOpen(false)}
+                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#B54D28] hover:bg-[#9E3F1E] text-[#FAF8F3] text-base font-semibold transition-colors"
+              >
+                <span>Start a Project</span>
+                <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
+              </Link>
               {whatsappHref && (
-                <Button variant="secondary-dark" size="lg" arrow="external" fullWidth href={whatsappHref}>
-                  Message on WhatsApp
-                </Button>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/20 text-[#FAF8F3] text-base font-semibold transition-colors"
+                >
+                  <span>Message on WhatsApp</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#D4B996]" strokeWidth={1.75} />
+                </a>
               )}
             </div>
           </motion.div>
