@@ -1,17 +1,26 @@
-﻿import { useEffect } from 'react';
+﻿import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { Home } from './pages/Home';
-import { Portfolio } from './pages/Portfolio';
-import { CaseStudy } from './pages/CaseStudy';
-import { Services } from './pages/Services';
-import { Studio } from './pages/Studio';
-import { Contact } from './pages/Contact';
-import { Privacy } from './pages/Privacy';
-import { Terms } from './pages/Terms';
-import { NotFound } from './pages/PlaceholderPages';
+import { RouteTransition } from './components/MotionPrimitives';
+
+const Home = lazy(() => import('./pages/Home').then((m) => ({ default: m.Home })));
+const Portfolio = lazy(() =>
+  import('./pages/Portfolio').then((m) => ({ default: m.Portfolio }))
+);
+const CaseStudy = lazy(() =>
+  import('./pages/CaseStudy').then((m) => ({ default: m.CaseStudy }))
+);
+const Services = lazy(() => import('./pages/Services').then((m) => ({ default: m.Services })));
+const Studio = lazy(() => import('./pages/Studio').then((m) => ({ default: m.Studio })));
+const Contact = lazy(() => import('./pages/Contact').then((m) => ({ default: m.Contact })));
+const Privacy = lazy(() => import('./pages/Privacy').then((m) => ({ default: m.Privacy })));
+const Terms = lazy(() => import('./pages/Terms').then((m) => ({ default: m.Terms })));
+const NotFound = lazy(() =>
+  import('./pages/PlaceholderPages').then((m) => ({ default: m.NotFound }))
+);
+const DesignPreview = lazy(() => import('./pages/DesignPreview'));
 
 function ScrollToHash() {
   const { pathname, hash } = useLocation();
@@ -45,23 +54,28 @@ function ScrollToHash() {
   return null;
 }
 
-export function App() {
+function RouteFallback() {
+  return <div className="min-h-[65vh] bg-[#FAF8F3]" aria-hidden="true" />;
+}
+
+function AppShell() {
+  const location = useLocation();
+
   return (
-    <MotionConfig reducedMotion="user">
-      <BrowserRouter>
-        <ScrollToHash />
-        <div className="min-h-screen flex flex-col bg-[#FAF8F3] text-[#161513] overflow-x-clip">
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#B54D28] focus:text-[#FAF8F3] focus:font-semibold"
-          >
-            Skip to content
-          </a>
+    <div className="min-h-screen flex flex-col bg-[#FAF8F3] text-[#161513] overflow-x-clip">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#B54D28] focus:text-[#FAF8F3] focus:font-semibold"
+      >
+        Skip to content
+      </a>
 
-          <Navbar />
+      <Navbar />
 
-          <main id="main-content" className="flex-1">
-            <Routes>
+      <main id="main-content" className="flex-1">
+        <Suspense fallback={<RouteFallback />}>
+          <RouteTransition routeKey={location.pathname}>
+            <Routes location={location}>
               <Route path="/" element={<Home />} />
               <Route path="/work" element={<Portfolio />} />
               <Route path="/work/:slug" element={<CaseStudy />} />
@@ -72,12 +86,24 @@ export function App() {
               <Route path="/contact" element={<Contact />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
+              <Route path="/design-preview" element={<DesignPreview />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
-          </main>
+          </RouteTransition>
+        </Suspense>
+      </main>
 
-          <Footer />
-        </div>
+      <Footer />
+    </div>
+  );
+}
+
+export function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <BrowserRouter>
+        <ScrollToHash />
+        <AppShell />
       </BrowserRouter>
     </MotionConfig>
   );

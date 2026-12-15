@@ -8,15 +8,22 @@
   --bg-surface: #FFFFFF;
   --border-hairline: #E6E0D4;
   --bg-obsidian: #0B0F0D;
+  --bg-obsidian-card: #111614;
   --accent-crimson: #C81E1E;
   --accent-terracotta: #B54D28;
   --accent-terracotta-hover: #9A3F1F;
   --glow-emerald: #123C2D;
   --accent-champagne: #D4B996;
+  --bg-sage: #E6F0EC;
   --ink-primary: #161513;
   --ink-muted: #66615A;
   --ink-dark-primary: #FAF8F3;
   --ink-dark-muted: #A3ABA7;
+  --radius-card: 20px;
+  --radius-card-lg: 24px;
+  --radius-control: 12px;
+  --shadow-card: 0 14px 36px -14px rgba(22, 21, 19, 0.06);
+  --shadow-card-hover: 0 22px 50px -16px rgba(22, 21, 19, 0.12);
 }
 
 @layer base {

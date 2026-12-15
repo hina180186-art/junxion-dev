@@ -6,6 +6,15 @@ import { getWhatsappUrl, SITE_CONFIG } from '../config/site';
 const FOOTER_LINK_CLASS =
   'inline-flex items-center min-h-[44px] py-1 md:min-h-0 md:py-0 text-sm text-[#FAF8F3]/85 hover:text-[#D4B996] transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4B996] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0F0D]';
 
+const FOOTER_SERVICES = [
+  { label: 'Websites', href: '/services#build' },
+  { label: 'Apps', href: '/services#build' },
+  { label: 'SEO', href: '/services#grow' },
+  { label: 'AI Ads', href: '/services#grow' },
+  { label: 'Branding', href: '/services#brand' },
+  { label: 'Automation', href: '/services#build' },
+];
+
 export function Footer() {
   const whatsappUrl = getWhatsappUrl(
     `Hi Mohid, I'm interested in a project with ${SITE_CONFIG.studioName}.`
@@ -35,16 +44,16 @@ export function Footer() {
         >
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-4">
-            <Link to="/" aria-label="JUNXION Home" className="inline-block">
-              <Logo variant="light" className="h-6 w-auto" />
+            <Link
+              to="/"
+              aria-label="JUNXION Digital Studio Home"
+              className="inline-block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4B996]"
+            >
+              <Logo variant="light" showStudioLabel className="h-6 w-auto" />
             </Link>
             <p className="text-sm text-[#A3ABA7] leading-relaxed max-w-xs">
               {SITE_CONFIG.tagline}
             </p>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono uppercase tracking-[0.16em] text-[#D4B996]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C81E1E]" />
-              <span>Replies within 24 hours</span>
-            </div>
           </div>
 
           {/* Pages Column */}
@@ -81,42 +90,19 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Services Column */}
+          {/* Services Column (All 6 Core Services) */}
           <div className="lg:col-span-3">
             <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#A3ABA7] mb-5">
               Services
             </h3>
             <ul className="space-y-3">
-              <li>
-                <Link to="/services#build" className={FOOTER_LINK_CLASS}>
-                  Websites
-                </Link>
-              </li>
-              <li>
-                <Link to="/services#build" className={FOOTER_LINK_CLASS}>
-                  Apps
-                </Link>
-              </li>
-              <li>
-                <Link to="/services#build" className={FOOTER_LINK_CLASS}>
-                  Automation
-                </Link>
-              </li>
-              <li>
-                <Link to="/services#brand" className={FOOTER_LINK_CLASS}>
-                  Branding
-                </Link>
-              </li>
-              <li>
-                <Link to="/services#brand" className={FOOTER_LINK_CLASS}>
-                  Social Media &amp; Print Creatives
-                </Link>
-              </li>
-              <li>
-                <Link to="/services#grow" className={FOOTER_LINK_CLASS}>
-                  Ad Creative &amp; AI Visuals
-                </Link>
-              </li>
+              {FOOTER_SERVICES.map((item) => (
+                <li key={item.label}>
+                  <Link to={item.href} className={FOOTER_LINK_CLASS}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

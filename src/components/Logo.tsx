@@ -1,5 +1,6 @@
 interface LogoProps {
   variant?: 'dark' | 'light';
+  showStudioLabel?: boolean;
   className?: string;
 }
 
@@ -8,10 +9,15 @@ interface LogoProps {
  * Transparent canvas, bold geometric sans letterforms (`variant="dark"` #161513 / `"light"` #FAF8F3),
  * and Signal Crimson (#C81E1E) upper-right X waist + diagonal stroke.
  */
-export function Logo({ variant = 'dark', className = 'h-6 w-auto' }: LogoProps) {
+export function Logo({
+  variant = 'dark',
+  showStudioLabel = false,
+  className = 'h-6 w-auto',
+}: LogoProps) {
   const ink = variant === 'dark' ? '#161513' : '#FAF8F3';
+  const labelColor = variant === 'dark' ? 'text-[#66615A]' : 'text-[#A3ABA7]';
 
-  return (
+  const wordmark = (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 338 64"
@@ -65,5 +71,22 @@ export function Logo({ variant = 'dark', className = 'h-6 w-auto' }: LogoProps) 
         fill={ink}
       />
     </svg>
+  );
+
+  if (!showStudioLabel) {
+    return wordmark;
+  }
+
+  return (
+    <span className="inline-flex items-center gap-2.5">
+      {wordmark}
+      <span
+        className={`font-mono text-xs leading-[1.1] uppercase tracking-[0.14em] ${labelColor}`}
+      >
+        DIGITAL
+        <br />
+        STUDIO
+      </span>
+    </span>
   );
 }
