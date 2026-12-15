@@ -3,13 +3,14 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
-  Globe,
-  Smartphone,
-  Search,
-  Sparkles,
-  Palette,
-  MessageSquare,
   Check,
+  ChevronDown,
+  Globe,
+  MessageSquare,
+  Palette,
+  Search,
+  Smartphone,
+  Sparkles,
   TrendingUp,
 } from 'lucide-react';
 import { JUNXION_EASE, Reveal, TextReveal, useReducedMotion } from '../MotionPrimitives';
@@ -229,18 +230,6 @@ function CapabilityVisual({ activeId }: { activeId: string }) {
               profile signals.
             </div>
           </div>
-          <div className="mt-3 flex items-end gap-1.5 px-1">
-            {[28, 38, 45, 58, 72, 86].map((h, idx) => (
-              <div key={h} className="flex-1">
-                <div
-                  className={`w-full rounded-t ${
-                    idx >= 4 ? 'bg-[#B54D28]' : 'bg-[#123C2D]/25'
-                  }`}
-                  style={{ height: `${h * 0.45}px` }}
-                />
-              </div>
-            ))}
-          </div>
         </div>
       );
 
@@ -251,7 +240,7 @@ function CapabilityVisual({ activeId }: { activeId: string }) {
             <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9A3F1F]">
               CREATIVE TESTING MATRIX · SAMPLE
             </span>
-            <span className="rounded-full bg-white px-2.5 py-0.5 font-mono text-[10px] text-[#66615A] border border-[#E6E0D4]">
+            <span className="rounded-full border border-[#E6E0D4] bg-white px-2.5 py-0.5 font-mono text-[10px] text-[#66615A]">
               3 Variants
             </span>
           </div>
@@ -266,7 +255,7 @@ function CapabilityVisual({ activeId }: { activeId: string }) {
                 }`}
               >
                 <div
-                  className={`h-16 rounded-lg ${
+                  className={`h-14 rounded-lg ${
                     i === 0
                       ? 'bg-gradient-to-br from-[#0B0F0D] via-[#123C2D] to-[#B54D28]/70'
                       : 'bg-[#F2EDE2]'
@@ -274,7 +263,7 @@ function CapabilityVisual({ activeId }: { activeId: string }) {
                 />
                 <div className="mt-2 font-mono text-[10px] font-medium text-[#161513]">{label}</div>
                 <div className="mt-0.5 text-[10px] text-[#66615A]">
-                  {i === 0 ? '4:5 Feed + 9:16' : 'Ready to launch'}
+                  {i === 0 ? '4:5 + 9:16' : 'Ad ready'}
                 </div>
               </div>
             ))}
@@ -291,15 +280,15 @@ function CapabilityVisual({ activeId }: { activeId: string }) {
             </span>
             <span className="font-mono text-[10px] text-[#9A3F1F]">v1.0 SPEC</span>
           </div>
-          <div className="grid grid-cols-12 gap-3">
-            <div className="col-span-5 flex flex-col justify-between rounded-xl border border-[#E6E0D4] bg-white p-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
+            <div className="flex flex-col justify-between rounded-xl border border-[#E6E0D4] bg-white p-3 sm:col-span-5">
               <span className="font-mono text-[10px] text-[#66615A]">TYPE PAIRING</span>
-              <div>
+              <div className="mt-1.5">
                 <div className="text-lg font-extrabold tracking-tight text-[#161513]">Aa Bb</div>
                 <div className="font-serif text-sm italic text-[#9A3F1F]">Editorial serif</div>
               </div>
             </div>
-            <div className="col-span-7 grid grid-cols-2 gap-2 rounded-xl border border-[#E6E0D4] bg-white p-3">
+            <div className="grid grid-cols-2 gap-2.5 rounded-xl border border-[#E6E0D4] bg-white p-3 sm:col-span-7">
               {[
                 { name: 'Obsidian', hex: '#0B0F0D', bg: 'bg-[#0B0F0D]' },
                 { name: 'Terracotta', hex: '#B54D28', bg: 'bg-[#B54D28]' },
@@ -354,15 +343,21 @@ function CapabilityVisual({ activeId }: { activeId: string }) {
 
 export function CapabilitiesShowcase() {
   const [activeId, setActiveId] = useState<string>(CAPABILITIES[0].id);
+  const [mobileOpenId, setMobileOpenId] = useState<string | null>(CAPABILITIES[0].id);
   const reducedMotion = useReducedMotion();
   const active = CAPABILITIES.find((item) => item.id === activeId) ?? CAPABILITIES[0];
   const ActiveIcon = active.icon;
+
+  const handleSelectCapability = (id: string) => {
+    setActiveId(id);
+    setMobileOpenId((prev) => (prev === id ? null : id));
+  };
 
   return (
     <section
       id="capabilities"
       aria-label="Studio capabilities"
-      className="relative overflow-x-clip border-y border-[#E6E0D4] bg-[#F2EDE2] py-20 md:py-28"
+      className="relative overflow-x-clip border-y border-[#E6E0D4] bg-[#F2EDE2] py-20 md:py-28 scroll-mt-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-3xl">
@@ -371,10 +366,7 @@ export function CapabilitiesShowcase() {
               01 // CAPABILITIES
             </p>
           </Reveal>
-          <TextReveal
-            as="h2"
-            className="font-section-h2 mt-4 font-bold text-[#161513]"
-          >
+          <TextReveal as="h2" className="font-section-h2 mt-4 font-bold text-[#161513]">
             <span>Everything your business needs to get </span>
             <span className="font-serif font-normal italic text-[#9A3F1F] lg:whitespace-nowrap">
               found and chosen.
@@ -389,71 +381,129 @@ export function CapabilitiesShowcase() {
         </div>
 
         <div className="mt-12 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Left 6-Item Selector */}
-          <div className="space-y-2.5 lg:col-span-5" role="tablist" aria-label="Studio capabilities">
+          {/* Left 6-Item Selector + Inline Mobile Accordion Panel */}
+          <div className="space-y-3 lg:col-span-5">
             {CAPABILITIES.map((cap) => {
               const Icon = cap.icon;
-              const isSelected = cap.id === active.id;
+              const isDesktopSelected = cap.id === active.id;
+              const isMobileExpanded = mobileOpenId === cap.id;
+
               return (
-                <button
+                <div
                   key={cap.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  aria-pressed={isSelected}
-                  onMouseEnter={() => setActiveId(cap.id)}
-                  onFocus={() => setActiveId(cap.id)}
-                  onClick={() => setActiveId(cap.id)}
-                  className={`group flex w-full items-center justify-between gap-4 rounded-2xl border px-5 py-4 text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B54D28] ${
-                    isSelected
-                      ? 'border-[#161513]/15 bg-white shadow-[0_14px_34px_-12px_rgba(11,15,13,0.10)]'
-                      : 'border-[#E6E0D4] bg-white/55 hover:border-[#B54D28]/35 hover:bg-white/85'
+                  className={`overflow-hidden rounded-2xl border transition-all duration-200 ${
+                    isDesktopSelected || isMobileExpanded
+                      ? 'border-[#161513]/20 bg-white shadow-[0_14px_34px_-12px_rgba(11,15,13,0.10)]'
+                      : 'border-[#E6E0D4] bg-white/60 hover:border-[#B54D28]/35 hover:bg-white/90'
                   }`}
                 >
-                  <div className="flex min-w-0 items-center gap-4">
-                    <span
-                      className={`font-mono text-xs font-medium tracking-[0.14em] ${
-                        isSelected ? 'text-[#9A3F1F]' : 'text-[#66615A]'
-                      }`}
-                    >
-                      {cap.num}
-                    </span>
-                    <div
-                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-colors ${
-                        isSelected
-                          ? 'border-[#B54D28]/25 bg-[#B54D28]/10 text-[#9A3F1F]'
-                          : 'border-[#E6E0D4] bg-[#FAF8F3] text-[#66615A] group-hover:text-[#161513]'
-                      }`}
-                    >
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2.5">
-                        <span className="text-base font-bold text-[#161513]">{cap.title}</span>
-                        <span className="rounded-full border border-[#E6E0D4] bg-[#FAF8F3] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#66615A]">
-                          {cap.pillar}
-                        </span>
+                  <button
+                    type="button"
+                    aria-expanded={isMobileExpanded}
+                    onMouseEnter={() => setActiveId(cap.id)}
+                    onFocus={() => setActiveId(cap.id)}
+                    onClick={() => handleSelectCapability(cap.id)}
+                    className="group flex w-full items-center justify-between gap-4 px-5 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#B54D28]"
+                  >
+                    <div className="flex min-w-0 items-center gap-3.5 sm:gap-4">
+                      <span
+                        className={`font-mono text-xs font-medium tracking-[0.14em] ${
+                          isDesktopSelected ? 'text-[#9A3F1F]' : 'text-[#66615A]'
+                        }`}
+                      >
+                        {cap.num}
+                      </span>
+                      <div
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-colors ${
+                          isDesktopSelected
+                            ? 'border-[#B54D28]/25 bg-[#B54D28]/10 text-[#9A3F1F]'
+                            : 'border-[#E6E0D4] bg-[#FAF8F3] text-[#66615A] group-hover:text-[#161513]'
+                        }`}
+                      >
+                        <Icon className="h-4 w-4" aria-hidden="true" />
                       </div>
-                      <p className="mt-0.5 truncate text-sm text-[#66615A]">{cap.tagline}</p>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="text-base font-bold text-[#161513]">{cap.title}</span>
+                          <span className="rounded-full border border-[#E6E0D4] bg-[#FAF8F3] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#66615A]">
+                            {cap.pillar}
+                          </span>
+                        </div>
+                        <p className="mt-0.5 truncate text-sm text-[#66615A]">{cap.tagline}</p>
+                      </div>
                     </div>
-                  </div>
 
-                  <ArrowRight
-                    className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
-                      isSelected
-                        ? 'translate-x-0.5 text-[#9A3F1F]'
-                        : 'text-[#66615A]/60 group-hover:translate-x-0.5 group-hover:text-[#161513]'
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
+                    {/* Desktop Arrow Indicator */}
+                    <ArrowRight
+                      className={`hidden h-4 w-4 shrink-0 transition-transform duration-200 lg:block ${
+                        isDesktopSelected
+                          ? 'translate-x-0.5 text-[#9A3F1F]'
+                          : 'text-[#66615A]/60 group-hover:translate-x-0.5 group-hover:text-[#161513]'
+                      }`}
+                      aria-hidden="true"
+                    />
+
+                    {/* Mobile / Tablet Chevron Accordion Indicator */}
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 transition-transform duration-200 lg:hidden ${
+                        isMobileExpanded ? 'rotate-180 text-[#9A3F1F]' : 'text-[#66615A]'
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  {/* MOBILE & TABLET (< lg): Inline Accordion Expansion Inside the Selected Row */}
+                  <AnimatePresence initial={false}>
+                    {isMobileExpanded && (
+                      <motion.div
+                        initial={reducedMotion ? { opacity: 1 } : { height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={reducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                        transition={{ duration: reducedMotion ? 0 : 0.28, ease: JUNXION_EASE }}
+                        className="overflow-hidden lg:hidden"
+                      >
+                        <div className="border-t border-[#E6E0D4] bg-[#FAF8F3]/60 px-4 pb-5 pt-4 sm:px-5">
+                          <p className="text-sm leading-[1.65] text-[#66615A]">
+                            {cap.description}
+                          </p>
+
+                          <div className="mt-4">
+                            <CapabilityVisual activeId={cap.id} />
+                          </div>
+
+                          <div className="mt-4 flex flex-wrap gap-1.5">
+                            {cap.deliverables.map((item) => (
+                              <span
+                                key={item}
+                                className="inline-flex items-center gap-1 rounded-full border border-[#E6E0D4] bg-white px-3 py-1 text-xs font-medium text-[#161513]"
+                              >
+                                <Check className="h-3 w-3 text-[#123C2D]" aria-hidden="true" />
+                                {item}
+                              </span>
+                            ))}
+                          </div>
+
+                          <div className="mt-5 flex flex-wrap items-center gap-3">
+                            <Link
+                              to={cap.linkTo}
+                              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#B54D28] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#9E3F1E]"
+                            >
+                              <span>{cap.ctaLabel}</span>
+                              <ArrowRight className="h-4 w-4" />
+                            </Link>
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
               );
             })}
           </div>
 
-          {/* Right Sticky Frosted-Glass Live Preview Stage */}
-          <div className="lg:sticky lg:top-28 lg:col-span-7">
-            <div className="relative overflow-hidden rounded-[28px] border border-white/90 bg-white/75 p-6 shadow-[0_24px_60px_-15px_rgba(11,15,13,0.08)] backdrop-blur-xl sm:p-8">
+          {/* DESKTOP (>= lg): Sticky Frosted-Glass Live Preview Panel */}
+          <div className="hidden lg:sticky lg:top-28 lg:col-span-7 lg:block">
+            <div className="relative overflow-hidden rounded-[28px] border border-white/90 bg-white/80 p-8 shadow-[0_24px_60px_-15px_rgba(11,15,13,0.08)] backdrop-blur-xl">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(181,77,40,0.12),transparent_70%)]"
@@ -466,10 +516,10 @@ export function CapabilitiesShowcase() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={active.id}
-                  initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+                  initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
-                  transition={{ duration: reducedMotion ? 0 : 0.28, ease: JUNXION_EASE }}
+                  exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
+                  transition={{ duration: reducedMotion ? 0 : 0.26, ease: JUNXION_EASE }}
                   className="relative"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
@@ -492,16 +542,14 @@ export function CapabilitiesShowcase() {
                     </span>
                   </div>
 
-                  <p className="mt-5 text-[15px] leading-[1.65] text-[#66615A] sm:text-base">
+                  <p className="mt-5 text-base leading-[1.65] text-[#66615A]">
                     {active.description}
                   </p>
 
-                  {/* Custom UI Visual Diagram */}
                   <div className="mt-6">
                     <CapabilityVisual activeId={active.id} />
                   </div>
 
-                  {/* Deliverables */}
                   <div className="mt-6">
                     <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#66615A]">
                       Included in scope
@@ -519,7 +567,6 @@ export function CapabilitiesShowcase() {
                     </div>
                   </div>
 
-                  {/* Footer CTA */}
                   <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#E6E0D4] pt-5">
                     <Link
                       to={active.linkTo}

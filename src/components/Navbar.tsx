@@ -2,7 +2,7 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react';
-import { Logo } from './Logo';
+import { BrandLogo } from './BrandLogo';
 import { JUNXION_EASE, useDesktopFinePointer, useReducedMotion } from './MotionPrimitives';
 import { getWhatsappUrl, SITE_CONFIG } from '../config/site';
 
@@ -57,6 +57,7 @@ function MagneticNavCta({ to }: { to: string }) {
 
 export function Navbar() {
   const [openPathname, setOpenPathname] = useState<string | null>(null);
+  const [hoveredPath, setHoveredPath] = useState<string | null>(null);
   const location = useLocation();
   const reducedMotion = useReducedMotion();
   const mobileOpen = openPathname === location.pathname;
@@ -83,27 +84,44 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full bg-[#FAF8F3]/80 backdrop-blur-xl border-b border-[#E6E0D4]">
+      <header className="sticky top-0 z-40 w-full bg-[#FAF8F3]/85 backdrop-blur-xl border-b border-[#E6E0D4]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-[76px] flex items-center justify-between gap-4">
           <Link
             to="/"
             aria-label="JUNXION Digital Studio Home"
             className="shrink-0 py-1.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B54D28]"
           >
-            <Logo variant="dark" showStudioLabel className="h-5 sm:h-6 w-auto" />
+            <BrandLogo variant="dark" className="h-5 sm:h-[22px] w-auto" />
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+          <nav
+            onMouseLeave={() => setHoveredPath(null)}
+            className="hidden lg:flex items-center gap-1"
+            aria-label="Primary Navigation"
+          >
             {NAV_LINKS.map((item) => {
               const active = isNavActive(item.aliases);
+              const isHovered = hoveredPath === item.path;
               return (
                 <NavLink
                   key={item.path}
                   to={item.path}
+                  onMouseEnter={() => setHoveredPath(item.path)}
                   className={`relative px-4 py-2 rounded-full text-sm font-medium transition-colors z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B54D28] ${
                     active ? 'text-[#161513] font-semibold' : 'text-[#66615A] hover:text-[#161513]'
                   }`}
                 >
+                  {isHovered && !active && (
+                    <motion.span
+                      layoutId="nav-hover-pill"
+                      transition={
+                        reducedMotion
+                          ? { duration: 0 }
+                          : { type: 'spring', stiffness: 400, damping: 32 }
+                      }
+                      className="absolute inset-0 rounded-full bg-[#F2EDE2]/75 -z-20"
+                    />
+                  )}
                   {active && (
                     <motion.span
                       layoutId="nav-active-pill"
@@ -148,14 +166,14 @@ export function Navbar() {
           <motion.div
             initial={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={reducedMotion ? { opacity: 0 } : { opacity: 0 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: reducedMotion ? 0 : 0.2 }}
             className="fixed inset-0 z-50 lg:hidden bg-[#0B0F0D] text-[#FAF8F3] flex flex-col justify-between p-6 overflow-y-auto"
           >
             <div>
               <div className="flex items-center justify-between pb-5 border-b border-white/10">
                 <Link to="/" onClick={() => setMobileOpen(false)} aria-label="JUNXION Home">
-                  <Logo variant="light" showStudioLabel className="h-5 w-auto" />
+                  <BrandLogo variant="light" className="h-5 w-auto" />
                 </Link>
                 <button
                   type="button"

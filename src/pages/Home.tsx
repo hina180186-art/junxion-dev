@@ -5,19 +5,19 @@ import {
   ArrowRight,
   ArrowUpRight,
   Building2,
+  Calendar,
+  Check,
   ChevronDown,
   Dumbbell,
-  Layers,
   MessageCircle,
   Rocket,
-  ShieldCheck,
   ShoppingBag,
+  Sparkles,
   Stethoscope,
   Utensils,
 } from 'lucide-react';
 import { SeoHead, DEFAULT_SEO_TITLE, DEFAULT_SEO_DESCRIPTION } from '../components/SeoHead';
 import {
-  JUNXION_EASE,
   Reveal,
   RevealItem,
   TextReveal,
@@ -33,59 +33,220 @@ const MARQUEE_ITEMS = [
   'WEBSITES THAT CONVERT',
   'CUSTOM WEB & MOBILE APPS',
   'SEO THAT DOMINATES SEARCH',
-  'AI ADS THAT CAPTURE ATTENTION',
+  'AI ADS THAT STOP THE SCROLL',
   'WHATSAPP SYSTEMS THAT WORK 24/7',
 ];
 
-const INDUSTRIES = [
+interface IndustryCardData {
+  num: string;
+  title: string;
+  summary: string;
+  deliverables: [string, string, string];
+  tags: string[];
+  icon: typeof Stethoscope;
+  previewType: 'clinic' | 'gym' | 'restaurant' | 'retail' | 'realestate' | 'startup';
+}
+
+const INDUSTRIES: IndustryCardData[] = [
   {
     num: '01',
     title: 'Clinics & Healthcare',
-    summary: 'Patient booking flows, clear service pages, and local search visibility built for trust.',
-    tags: ['Online Booking', 'Patient Intake'],
+    summary: 'Built for patient trust, clear service discovery, and effortless appointment scheduling.',
+    deliverables: [
+      'Trust-first treatment pages',
+      'Instant patient booking flow',
+      'Local Google Map Pack SEO',
+    ],
+    tags: ['Patient Booking', 'Local SEO'],
     icon: Stethoscope,
+    previewType: 'clinic',
   },
   {
     num: '02',
     title: 'Gyms & Fitness Studios',
-    summary: 'Membership conversion pages, schedule displays, and instant WhatsApp trial capture.',
-    tags: ['Trial Leads', 'Class Schedules'],
+    summary: 'Structured to turn local browsers into recurring members and booked trial sessions.',
+    deliverables: [
+      'High-converting membership funnels',
+      'Interactive class schedules',
+      'Automated WhatsApp trial follow-up',
+    ],
+    tags: ['Trial Capture', 'Schedules'],
     icon: Dumbbell,
+    previewType: 'gym',
   },
   {
     num: '03',
     title: 'Restaurants & Hospitality',
-    summary: 'Atmospheric digital menus and direct reservation journeys without heavy third-party fees.',
-    tags: ['Direct Booking', 'Mobile Menus'],
+    summary: 'Atmosphere-driven digital presence paired with direct reservations and mobile menus.',
+    deliverables: [
+      'Editorial brand storytelling',
+      'Mobile-first digital menus',
+      'Direct table & event booking',
+    ],
+    tags: ['Direct Tables', 'Digital Menus'],
     icon: Utensils,
+    previewType: 'restaurant',
   },
   {
     num: '04',
     title: 'Retail & E-Commerce',
-    summary: 'Fast product storefronts, visual ad creative, and streamlined checkout architecture.',
-    tags: ['Fast Storefronts', 'AI Visuals'],
+    summary: 'Fast custom storefronts backed by visual ad creative built to move inventory.',
+    deliverables: [
+      'Fast custom storefronts',
+      'Attention-grabbing AI product ads',
+      'Automated order status alerts',
+    ],
+    tags: ['Storefronts', 'AI Product Ads'],
     icon: ShoppingBag,
+    previewType: 'retail',
   },
   {
     num: '05',
     title: 'Real Estate & Property',
-    summary: 'Property showcases paired with automated buyer qualification and scheduled viewings.',
-    tags: ['Lead Filtering', 'WhatsApp Routing'],
+    summary: 'Showcase developments cleanly while filtering serious buyers before a call.',
+    deliverables: [
+      'Interactive property showcases',
+      'Automated buyer budget filtering',
+      'Direct viewing scheduler',
+    ],
+    tags: ['Lead Filtering', 'Viewings'],
     icon: Building2,
+    previewType: 'realestate',
   },
   {
     num: '06',
     title: 'Startups & B2B',
-    summary: 'Focused launch sites, custom client portals, and operational dashboards engineered for scale.',
-    tags: ['Web Apps', 'Clean Architecture'],
+    summary: 'From launch-ready marketing sites to custom portals and internal web applications.',
+    deliverables: [
+      'Custom web apps & MVPs',
+      'Clean customer portals',
+      'Conversion-engineered launch sites',
+    ],
+    tags: ['Web Apps', 'Portals'],
     icon: Rocket,
+    previewType: 'startup',
   },
 ];
 
+function IndustryMiniPreview({ type }: { type: IndustryCardData['previewType'] }) {
+  switch (type) {
+    case 'clinic':
+      return (
+        <div className="rounded-xl border border-[#E6E0D4] bg-[#FAF8F3] p-3">
+          <div className="flex items-center justify-between text-[10px] font-mono text-[#66615A]">
+            <span className="inline-flex items-center gap-1 text-[#123C2D]">
+              <Calendar className="h-3 w-3" /> Next Slot: 11:30 AM
+            </span>
+            <span className="rounded-full bg-[#E6F0EC] px-2 py-0.5 text-[#123C2D]">Confirmed</span>
+          </div>
+          <div className="mt-2 rounded-lg bg-white border border-[#E6E0D4] px-2.5 py-1.5 text-[11px] text-[#161513] flex items-center justify-between">
+            <span>WhatsApp reminder scheduled</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+          </div>
+        </div>
+      );
+
+    case 'gym':
+      return (
+        <div className="rounded-xl border border-[#E6E0D4] bg-[#FAF8F3] p-3">
+          <div className="flex items-center justify-between text-[10px] font-mono">
+            <span className="text-[#66615A]">MEMBERSHIP TIERS</span>
+            <span className="rounded-full bg-[#B54D28]/10 px-2 py-0.5 text-[#9A3F1F] font-semibold">
+              Free Trial Pass
+            </span>
+          </div>
+          <div className="mt-2 flex items-center gap-1.5">
+            <div className="flex-1 rounded-lg bg-white border border-[#E6E0D4] px-2 py-1 text-[10px] font-semibold text-[#161513]">
+              Monthly Plan
+            </div>
+            <div className="rounded-lg bg-[#B54D28] px-2.5 py-1 text-[10px] font-semibold text-white">
+              Claim Pass →
+            </div>
+          </div>
+        </div>
+      );
+
+    case 'restaurant':
+      return (
+        <div className="rounded-xl border border-[#E6E0D4] bg-[#FAF8F3] p-3">
+          <div className="flex items-center justify-between text-[10px] font-mono text-[#66615A]">
+            <span>TABLE RESERVATION</span>
+            <span className="text-[#9A3F1F]">Direct Booking</span>
+          </div>
+          <div className="mt-2 grid grid-cols-3 gap-1.5 text-[10px] font-medium">
+            <span className="rounded bg-white border border-[#E6E0D4] px-2 py-1 text-center text-[#161513]">
+              2 Guests
+            </span>
+            <span className="rounded bg-white border border-[#E6E0D4] px-2 py-1 text-center text-[#161513]">
+              8:00 PM
+            </span>
+            <span className="rounded bg-[#0B0F0D] px-2 py-1 text-center text-[#FAF8F3]">
+              Menu ↗
+            </span>
+          </div>
+        </div>
+      );
+
+    case 'retail':
+      return (
+        <div className="rounded-xl border border-[#E6E0D4] bg-[#FAF8F3] p-3">
+          <div className="flex items-center justify-between text-[10px] font-mono">
+            <span className="inline-flex items-center gap-1 text-[#9A3F1F]">
+              <Sparkles className="h-3 w-3" /> AI AD HOOK
+            </span>
+            <span className="text-[#66615A]">Order Alert Active</span>
+          </div>
+          <div className="mt-2 flex items-center justify-between rounded-lg bg-white border border-[#E6E0D4] px-2.5 py-1.5 text-[11px]">
+            <span className="font-semibold text-[#161513]">Fast Checkout · Express UI</span>
+            <span className="font-mono text-[10px] text-[#123C2D]">4:5 + 9:16</span>
+          </div>
+        </div>
+      );
+
+    case 'realestate':
+      return (
+        <div className="rounded-xl border border-[#E6E0D4] bg-[#FAF8F3] p-3">
+          <div className="flex items-center justify-between text-[10px] font-mono text-[#66615A]">
+            <span>PROPERTY FILTER</span>
+            <span className="text-[#123C2D]">Buyer Qualified</span>
+          </div>
+          <div className="mt-2 flex flex-wrap gap-1.5 text-[10px]">
+            <span className="rounded-full bg-white border border-[#E6E0D4] px-2.5 py-0.5 text-[#161513]">
+              3+ Beds
+            </span>
+            <span className="rounded-full bg-white border border-[#E6E0D4] px-2.5 py-0.5 text-[#161513]">
+              Budget Verified
+            </span>
+            <span className="rounded-full bg-[#E6F0EC] px-2.5 py-0.5 font-mono text-[#123C2D]">
+              Book Tour
+            </span>
+          </div>
+        </div>
+      );
+
+    case 'startup':
+    default:
+      return (
+        <div className="rounded-xl border border-[#E6E0D4] bg-[#FAF8F3] p-3">
+          <div className="flex items-center justify-between text-[10px] font-mono text-[#66615A]">
+            <span>PORTAL ONBOARDING</span>
+            <span className="text-[#9A3F1F]">MVP Ready</span>
+          </div>
+          <div className="mt-2 flex items-center gap-2">
+            <div className="h-2 flex-1 rounded-full bg-[#E6E0D4] overflow-hidden">
+              <div className="h-full w-3/4 rounded-full bg-[#123C2D]" />
+            </div>
+            <span className="font-mono text-[10px] font-semibold text-[#161513]">Step 3/4</span>
+          </div>
+        </div>
+      );
+  }
+}
+
 const TEAM_DISCIPLINES = [
-  { role: 'Brand & UI Systems', detail: 'Typography, color tokens & interface direction' },
-  { role: 'Full-Stack Engineering', detail: 'React, TypeScript, Next.js & API integrations' },
-  { role: 'AI & WhatsApp Workflows', detail: 'Automated lead qualification & ad creative' },
+  { role: 'Brand & UI Systems', detail: 'Visual identity & interface direction' },
+  { role: 'Full-Stack Engineering', detail: 'Custom React, apps & edge code' },
+  { role: 'AI & Growth Systems', detail: 'SEO, AI ads & WhatsApp bots' },
 ];
 
 const FAQS = [
@@ -99,7 +260,7 @@ const FAQS = [
     num: '02',
     question: 'Who actually designs and builds my project?',
     answer:
-      'You work directly with founder Mohid from discovery through launch, backed by dedicated design and engineering specialists where needed. There are no layers of account managers translating your feedback.',
+      'You work directly with founder Mohid from discovery through launch, backed by JUNXION’s specialized design, engineering, and growth collaborators where needed. There are no account managers translating your feedback.',
   },
   {
     num: '03',
@@ -134,7 +295,7 @@ export function Home() {
 
   const spotlightX = useMotionValue(50);
   const spotlightY = useMotionValue(45);
-  const spotlightBg = useMotionTemplate`radial-gradient(560px circle at ${spotlightX}% ${spotlightY}%, rgba(181, 77, 40, 0.08), rgba(18, 60, 45, 0.05) 45%, transparent 75%)`;
+  const spotlightBg = useMotionTemplate`radial-gradient(580px circle at ${spotlightX}% ${spotlightY}%, rgba(181, 77, 40, 0.09), rgba(18, 60, 45, 0.06) 45%, transparent 75%)`;
 
   const handleHeroMouseMove = (e: MouseEvent<HTMLElement>) => {
     if (!isDesktopPointer || reducedMotion) return;
@@ -158,11 +319,29 @@ export function Home() {
         canonicalPath="/"
       />
 
-      {/* SECTION 1: KINETIC 3D GLASS HERO */}
+      {/* SECTION 1: KINETIC 3D GLASSMORPHIC HERO */}
       <section
         onMouseMove={handleHeroMouseMove}
-        className="bg-architectural-grid relative overflow-x-clip pb-16 pt-10 md:pb-24 md:pt-16"
+        className="bg-architectural-grid relative overflow-x-clip pb-16 pt-10 md:pb-24 md:pt-14"
       >
+        {/* Slow-Drifting Deep Emerald & Burnt Terracotta Ambient Glows */}
+        {!reducedMotion ? (
+          <>
+            <motion.div
+              aria-hidden="true"
+              animate={{ x: [0, 32, -18, 0], y: [0, -24, 18, 0] }}
+              transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+              className="pointer-events-none absolute -top-24 -left-16 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(18,60,45,0.12),transparent_70%)] blur-3xl"
+            />
+            <motion.div
+              aria-hidden="true"
+              animate={{ x: [0, -28, 22, 0], y: [0, 26, -16, 0] }}
+              transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
+              className="pointer-events-none absolute -bottom-24 right-0 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(181,77,40,0.10),transparent_70%)] blur-3xl"
+            />
+          </>
+        ) : null}
+
         {isDesktopPointer && !reducedMotion && (
           <motion.div
             aria-hidden="true"
@@ -172,14 +351,14 @@ export function Home() {
         )}
 
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.15fr_0.95fr] lg:gap-10">
-            {/* Left Staggered Editorial Copy (55%) */}
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.08fr_0.96fr] lg:gap-10">
+            {/* Left Staggered Copy (52%) */}
             <div className="max-w-2xl">
               <Reveal immediate y={14}>
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#E6E0D4] bg-white/80 px-3.5 py-1.5 backdrop-blur-md">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#E6E0D4] bg-white/85 px-3.5 py-1.5 backdrop-blur-md">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#123C2D]" aria-hidden="true" />
-                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#66615A]">
-                    FOUNDER-LED DIGITAL STUDIO
+                  <span className="font-mono text-[11px] font-medium uppercase tracking-[0.15em] text-[#66615A]">
+                    FOUNDER-LED DIGITAL STUDIO · WEB / APPS / AI SYSTEMS
                   </span>
                 </div>
               </Reveal>
@@ -205,9 +384,8 @@ export function Home() {
               </Reveal>
 
               <Reveal immediate delay={0.18}>
-                <p className="mt-3 text-sm font-medium text-[#161513]/80">
-                  Built for clinics, gyms, restaurants, retail shops, real estate teams, and B2B
-                  startups.
+                <p className="mt-3 text-sm font-medium text-[#161513]/85">
+                  Built for clinics, gyms, restaurants, retail shops, real estate, and B2B startups.
                 </p>
               </Reveal>
 
@@ -221,24 +399,24 @@ export function Home() {
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Link>
 
-                  <Link
-                    to="/services"
-                    className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#E6E0D4] bg-white/85 px-6 py-3 text-sm font-semibold text-[#161513] backdrop-blur-md transition-colors hover:border-[#161513]/30 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#161513]"
+                  <a
+                    href="#capabilities"
+                    className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[#E6E0D4] bg-white/80 px-6 py-3 text-sm font-semibold text-[#161513] backdrop-blur-md transition-colors hover:border-[#161513]/30 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#161513]"
                   >
                     <span>Explore Capabilities</span>
                     <ArrowUpRight className="h-4 w-4 text-[#66615A]" />
-                  </Link>
+                  </a>
                 </div>
               </Reveal>
 
               <Reveal immediate delay={0.3}>
                 <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-[#66615A]">
-                  Reply within 24 hours · Fixed written scope before work starts
+                  REPLY WITHIN 24 HOURS · FIXED WRITTEN SCOPE BEFORE WORK STARTS
                 </p>
               </Reveal>
             </div>
 
-            {/* Right Interactive 3D Glass Stage (45%) */}
+            {/* Right True 3D Multi-Plane Interactive Stage (48%) */}
             <Reveal immediate delay={0.16} y={22}>
               <HeroInteractiveStage />
             </Reveal>
@@ -276,7 +454,7 @@ export function Home() {
       {/* SECTION 3: INTERACTIVE CAPABILITIES SHOWCASE (#F2EDE2) */}
       <CapabilitiesShowcase />
 
-      {/* SECTION 4: INDUSTRIES & CONVERSION IMPACT (#FAF8F3) */}
+      {/* SECTION 4: ARCHITECTURAL INDUSTRY SYSTEM CARDS (#FAF8F3) */}
       <section aria-label="Industries we power" className="bg-[#FAF8F3] py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -303,13 +481,19 @@ export function Home() {
 
           <Reveal
             staggerChildren={0.07}
-            className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
+            className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
           >
             {INDUSTRIES.map((ind) => {
               const Icon = ind.icon;
               return (
                 <RevealItem key={ind.num}>
-                  <article className="group flex h-full flex-col justify-between rounded-[24px] border border-[#E6E0D4] bg-white/75 p-6 shadow-[0_20px_50px_rgba(11,15,13,0.04)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#B54D28]/35 hover:bg-white hover:shadow-[0_24px_60px_-15px_rgba(11,15,13,0.09)]">
+                  <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[22px] border border-[#E6E0D4] bg-white/80 p-6 shadow-[0_20px_50px_rgba(11,15,13,0.04)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#B54D28]/35 hover:bg-white hover:shadow-[0_24px_60px_-15px_rgba(11,15,13,0.09)]">
+                    {/* Top Terracotta Accent Line */}
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-[#B54D28] transition-transform duration-300 group-hover:scale-x-100"
+                    />
+
                     <div>
                       <div className="flex items-center justify-between">
                         <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#E6E0D4] bg-[#FAF8F3] text-[#161513] transition-colors group-hover:border-[#B54D28]/30 group-hover:bg-[#B54D28]/10 group-hover:text-[#B54D28]">
@@ -319,13 +503,36 @@ export function Home() {
                           {ind.num}
                         </span>
                       </div>
+
                       <h3 className="mt-5 text-xl font-bold tracking-tight text-[#161513]">
                         {ind.title}
                       </h3>
-                      <p className="mt-2.5 text-sm leading-[1.65] text-[#66615A]">{ind.summary}</p>
+                      <p className="mt-2 text-sm leading-[1.6] text-[#66615A]">{ind.summary}</p>
+
+                      {/* Mini Vector Workflow Preview Strip */}
+                      <div className="mt-4">
+                        <IndustryMiniPreview type={ind.previewType} />
+                      </div>
+
+                      {/* 3 Concrete Deliverable Bullets */}
+                      <ul className="mt-4 space-y-2 border-t border-[#E6E0D4]/75 pt-4">
+                        {ind.deliverables.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2 text-xs font-medium text-[#161513]/90"
+                          >
+                            <Check
+                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B54D28]"
+                              strokeWidth={2.2}
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
 
-                    <div className="mt-6 flex flex-wrap gap-2 border-t border-[#E6E0D4]/80 pt-4">
+                    <div className="mt-5 flex flex-wrap gap-2 pt-3 border-t border-[#E6E0D4]/60">
                       {ind.tags.map((tag) => (
                         <span
                           key={tag}
@@ -343,68 +550,44 @@ export function Home() {
         </div>
       </section>
 
-      {/* SECTION 5: SCROLL-TRIGGERED HORIZONTAL PROCESS (#0B0F0D) */}
+      {/* SECTION 5: ENHANCED SCROLL-DRIVEN HORIZONTAL TIMELINE (#0B0F0D) */}
       <ProcessTimeline />
 
-      {/* SECTION 6: LEADERSHIP & STUDIO TEAM (#F2EDE2) */}
+      {/* SECTION 6: LEADERSHIP & TEAM — CLEAN SINGLE-FRAME ALIGNMENT (#F2EDE2) */}
       <section
         aria-label="Founder and studio team"
-        className="border-y border-[#E6E0D4] bg-[#F2EDE2] py-20 md:py-28"
+        className="border-y border-[#E6E0D4] bg-[#F2EDE2] py-20 md:py-24"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
-            {/* Left Arched Portrait + Offset Frosted Team Card */}
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            {/* Left Column (5 cols): Editorial Arch Portrait + Champagne Hairline Frame & Glass Caption Pill */}
             <Reveal className="lg:col-span-5">
-              <div className="relative mx-auto max-w-[380px] lg:mx-0">
-                <div className="relative overflow-hidden rounded-t-full rounded-b-[28px] border border-[#E6E0D4] bg-[#0B0F0D] p-2 shadow-[0_24px_60px_-15px_rgba(11,15,13,0.18)]">
-                  <div className="overflow-hidden rounded-t-full rounded-b-[22px]">
+              <div className="mx-auto max-w-[380px] lg:mx-0">
+                <div className="relative overflow-hidden rounded-t-full rounded-b-[28px] border border-[#D4B996]/70 bg-[#0B0F0D] p-2.5 shadow-[0_24px_60px_-15px_rgba(11,15,13,0.18)]">
+                  <div className="relative overflow-hidden rounded-t-full rounded-b-[22px]">
                     <img
                       src="/images/founder-mohid.png"
-                      alt="Mohid, Founder of JUNXION Digital Studio"
+                      alt="Mr. Mohid, Founder of JUNXION Digital Studio"
                       width={377}
                       height={512}
                       loading="lazy"
                       className="aspect-[3/4] w-full object-cover object-top"
                     />
                   </div>
-                  <div className="flex items-center justify-between px-4 py-3.5 text-[#FAF8F3]">
-                    <div>
-                      <div className="text-sm font-bold">Mr. Mohid</div>
-                      <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D4B996]">
+                  <div className="mt-2 flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-[#FAF8F3] backdrop-blur-md">
+                    <div className="text-xs sm:text-sm font-semibold">
+                      Mr. Mohid <span className="text-[#D4B996]">·</span>{' '}
+                      <span className="font-normal text-[#FAF8F3]/85">
                         Founder &amp; Lead Architect
-                      </div>
-                    </div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#123C2D] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-[#E6F0EC]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
-                      Active
-                    </span>
-                  </div>
-                </div>
-
-                {/* Offset Frosted-Glass Team Specialization Card */}
-                <div className="relative z-10 mt-4 rounded-2xl border border-white/90 bg-white/85 p-4 shadow-[0_20px_50px_rgba(11,15,13,0.10)] backdrop-blur-xl sm:ml-10 sm:w-[calc(100%-2.5rem)]">
-                  <div className="flex items-center justify-between border-b border-[#E6E0D4] pb-2.5">
-                    <div className="flex items-center gap-2">
-                      <Layers className="h-4 w-4 text-[#9A3F1F]" aria-hidden="true" />
-                      <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#161513]">
-                        Studio Team
                       </span>
                     </div>
-                    <span className="font-mono text-[10px] text-[#66615A]">3 Disciplines</span>
-                  </div>
-                  <div className="mt-3 space-y-2.5">
-                    {TEAM_DISCIPLINES.map((item) => (
-                      <div key={item.role}>
-                        <div className="text-xs font-bold text-[#161513]">{item.role}</div>
-                        <div className="text-[11px] text-[#66615A]">{item.detail}</div>
-                      </div>
-                    ))}
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-[#10B981]" aria-hidden="true" />
                   </div>
                 </div>
               </div>
             </Reveal>
 
-            {/* Right Copy & Trust Indicators */}
+            {/* Right Column (7 cols): Story + Integrated Studio Team Disciplines Row */}
             <div className="lg:col-span-7">
               <Reveal>
                 <p className="font-mono text-[12px] font-medium uppercase tracking-[0.18em] text-[#9A3F1F]">
@@ -421,26 +604,25 @@ export function Home() {
 
               <Reveal delay={0.1}>
                 <p className="font-body-fluid mt-5 max-w-2xl text-[#66615A]">
-                  Traditional agencies sell you with a senior pitch, then pass your project down a
-                  chain of junior coordinators. At JUNXION, Mr. Mohid stays directly accountable for
-                  architecture, UX, and launch alongside focused design and engineering specialists.
+                  Mr. Mohid leads strategy, architecture, and direct communication on every build
+                  while collaborating with JUNXION&apos;s specialized design, engineering, and
+                  growth team—so you get senior accountability from first call to launch.
                 </p>
               </Reveal>
 
+              {/* Integrated Studio Team Disciplines Row (3 Compact Horizontal Glass Mini-Cards) */}
               <Reveal delay={0.16}>
-                <div className="mt-7 flex flex-wrap gap-2.5">
-                  {[
-                    'Direct Founder Access',
-                    'Custom Design & Clean Code',
-                    'Fixed Written Scope',
-                  ].map((pill) => (
-                    <span
-                      key={pill}
-                      className="inline-flex items-center gap-2 rounded-full border border-[#E6E0D4] bg-white px-4 py-2 text-xs font-semibold text-[#161513] shadow-sm"
+                <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  {TEAM_DISCIPLINES.map((disc) => (
+                    <div
+                      key={disc.role}
+                      className="rounded-2xl border border-white/90 bg-white/75 p-4 backdrop-blur-md shadow-[0_10px_30px_-12px_rgba(11,15,13,0.06)]"
                     >
-                      <ShieldCheck className="h-4 w-4 text-[#123C2D]" aria-hidden="true" />
-                      {pill}
-                    </span>
+                      <div className="text-sm font-bold text-[#161513]">{disc.role}</div>
+                      <div className="mt-1 text-xs leading-relaxed text-[#66615A]">
+                        {disc.detail}
+                      </div>
+                    </div>
                   ))}
                 </div>
               </Reveal>
@@ -461,8 +643,8 @@ export function Home() {
         </div>
       </section>
 
-      {/* SECTION 7: HIGH-CONTRAST UPGRADED FAQS (#FAF8F3) */}
-      <section aria-label="Frequently asked questions" className="overflow-x-clip bg-[#FAF8F3] py-20 md:py-28">
+      {/* SECTION 7: STICKY QUICK-CHAT + PROMINENT ANIMATED FAQS (#FAF8F3) */}
+      <section aria-label="Frequently asked questions" className="overflow-x-clip bg-[#FAF8F3] py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-12">
             {/* 4-Col Sticky Sidebar */}
@@ -484,9 +666,9 @@ export function Home() {
                 </p>
               </Reveal>
 
-              {/* Dark Quick-Chat Card */}
+              {/* Compact Dark Quick-Chat Card */}
               <Reveal delay={0.16}>
-                <div className="mt-8 rounded-2xl border border-white/10 bg-[#0B0F0D] p-6 text-[#FAF8F3] shadow-[0_20px_50px_-15px_rgba(11,15,13,0.3)]">
+                <div className="mt-7 rounded-2xl border border-white/10 bg-[#0B0F0D] p-6 text-[#FAF8F3] shadow-[0_20px_50px_-15px_rgba(11,15,13,0.3)]">
                   <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D4B996]">
                     <span className="h-2 w-2 rounded-full bg-[#10B981]" />
                     DIRECT LINE
@@ -522,7 +704,7 @@ export function Home() {
               </Reveal>
             </div>
 
-            {/* 8-Col Bold Accordion List */}
+            {/* 8-Col Prominent 20px+ Animated FAQs */}
             <div className="space-y-3.5 lg:col-span-8">
               {FAQS.map((faq, index) => {
                 const isOpen = openFaq === index;
@@ -532,20 +714,20 @@ export function Home() {
                     className={`rounded-2xl border transition-colors ${
                       isOpen
                         ? 'border-[#161513]/20 bg-white shadow-[0_14px_34px_-12px_rgba(11,15,13,0.06)]'
-                        : 'border-[#E6E0D4] bg-white/70 hover:bg-white'
+                        : 'border-[#E6E0D4] bg-white/75 hover:bg-white'
                     }`}
                   >
                     <button
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() => setOpenFaq(isOpen ? null : index)}
-                      className="flex min-h-[64px] w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-7"
+                      className="flex min-h-[68px] w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-7"
                     >
                       <div className="flex items-baseline gap-4">
                         <span className="font-mono text-xs font-semibold tracking-[0.14em] text-[#B54D28]">
                           {faq.num}
                         </span>
-                        <span className="text-base font-bold text-[#161513] sm:text-lg">
+                        <span className="text-[19px] font-bold leading-snug tracking-tight text-[#161513] sm:text-[21px]">
                           {faq.question}
                         </span>
                       </div>
@@ -566,7 +748,11 @@ export function Home() {
                           initial={reducedMotion ? { opacity: 1 } : { height: 0, opacity: 0 }}
                           animate={{ height: 'auto', opacity: 1 }}
                           exit={reducedMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                          transition={{ duration: reducedMotion ? 0 : 0.25, ease: JUNXION_EASE }}
+                          transition={
+                            reducedMotion
+                              ? { duration: 0 }
+                              : { type: 'spring', stiffness: 320, damping: 32 }
+                          }
                           className="overflow-hidden"
                         >
                           <div className="border-t border-[#E6E0D4]/70 px-5 pb-6 pt-4 text-sm leading-[1.7] text-[#66615A] sm:px-7 sm:pl-16 sm:text-base">
@@ -583,64 +769,60 @@ export function Home() {
         </div>
       </section>
 
-      {/* SECTION 8: GLASSMORPHIC DARK FINAL CTA */}
-      <section aria-label="Start a project call to action" className="bg-[#FAF8F3] pb-20 md:pb-28">
+      {/* SECTION 8: COMPACT GLASSMORPHIC DARK FINAL CTA (SHORT & PUNCHY) */}
+      <section aria-label="Start a project call to action" className="bg-[#FAF8F3] pb-16 md:pb-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#0B0F0D] px-6 py-16 text-center text-[#FAF8F3] shadow-[0_30px_80px_-20px_rgba(11,15,13,0.45)] sm:px-12 md:py-24">
+          <div className="relative overflow-hidden rounded-[24px] border border-white/10 bg-[#0B0F0D] px-7 py-10 text-[#FAF8F3] shadow-[0_28px_70px_-20px_rgba(11,15,13,0.45)] md:px-12 md:py-12">
             {/* Ambient Emerald & Terracotta Glows */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(18,60,45,0.65),transparent_70%)] blur-2xl"
+              className="pointer-events-none absolute -left-20 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(18,60,45,0.65),transparent_70%)] blur-2xl"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(181,77,40,0.32),transparent_70%)] blur-2xl"
+              className="pointer-events-none absolute -bottom-24 -right-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(181,77,40,0.35),transparent_70%)] blur-2xl"
             />
 
-            <div className="relative mx-auto max-w-3xl rounded-3xl border border-white/10 bg-white/[0.04] px-6 py-10 backdrop-blur-xl sm:px-10 sm:py-12">
-              <Reveal>
-                <p className="font-mono text-[12px] font-medium uppercase tracking-[0.2em] text-[#D4B996]">
+            <div className="relative rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-xl sm:p-8 lg:flex lg:items-center lg:justify-between lg:gap-10">
+              {/* Left Compact Copy */}
+              <div className="max-w-2xl">
+                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#D4B996]">
                   READY WHEN YOU ARE
                 </p>
-              </Reveal>
-
-              <TextReveal as="h2" className="font-section-h2 mt-4 font-bold text-[#FAF8F3]">
-                <span>Ready for a digital presence that works as </span>
-                <span className="font-serif font-normal italic text-[#D4B996] lg:whitespace-nowrap">
-                  hard as you do?
-                </span>
-              </TextReveal>
-
-              <Reveal delay={0.1}>
-                <p className="mx-auto mt-5 max-w-xl text-sm leading-[1.65] text-[#A3ABA7] sm:text-base">
-                  Share what you are building and receive a clear scope, realistic timeline, and
-                  fixed project quote directly from the founder.
+                <h2 className="mt-2.5 text-2xl font-bold tracking-[-0.03em] leading-[1.12] text-[#FAF8F3] sm:text-3xl lg:text-[36px]">
+                  <span>Ready for a digital presence that works as </span>
+                  <span className="font-serif font-normal italic text-[#D4B996] lg:whitespace-nowrap">
+                    hard as you do?
+                  </span>
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#A3ABA7] sm:text-base">
+                  Share your project goals and receive a written scope, timeline, and fixed quote
+                  directly from the founder.
                 </p>
-              </Reveal>
+              </div>
 
-              <Reveal delay={0.16}>
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
-                  <Link
-                    to="/contact"
-                    className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-[#B54D28] px-7 py-3 text-sm font-semibold text-white shadow-[0_12px_28px_-8px_rgba(181,77,40,0.5)] transition-colors hover:bg-[#9E3F1E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B54D28]"
+              {/* Right Shrink-0 CTA Buttons */}
+              <div className="mt-6 flex shrink-0 flex-wrap items-center gap-3 lg:mt-0">
+                <Link
+                  to="/contact"
+                  className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-[#B54D28] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_28px_-8px_rgba(181,77,40,0.5)] transition-colors hover:bg-[#9E3F1E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B54D28]"
+                >
+                  <span>Start a Project</span>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+
+                {whatsappCtaUrl && (
+                  <a
+                    href={whatsappCtaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-6 py-3 text-sm font-semibold text-[#FAF8F3] transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
-                    <span>Start a Project</span>
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </Link>
-
-                  {whatsappCtaUrl && (
-                    <a
-                      href={whatsappCtaUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-7 py-3 text-sm font-semibold text-[#FAF8F3] transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                    >
-                      <span>Message on WhatsApp</span>
-                      <ArrowUpRight className="h-4 w-4 text-[#D4B996]" />
-                    </a>
-                  )}
-                </div>
-              </Reveal>
+                    <span>Message on WhatsApp</span>
+                    <ArrowUpRight className="h-4 w-4 text-[#D4B996]" />
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         </div>
