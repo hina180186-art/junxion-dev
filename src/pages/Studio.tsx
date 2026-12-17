@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check, X } from 'lucide-react';
 import { FadeUp, SplitHeadline } from '../components/MotionPrimitives';
 import { DEFAULT_SEO_DESCRIPTION, SeoHead } from '../components/SeoHead';
+import { trackEvent } from '../lib/analytics';
 
 const WHY_FOUNDER_LED = [
   {
@@ -328,6 +329,7 @@ export function Studio() {
               <div className="mt-6 flex shrink-0 flex-wrap items-center gap-3 lg:mt-0">
                 <Link
                   to="/contact"
+                  onClick={() => trackEvent('cta_start_project', { location: 'studio_cta' })}
                   className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#B54D28] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#9E3F1E]"
                 >
                   <span>Start a Project</span>

@@ -23,6 +23,30 @@ Build your own version — don’t just copy.
 
 ---
 
+## Lead capture setup
+
+The Homepage Mini Brief card and the `/contact` project brief form both read `VITE_WEB3FORMS_ACCESS_KEY` at build time:
+
+1. Generate an access key at [web3forms.com](https://web3forms.com/).
+2. Add `VITE_WEB3FORMS_ACCESS_KEY` to your **Vercel Project Settings -> Environment Variables** (or `.env.local` for local testing).
+3. **Redeploy** the project on Vercel so Vite bundles the variable into the production build.
+
+If `VITE_WEB3FORMS_ACCESS_KEY` is unset or left as the placeholder in `.env.example`, both forms automatically fall back to opening a prefilled `wa.me` WhatsApp brief message.
+
+---
+
+## Content & Asset Maintenance
+
+- **Replace Hero 3D Screen Mockups:**
+  - Desktop static fallback (`16:10`): replace `public/mockups/screen-laptop.png` (`1920×1200`).
+  - Desktop auto-scroll long website texture: replace `public/mockups/screen-laptop-long.png` (`1920×4800`).
+  - Mobile phone screen (`9:19.5`): replace `public/mockups/screen-phone.png` (`1080×2340`).
+- **Add a Real Project (`Selected work` & `/work`):** Edit `WORK_PROJECTS` in `src/data/work.ts` (`title`, `label: 'BUILD' | 'BRAND' | 'GROW'`, `summary`, `image` (`1920×1200`), `href`, `status: 'live'`). While empty, both Homepage and `/work` display honest "Coming soon" slots. With 4+ live projects, `/work` switches to a filterable 2–3 column grid.
+- **Add Testimonials:** Edit `TESTIMONIALS` in `src/data/testimonials.ts` (`quote`, `name`, `role`, `business`). While empty, `TestimonialsSection` renders nothing.
+- **Add Footer Social Links:** Add `{ label, href }` entries to `socialLinks` inside `src/config/site.ts`. While empty, no social links render.
+
+---
+
 ## 🛠️ Instructions
 
 I have modified the GSAP Club plugins using trial versions.  

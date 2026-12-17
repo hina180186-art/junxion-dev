@@ -183,8 +183,8 @@ export default function DesignPreview() {
               <Chip variant="neutral">TOKENS SYNCED</Chip>
               <h3 className="font-sans text-xl font-bold">Unified Surface Tokens</h3>
               <p className="text-sm text-[#66615A] leading-relaxed">
-                Radius ({TOKENS.radius.card}), Ivory ({TOKENS.colors.ivory}), Cream (
-                {TOKENS.colors.cream}), and Terracotta hover ({TOKENS.colors.terracottaHover}).
+                Radius ({TOKENS.radius.card}), Canvas ({TOKENS.colors.warmCanvas}), Border (
+                {TOKENS.colors.borderNeutral}), and Electric Lime ({TOKENS.colors.electricLime}).
               </p>
             </Card>
           </RevealItem>

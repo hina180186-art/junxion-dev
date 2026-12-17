@@ -11,26 +11,34 @@ export interface ServicePillar {
 
 export const SITE_CONFIG = {
   studioName: 'JUNXION DIGITAL STUDIO',
-  founderName: 'Mohid',
-  tagline: 'Founder-led. Custom-scoped. Engineered with care.',
+  directorName: 'Mr. Mohid',
+  tagline: 'Digital studio engineering custom websites, apps, AI ads and automation.',
   whatsappNumber: '923025175801',
+  whatsappDisplay: '+92 302 5175801',
+  whatsappDirectUrl: 'https://wa.me/923025175801',
   email: 'hello@junxion.dev',
+  location: 'Gujranwala, Pakistan',
+  coverage: 'Serving Clients Worldwide',
   instagram: '',
   linkedin: '',
   siteUrl: 'https://junxion.dev',
+
+  /** Social links rendered in the footer only when entries exist */
+  socialLinks: [] as Array<{ label: string; href: string }>,
 
   /** Configurable live studio availability status */
   availability: {
     showIndicator: true,
     acceptingProjects: true,
-    badgeLabel: 'Available for Projects',
+    badgeLabel: 'Booking new projects',
     unavailableLabel: 'By Enquiry',
-    studioLocationLine: 'Remote-First · Global Time Zones',
-    studioModelLine: 'Direct Founder Communication',
+    studioLocationLine: 'Gujranwala, Pakistan',
+    studioCoverageLine: 'Serving Clients Worldwide',
+    studioModelLine: 'Senior-Led Delivery',
     studioScopeLine: 'Custom Written Scope',
   },
 
-  telemetryPills: ['FOUNDER-LED', 'REACT + TYPESCRIPT', 'LAUNCH-READY', 'WHATSAPP-CONNECTED'],
+  telemetryPills: ['SENIOR-LED', 'REACT + TYPESCRIPT', 'LAUNCH-READY', 'WHATSAPP-CONNECTED'],
 
   marqueeItems: [
     'WEBSITES THAT CONVERT',
@@ -87,8 +95,8 @@ export const SITE_CONFIG = {
     },
     {
       number: '03',
-      title: 'Direct to the builder.',
-      desc: 'No account managers. No lost briefs between sales and engineering.',
+      title: 'Single point of accountability.',
+      desc: 'Clear communication directly with the team overseeing strategy and engineering.',
     },
     {
       number: '04',
@@ -123,7 +131,7 @@ export const SITE_CONFIG = {
   fitList: {
     goodFit: [
       'You want a website or system engineered around clear business goals.',
-      'You value a direct working relationship with the builder.',
+      'You value a direct working relationship with senior engineering.',
       'You care about clear communication and thoughtful craft.',
     ],
     notAFit: [
@@ -144,7 +152,7 @@ export const SITE_CONFIG = {
     },
     {
       q: 'Who will I work with?',
-      a: 'Directly with Mohid, the founder, from initial call through launch.',
+      a: 'Every project is led by a senior creative and technical director from the first call to launch. You always know who is responsible, and you can reach us directly on WhatsApp, phone or email.',
     },
     {
       q: 'What does handover include?',
@@ -157,8 +165,9 @@ export const SITE_CONFIG = {
   ],
 };
 
-export function getWhatsappUrl(prefillText: string): string | null {
+export function getWhatsappUrl(prefillText?: string): string | null {
   const num = SITE_CONFIG.whatsappNumber.replace(/[^0-9]/g, '').trim();
   if (!num) return null;
+  if (!prefillText) return `https://wa.me/${num}`;
   return `https://wa.me/${num}?text=${encodeURIComponent(prefillText)}`;
 }

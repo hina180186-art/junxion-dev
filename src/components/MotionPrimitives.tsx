@@ -254,7 +254,7 @@ export function RevealItem({
 }
 
 /**
- * Masked line-by-line heading reveal with generous ascender/descender padding for Fraunces italic.
+ * Masked line-by-line heading reveal with generous ascender/descender padding for Instrument Serif italic.
  */
 export function TextReveal({
   as = 'h2',
@@ -372,17 +372,17 @@ export function Marquee({
 }) {
   return (
     <div
-      className={`marquee-wrap bg-[#0B0F0D] text-[#FAF8F3] py-4 border-y border-white/10 overflow-hidden select-none ${className}`}
+      className={`marquee-wrap bg-[#141512] text-[#FFFFFF] py-4 border-y border-[#272922] overflow-hidden select-none ${className}`}
     >
       <div className="animate-junxion-marquee">
         {[0, 1].map((dup) => (
           <div key={dup} className="flex items-center shrink-0" aria-hidden={dup === 1}>
             {items.map((item) => (
               <div key={`${dup}-${item}`} className="flex items-center shrink-0">
-                <span className="font-mono text-xs uppercase tracking-[0.18em] px-5 sm:px-7 whitespace-nowrap text-[#FAF8F3]">
+                <span className="font-mono text-xs uppercase tracking-[0.18em] px-5 sm:px-7 whitespace-nowrap text-[#FFFFFF]">
                   {item}
                 </span>
-                <span aria-hidden="true" className="text-[#D4B996] text-xs">
+                <span aria-hidden="true" className="text-[#D7F36A] text-xs">
                   {separator}
                 </span>
               </div>
@@ -411,13 +411,13 @@ export function ScrollProgressLine({
   });
 
   if (prefersReduced) {
-    return <div className={`h-[2px] w-full bg-[#B54D28] ${className}`} />;
+    return <div className={`h-[2px] w-full bg-[#D7F36A] ${className}`} />;
   }
 
   return (
     <motion.div
       style={{ scaleX: scrollYProgress, transformOrigin: 'left center' }}
-      className={`h-[2px] w-full bg-[#B54D28] ${className}`}
+      className={`h-[2px] w-full bg-[#D7F36A] ${className}`}
     />
   );
 }

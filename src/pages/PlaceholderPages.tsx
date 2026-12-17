@@ -1,39 +1,47 @@
 import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import { DEFAULT_SEO_DESCRIPTION, SeoHead } from '../components/SeoHead';
 
 export function NotFound() {
   return (
-    <div className="bg-[#FAF8F3] min-h-[65vh] flex items-center py-20 px-5 sm:px-8 bg-architectural-grid">
+    <div className="bg-architectural-grid flex min-h-[65vh] items-center bg-warmCanvas px-5 py-20 text-ink sm:px-8">
       <SeoHead
-        title="Page Not Found — JUNXION Digital Studio | Websites, Apps & AI Automation"
+        title="Page Not Found — JUNXION Digital Studio | Websites & Systems"
         description={DEFAULT_SEO_DESCRIPTION}
         noIndex
       />
-      <div className="max-w-2xl mx-auto text-center">
-        <span className="inline-block font-mono text-xs uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-[#F2EDE2] border border-[#E6E0D4] text-[#9A3F1F] font-medium mb-5">
-          404 // PAGE NOT FOUND
+      <div className="mx-auto max-w-2xl text-center">
+        <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-borderNeutral bg-pureWhite px-3.5 py-1.5 font-mono text-xs font-medium uppercase tracking-technical text-ink">
+          <span
+            className="h-2 w-2 rounded-full border border-ink bg-electricLime"
+            aria-hidden="true"
+          />
+          <span>404 · Page Not Found</span>
         </span>
-        <h1 className="font-display-hero text-[#161513] mb-4">
-          Route not{' '}
-          <span className="font-serif italic font-normal text-[#B54D28] lg:whitespace-nowrap">
+        <h1 className="font-display-hero mb-4 text-ink">
+          Page not{' '}
+          <span className="font-serif font-normal italic underline decoration-electricLime decoration-4 underline-offset-4">
             found.
           </span>
         </h1>
-        <p className="font-body-fluid text-[#66615A] mb-8">
-          The page you looked for doesn&apos;t exist or has moved cleanly onto our main architecture.
+        <p className="font-body-fluid mb-8 text-softGraphite">
+          The page you looked for doesn’t exist or has moved. Head back to the homepage or start a
+          conversation directly.
         </p>
         <div className="flex flex-wrap justify-center gap-3.5">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-ink bg-electricLime px-7 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-pureWhite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
           >
-            <span>Return Home →</span>
+            <span>Return Home</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <Link
-            to="/work"
-            className="inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-white hover:bg-[#F2EDE2] border border-[#E6E0D4] text-[#161513] text-base font-semibold transition-colors"
+            to="/contact"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-borderNeutral bg-pureWhite px-7 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
           >
-            <span>View Work</span>
+            <span>Contact Us</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </div>

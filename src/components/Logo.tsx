@@ -2,7 +2,6 @@ import { BrandLogo } from './BrandLogo';
 
 interface LogoProps {
   variant?: 'dark' | 'light';
-  showStudioLabel?: boolean;
   className?: string;
 }
 

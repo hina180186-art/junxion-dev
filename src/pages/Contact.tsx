@@ -16,6 +16,8 @@ import {
 import { getWhatsappUrl, SITE_CONFIG } from '../config/site';
 import { FadeUp, SplitHeadline } from '../components/MotionPrimitives';
 import { DEFAULT_SEO_DESCRIPTION, SeoHead } from '../components/SeoHead';
+import { submitWeb3FormsBrief } from '../lib/submitBrief';
+import { trackEvent } from '../lib/analytics';
 
 const SERVICE_OPTIONS = [
   'Website',
@@ -104,9 +106,9 @@ export function Contact() {
   const serviceParam = searchParams.get('service');
 
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>(
-    'idle'
-  );
+  const [submitStatus, setSubmitStatus] = useState<
+    'idle' | 'submitting' | 'success' | 'whatsapp' | 'error'
+  >('idle');
   const [cooldownSeconds, setCooldownSeconds] = useState(0);
 
   const {
@@ -205,51 +207,50 @@ export function Contact() {
   const onSubmit = async (data: ContactFormValues) => {
     if (cooldownSeconds > 0) return;
 
-    // Quietly bail out if honeypot is populated
-    if (data.botcheck && data.botcheck.trim().length > 0) {
-      return;
-    }
-
-    const accessKey = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined)?.trim();
-    if (!accessKey || accessKey === 'your_web3forms_access_key_here') {
-      setSubmitStatus('error');
-      return;
-    }
-
     setSubmitStatus('submitting');
 
-    try {
-      const response = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          access_key: accessKey,
-          subject: `New JUNXION enquiry from ${data.name.trim()}`,
-          from_name: 'JUNXION Website',
-          name: data.name.trim(),
-          email: data.email.trim(),
-          whatsapp: data.whatsapp?.trim() || 'Not provided',
-          services: data.services.join(', '),
-          budget: data.budget,
-          timeline: data.timeline,
-          message: data.details.trim(),
-          botcheck: data.botcheck ?? '',
-        }),
-      });
+    const result = await submitWeb3FormsBrief({
+      subject: `New JUNXION enquiry from ${data.name.trim()}`,
+      name: data.name,
+      email: data.email,
+      whatsapp: data.whatsapp,
+      services: data.services.join(', '),
+      budget: data.budget,
+      timeline: data.timeline,
+      message: data.details,
+      botcheck: data.botcheck,
+    });
 
-      const result = (await response.json()) as { success?: boolean };
-      if (!response.ok || result.success !== true) {
-        throw new Error('Submission rejected');
-      }
+    if (result.status === 'honeypot') {
+      setSubmitStatus('idle');
+      return;
+    }
 
+    if (result.status === 'success') {
       setSubmitStatus('success');
       setCooldownSeconds(10);
-    } catch {
-      setSubmitStatus('error');
+      trackEvent('brief_submit', {
+        form: 'contact_full_brief',
+        channel: 'web3forms',
+        service_count: data.services.length,
+      });
+      return;
     }
+
+    if (result.status === 'unconfigured') {
+      setSubmitStatus('whatsapp');
+      trackEvent('brief_submit', {
+        form: 'contact_full_brief',
+        channel: 'whatsapp',
+        service_count: data.services.length,
+      });
+      if (briefWhatsappHref) {
+        window.open(briefWhatsappHref, '_blank', 'noopener,noreferrer');
+      }
+      return;
+    }
+
+    setSubmitStatus('error');
   };
 
   const errorCount = FIELD_ORDER.filter((key) => Boolean(errors[key])).length;
@@ -306,6 +307,7 @@ export function Contact() {
                     href={directWhatsappHref}
                     target="_blank"
                     rel="noreferrer"
+                    onClick={() => trackEvent('cta_whatsapp', { location: 'contact_hero' })}
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#B54D28] hover:text-[#9A3F1F] underline underline-offset-4 transition-colors py-1"
                   >
                     <span>Prefer WhatsApp? Message me →</span>
@@ -344,6 +346,7 @@ export function Contact() {
                     href={directWhatsappHref}
                     target="_blank"
                     rel="noreferrer"
+                    onClick={() => trackEvent('cta_whatsapp', { location: 'contact_sidebar' })}
                     className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors"
                   >
                     <MessageCircle className="w-4 h-4" strokeWidth={1.75} />
@@ -360,6 +363,7 @@ export function Contact() {
                   <div className="rounded-xl bg-[#141917] border border-white/10 px-4 py-1.5 flex items-center justify-between gap-3">
                     <a
                       href={`mailto:${SITE_CONFIG.email.trim()}`}
+                      onClick={() => trackEvent('cta_email', { location: 'contact_sidebar' })}
                       className="inline-flex items-center gap-2 min-h-[44px] py-2 text-sm font-medium text-[#FAF8F3] hover:text-[#D4B996] transition-colors truncate"
                     >
                       <Mail className="w-4 h-4 text-[#D4B996] shrink-0" strokeWidth={1.5} />
@@ -666,12 +670,53 @@ export function Contact() {
                     />
                     <div>
                       <p className="font-semibold">
-                        Received. I&apos;ll reply promptly with honest next steps.
+                        Thanks, we received your brief. Expect a reply within 24 hours.
                       </p>
                       {cooldownSeconds > 0 && (
                         <p className="font-mono text-xs text-[#66615A] mt-1">
                           Another submission enabled in {cooldownSeconds}s.
                         </p>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {submitStatus === 'whatsapp' && (
+                  <div className="rounded-xl bg-[#F2EDE2] border border-[#E6E0D4] p-4 space-y-3 text-sm text-[#161513]">
+                    <div className="flex items-start gap-2.5">
+                      <CheckCircle2
+                        className="w-5 h-5 text-[#123C2D] shrink-0 mt-0.5"
+                        strokeWidth={1.75}
+                      />
+                      <div>
+                        <p className="font-semibold">Your WhatsApp brief is ready.</p>
+                        <p className="text-xs sm:text-sm text-[#66615A] mt-1">
+                          We opened WhatsApp with your project brief prefilled. If it did not open
+                          automatically, use the options below.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap gap-2.5">
+                      {briefWhatsappHref && (
+                        <a
+                          href={briefWhatsappHref}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={() => trackEvent('cta_whatsapp', { location: 'contact_fallback' })}
+                          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-[#B54D28] text-[#FAF8F3] text-xs font-semibold"
+                        >
+                          <span>Open WhatsApp Brief ↗</span>
+                        </a>
+                      )}
+                      {mailtoHref && (
+                        <a
+                          href={mailtoHref}
+                          onClick={() => trackEvent('cta_email', { location: 'contact_fallback' })}
+                          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-white border border-[#E6E0D4] text-[#161513] text-xs font-semibold"
+                        >
+                          <span>Email Brief</span>
+                        </a>
                       )}
                     </div>
                   </div>
@@ -746,6 +791,7 @@ export function Contact() {
                     href={briefWhatsappHref}
                     target="_blank"
                     rel="noreferrer"
+                    onClick={() => trackEvent('cta_whatsapp', { location: 'contact_brief_whatsapp' })}
                     className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-[#FAF8F3] hover:bg-[#F2EDE2] border border-[#E6E0D4] text-[#161513] text-base font-semibold transition-colors"
                   >
                     <span>Send Brief via WhatsApp</span>

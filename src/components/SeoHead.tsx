@@ -3,9 +3,9 @@ import { useLocation } from 'react-router-dom';
 import { SITE_CONFIG } from '../config/site';
 
 export const DEFAULT_SEO_TITLE =
-  'JUNXION Digital Studio | Websites, Apps & AI Automation';
+  'JUNXION Digital Studio | Custom Websites & Systems in Gujranwala';
 export const DEFAULT_SEO_DESCRIPTION =
-  'Founder-led studio building custom websites, web apps and WhatsApp automation. Work directly with the person building your project.';
+  'Custom websites, online stores, web apps, and WhatsApp automation built in Gujranwala for local businesses and international clients. Fixed quotes first.';
 
 function buildCanonicalUrl(pathname: string): string {
   const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, '');

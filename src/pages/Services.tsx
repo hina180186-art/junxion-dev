@@ -2,6 +2,7 @@
 import { ArrowRight, Check, Info } from 'lucide-react';
 import { FadeUp, SplitHeadline } from '../components/MotionPrimitives';
 import { DEFAULT_SEO_DESCRIPTION, SeoHead } from '../components/SeoHead';
+import { trackEvent } from '../lib/analytics';
 
 interface ServiceSubCard {
   code: string;
@@ -246,19 +247,10 @@ export function Services() {
               Related work:
             </span>
             <Link
-              to="/work/steelkhata-ai"
+              to="/work"
               className="font-semibold text-[#161513] hover:text-[#B54D28] underline underline-offset-4 transition-colors"
             >
-              SteelKhata AI →
-            </Link>
-            <span className="text-[#66615A]" aria-hidden="true">
-              ·
-            </span>
-            <Link
-              to="/work/apex-arena-gym"
-              className="font-semibold text-[#161513] hover:text-[#B54D28] underline underline-offset-4 transition-colors"
-            >
-              Apex Arena Gym →
+              See studio work →
             </Link>
           </div>
         </div>
@@ -403,6 +395,7 @@ export function Services() {
               <div className="flex flex-wrap items-center gap-3 shrink-0 self-start lg:self-auto">
                 <Link
                   to="/contact"
+                  onClick={() => trackEvent('cta_start_project', { location: 'services_cta' })}
                   className="group inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors"
                 >
                   <span>Start a Project</span>

@@ -1,204 +1,219 @@
-import { useRef, useState } from 'react';
-import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion';
-import { Compass, FileText, Code2, Rocket } from 'lucide-react';
-import { JUNXION_EASE, Reveal, TextReveal, useReducedMotion } from '../MotionPrimitives';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
+import { Reveal, useReducedMotion } from '../MotionPrimitives';
+import { trackEvent } from '../../lib/analytics';
 
 interface ProcessStep {
   num: string;
   title: string;
-  duration: string;
-  description: string;
+  summary: string;
   threshold: number;
-  icon: typeof Compass;
 }
 
-const STEPS: ProcessStep[] = [
+const PROCESS_STEPS: ProcessStep[] = [
   {
     num: '01',
     title: 'Discover',
-    duration: 'Alignment',
-    description:
-      'We inspect your business goals, target buyers, current bottlenecks, and competitors to pinpoint what will matter most.',
-    threshold: 0.14,
-    icon: Compass,
+    summary: 'Align on business goals, audience, and a clear fixed project scope upfront.',
+    threshold: 0.06,
   },
   {
     num: '02',
-    title: 'Define',
-    duration: 'Blueprint',
-    description:
-      'You receive a clear written scope covering deliverables, technical architecture, checkpoint milestones, and a tailored project proposal.',
-    threshold: 0.38,
-    icon: FileText,
+    title: 'Design',
+    summary: 'Shape layout hierarchy, responsive structure, and distinct visual direction.',
+    threshold: 0.34,
   },
   {
     num: '03',
-    title: 'Design & Build',
-    duration: 'Checkpoints',
-    description:
-      'Custom design, clean production code, and automation workflows built step by step with live preview links for direct feedback.',
+    title: 'Develop',
+    summary: 'Build clean production code, workflows, and speed checkpoints across devices.',
     threshold: 0.62,
-    icon: Code2,
   },
   {
     num: '04',
-    title: 'Launch & Handover',
-    duration: 'Go Live',
-    description:
-      'Production deployment on your domain, speed and mobile checks, walkthrough guidance, and delivery of agreed project assets.',
-    threshold: 0.84,
-    icon: Rocket,
+    title: 'Launch',
+    summary: 'Verify quality, coordinate domain hosting, and hand over complete ownership.',
+    threshold: 0.86,
   },
 ];
 
+export function isProcessStepFilled(
+  progress: number,
+  threshold: number,
+  reducedMotion: boolean
+): boolean {
+  if (reducedMotion) return true;
+  const clamped = Math.min(1, Math.max(0, progress));
+  return clamped >= threshold;
+}
+
 export function ProcessTimeline() {
-  const sectionRef = useRef<HTMLElement>(null);
+  const timelineRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
-  const [progressValue, setProgressValue] = useState<number>(reducedMotion ? 1 : 0.16);
+  const [progressValue, setProgressValue] = useState<number>(reducedMotion ? 1 : 0);
 
   const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start 75%', 'end 45%'],
+    target: timelineRef,
+    offset: ['start 78%', 'end 82%'],
   });
 
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 110,
-    damping: 22,
-    restDelta: 0.001,
-  });
+  const clampedProgress = useTransform(scrollYProgress, (latest) =>
+    Math.min(1, Math.max(0, latest))
+  );
 
-  const lineScaleX = useTransform(smoothProgress, [0, 1], [0, 1]);
-  const sparkLeft = useTransform(smoothProgress, (v) => `${Math.min(100, Math.max(0, v * 100))}%`);
+  const tipTop = useTransform(clampedProgress, (v) => `${Math.min(100, Math.max(0, v * 100))}%`);
 
-  useMotionValueEvent(smoothProgress, 'change', (latest) => {
+  useEffect(() => {
+    if (reducedMotion) {
+      setProgressValue(1);
+      return;
+    }
+    setProgressValue(Math.min(1, Math.max(0, scrollYProgress.get())));
+  }, [reducedMotion, scrollYProgress]);
+
+  useMotionValueEvent(clampedProgress, 'change', (latest) => {
     if (!reducedMotion) {
-      setProgressValue(latest);
+      setProgressValue(Math.min(1, Math.max(0, latest)));
     }
   });
 
   return (
-    <section
-      ref={sectionRef}
-      aria-label="Our four-step process"
-      className="relative overflow-hidden bg-[#0B0F0D] py-20 text-[#FAF8F3] lg:py-24"
-    >
-      {/* Multi-layered Emerald (left), Champagne Mist (center), and Terracotta (right) Radial Glows */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-16 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,rgba(18,60,45,0.55),transparent_70%)] blur-2xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/3 h-80 w-96 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(212,185,150,0.10),transparent_72%)] blur-2xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -right-12 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,rgba(181,77,40,0.22),transparent_70%)] blur-2xl"
-      />
+    <div className="bg-pureWhite">
+      <section
+        aria-labelledby="process-heading"
+        className="relative overflow-x-clip rounded-t-card-lg border-b border-softGraphite bg-ink py-14 text-warmCanvas md:py-24"
+      >
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-12">
+            {/* Sticky Editorial Heading Block on Desktop Below Navbar */}
+            <div className="lg:sticky lg:top-28 lg:col-span-6">
+              <Reveal>
+                <div className="flex items-center gap-2.5">
+                  <span className="h-0.5 w-4 bg-electricLime" aria-hidden="true" />
+                  <span className="font-mono text-xs uppercase tracking-technical text-electricLime">
+                    Process
+                  </span>
+                </div>
+                <h2
+                  id="process-heading"
+                  className="mt-3 max-w-xl font-display text-[clamp(1.85rem,3vw,2.65rem)] font-bold leading-[1.08] tracking-[-0.03em] text-pureWhite"
+                >
+                  A clear process. From first conversation to{' '}
+                  <span className="font-serif font-normal italic text-electricLime">launch.</span>
+                </h2>
+                <p className="mt-4 max-w-md text-[15px] leading-relaxed text-pureWhite/75 sm:text-base">
+                  Every stage moves cleanly in sequence—so you always know what happens next.
+                </p>
 
-      {/* Architectural Dot-Matrix Texture */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-20"
-        style={{
-          backgroundImage: 'radial-gradient(rgba(250, 248, 243, 0.25) 1px, transparent 1px)',
-          backgroundSize: '26px 26px',
-        }}
-      />
+                <div className="mt-8">
+                  <Link
+                    to="/contact"
+                    onClick={() => trackEvent('cta_start_project', { location: 'process' })}
+                    className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-electricLime px-7 py-3 text-sm font-semibold text-ink transition-colors hover:bg-pureWhite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+                  >
+                    <span>Start a Project</span>
+                    <ArrowUpRight
+                      className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </div>
+              </Reveal>
+            </div>
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <Reveal>
-              <p className="font-mono text-[12px] font-medium uppercase tracking-[0.18em] text-[#D4B996]">
-                03 // THE PROCESS
-              </p>
-            </Reveal>
-            <TextReveal as="h2" className="font-section-h2 mt-3 font-bold text-[#FAF8F3]">
-              <span>Four steps. </span>
-              <span className="font-serif font-normal italic text-[#D4B996] lg:whitespace-nowrap">
-                No surprises.
-              </span>
-            </TextReveal>
-          </div>
-          <Reveal delay={0.1}>
-            <p className="max-w-md text-sm leading-relaxed text-[#A3ABA7] sm:text-base">
-              Fixed milestones, regular live preview links, and direct founder accountability from
-              first brief to handover.
-            </p>
-          </Reveal>
-        </div>
+            {/* Right Vertical Bidirectional Scroll Timeline (Mobile + Desktop) */}
+            <div ref={timelineRef} className="relative lg:col-span-6">
+              <div className="relative pl-14 sm:pl-16">
+                {/* Rail Container (track + lime beam + leading glow dot) */}
+                <div
+                  aria-hidden="true"
+                  className="absolute bottom-6 left-5 top-5 w-[3px] sm:left-6"
+                >
+                  <div className="h-full w-[2px] bg-pureWhite/25" />
 
-        {/* Desktop Scroll-Triggered Horizontal Beam */}
-        <div className="relative mt-10 hidden lg:block" aria-hidden="true">
-          <div className="h-[2px] w-full rounded-full bg-white/10" />
-          <motion.div
-            className="absolute left-0 top-0 h-[2px] w-full origin-left rounded-full bg-gradient-to-r from-[#B54D28] via-[#D4B996] to-[#B54D28]"
-            style={{ scaleX: reducedMotion ? 1 : lineScaleX }}
-          />
-          {!reducedMotion && (
-            <motion.div
-              className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D4B996] ring-4 ring-[#B54D28]/40 shadow-[0_0_20px_5px_rgba(212,185,150,0.8)]"
-              style={{ left: sparkLeft }}
-            />
-          )}
-        </div>
-
-        {/* 4 Steps Grid */}
-        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-7 lg:grid-cols-4">
-          {STEPS.map((step, index) => {
-            const Icon = step.icon;
-            const isActive = reducedMotion || progressValue >= step.threshold;
-
-            return (
-              <motion.div
-                key={step.num}
-                initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.55,
-                  delay: reducedMotion ? 0 : index * 0.08,
-                  ease: JUNXION_EASE,
-                }}
-                className={`relative rounded-2xl border p-5 backdrop-blur-xl transition-all duration-300 sm:p-6 ${
-                  isActive
-                    ? 'border-[#B54D28]/65 bg-white/[0.07] shadow-[0_20px_50px_-15px_rgba(0,0,0,0.65)]'
-                    : 'border-white/10 bg-white/[0.03]'
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <span
-                      className={`flex h-10 w-10 items-center justify-center rounded-full border font-mono text-xs font-bold transition-colors duration-300 ${
-                        isActive
-                          ? 'border-[#B54D28] bg-[#B54D28] text-white shadow-[0_0_22px_rgba(181,77,40,0.55)]'
-                          : 'border-white/15 bg-white/5 text-[#A3ABA7]'
-                      }`}
-                    >
-                      {step.num}
-                    </span>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#D4B996]">
-                      {step.duration}
-                    </span>
-                  </div>
-                  <Icon
-                    className={`h-4 w-4 transition-colors duration-300 ${
-                      isActive ? 'text-[#D4B996]' : 'text-[#A3ABA7]/60'
-                    }`}
-                    aria-hidden="true"
+                  <motion.div
+                    style={{ scaleY: reducedMotion ? 1 : clampedProgress }}
+                    className="absolute inset-0 w-[3px] origin-top bg-electricLime shadow-limeGlow"
                   />
+
+                  {!reducedMotion && progressValue > 0.01 && progressValue < 0.99 && (
+                    <motion.span
+                      style={{ top: tipTop }}
+                      className="absolute left-[1.5px] h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink bg-electricLime shadow-limeGlow"
+                    />
+                  )}
                 </div>
 
-                <h3 className="mt-5 text-xl font-bold tracking-tight text-[#FAF8F3]">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-sm leading-[1.65] text-[#A3ABA7]">{step.description}</p>
-              </motion.div>
-            );
-          })}
+                <div className="space-y-12">
+                  {PROCESS_STEPS.map((step) => {
+                    const isFilled = isProcessStepFilled(
+                      progressValue,
+                      step.threshold,
+                      reducedMotion
+                    );
+
+                    return (
+                      <div
+                        key={step.num}
+                        data-process-step={step.num}
+                        data-filled={isFilled ? 'true' : 'false'}
+                        className="relative border-b border-softGraphite pb-10 last:border-b-0 last:pb-0"
+                      >
+                        {/* Circle >= 40px centered on rail + single gentle pulse halo */}
+                        <div
+                          aria-hidden="true"
+                          className={`absolute -left-14 top-0 flex h-10 w-10 items-center justify-center rounded-full border-2 font-mono text-xs font-bold transition-colors duration-150 sm:-left-16 sm:h-12 sm:w-12 sm:text-sm ${
+                            isFilled
+                              ? 'border-electricLime bg-electricLime text-ink ring-4 ring-electricLime/35 shadow-limeGlow'
+                              : 'border-pureWhite/35 bg-ink text-pureWhite/75'
+                          }`}
+                        >
+                          {!reducedMotion && isFilled && (
+                            <motion.span
+                              key={`pulse-${step.num}`}
+                              initial={{ scale: 1, opacity: 0.55 }}
+                              animate={{ scale: 1.4, opacity: 0 }}
+                              transition={{ duration: 0.55 }}
+                              className="pointer-events-none absolute inset-0 rounded-full border-2 border-electricLime"
+                            />
+                          )}
+                          <span className="relative">{step.num}</span>
+                        </div>
+
+                        {/* Static crisp typography in all states */}
+                        <article>
+                          <div className="flex items-baseline gap-3">
+                            <span
+                              className={`font-mono text-xs font-semibold uppercase tracking-technical transition-colors duration-150 ${
+                                isFilled ? 'text-electricLime' : 'text-pureWhite/75'
+                              }`}
+                            >
+                              {step.num}
+                            </span>
+                            <h3 className="font-display text-2xl font-bold tracking-editorial text-pureWhite sm:text-3xl">
+                              {step.title}
+                            </h3>
+                          </div>
+
+                          <p
+                            className={`mt-2.5 max-w-xl text-[15px] leading-relaxed transition-colors duration-150 sm:text-base ${
+                              isFilled ? 'text-pureWhite' : 'text-pureWhite/60'
+                            }`}
+                          >
+                            {step.summary}
+                          </p>
+                        </article>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

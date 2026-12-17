@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { JUNXION_EASE, useDesktopFinePointer, useReducedMotion } from './MotionPrimitives';
 import { getWhatsappUrl, SITE_CONFIG } from '../config/site';
+import { trackEvent } from '../lib/analytics';
 
 const NAV_LINKS = [
   { label: 'Work', path: '/work', aliases: ['/work'] },
@@ -42,7 +43,8 @@ function MagneticNavCta({ to }: { to: string }) {
     >
       <Link
         to={to}
-        className="group inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full bg-[#B54D28] hover:bg-[#9E3F1E] active:scale-[0.98] text-[#FAF8F3] text-sm font-semibold transition-colors duration-200 shadow-[0_10px_28px_-8px_rgba(181,77,40,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B54D28] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF8F3]"
+        onClick={() => trackEvent('cta_start_project', { location: 'navbar_desktop' })}
+        className="group inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full bg-[#141512] hover:bg-[#D7F36A] active:scale-[0.98] text-[#FFFFFF] hover:text-[#141512] border border-[#141512] text-sm font-semibold transition-colors duration-200 shadow-[0_10px_28px_-8px_rgba(20,21,18,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141512] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F4F1E9]"
       >
         <span>Start a Project</span>
         <ArrowRight
@@ -79,7 +81,7 @@ export function Navbar() {
     );
 
   const whatsappHref = getWhatsappUrl(
-    `Hi Mohid, I'm interested in a project with ${SITE_CONFIG.studioName}.`
+    `Hello, I am interested in starting a project with ${SITE_CONFIG.studioName}.`
   );
   const { availability } = SITE_CONFIG;
   const statusText = availability.acceptingProjects
@@ -88,12 +90,12 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full bg-[#FAF8F3]/85 backdrop-blur-xl border-b border-[#E6E0D4]">
+      <header className="sticky top-0 z-40 w-full bg-[#F4F1E9]/90 backdrop-blur-xl border-b border-[#DDDAD0]">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-[76px] flex items-center justify-between gap-4">
           <Link
             to="/"
-            aria-label="JUNXION Digital Studio Home"
-            className="shrink-0 py-1.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B54D28]"
+            aria-label="JUNXION Home"
+            className="shrink-0 py-1.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141512]"
           >
             <BrandLogo variant="dark" className="h-5 sm:h-[22px] w-auto" />
           </Link>
@@ -111,8 +113,8 @@ export function Navbar() {
                   key={item.path}
                   to={item.path}
                   onMouseEnter={() => setHoveredPath(item.path)}
-                  className={`relative px-4 py-2 rounded-full text-sm font-medium transition-colors z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B54D28] ${
-                    active ? 'text-[#161513] font-semibold' : 'text-[#66615A] hover:text-[#161513]'
+                  className={`relative px-4 py-2 rounded-full text-sm font-medium transition-colors z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141512] ${
+                    active ? 'text-[#141512] font-semibold' : 'text-[#272922] hover:text-[#141512]'
                   }`}
                 >
                   {isHovered && !active && (
@@ -123,7 +125,7 @@ export function Navbar() {
                           ? { duration: 0 }
                           : { type: 'spring', stiffness: 400, damping: 32 }
                       }
-                      className="absolute inset-0 rounded-full bg-[#F2EDE2]/75 -z-20"
+                      className="absolute inset-0 rounded-full bg-[#DDDAD0]/50 -z-20"
                     />
                   )}
                   {active && (
@@ -134,7 +136,7 @@ export function Navbar() {
                           ? { duration: 0 }
                           : { type: 'spring', stiffness: 360, damping: 32 }
                       }
-                      className="absolute inset-0 rounded-full bg-[#F2EDE2] border border-[#E6E0D4] -z-10"
+                      className="absolute inset-0 rounded-full bg-[#FFFFFF] border border-[#DDDAD0] -z-10"
                     />
                   )}
                   {item.label}
@@ -145,16 +147,10 @@ export function Navbar() {
 
           <div className="hidden lg:flex items-center gap-3 shrink-0">
             {availability.showIndicator && (
-              <span
-                className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border font-mono text-xs uppercase tracking-[0.12em] font-medium ${
-                  availability.acceptingProjects
-                    ? 'bg-[#E6F0EC] border-[#123C2D]/15 text-[#123C2D]'
-                    : 'bg-[#F2EDE2] border-[#E6E0D4] text-[#66615A]'
-                }`}
-              >
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFFFFF] border border-[#DDDAD0] text-xs font-medium uppercase tracking-[0.12em] text-[#141512]">
                 <span
-                  className={`w-2 h-2 rounded-full ${
-                    availability.acceptingProjects ? 'bg-[#123C2D]' : 'bg-[#66615A]'
+                  className={`w-2.5 h-2.5 rounded-full border border-[#141512] ${
+                    availability.acceptingProjects ? 'bg-[#D7F36A]' : 'bg-[#A9A99F]'
                   }`}
                   aria-hidden="true"
                 />
@@ -170,14 +166,14 @@ export function Navbar() {
             onClick={() => setMobileOpen(true)}
             aria-label="Open menu"
             aria-expanded={mobileOpen}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-white border border-[#E6E0D4] text-[#161513] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B54D28]"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#FFFFFF] border border-[#DDDAD0] text-[#141512] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#141512]"
           >
             <Menu className="w-5 h-5" strokeWidth={1.5} />
           </button>
         </div>
       </header>
 
-      {/* Mobile Solid Obsidian Navigation Drawer */}
+      {/* Mobile Ink Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -185,10 +181,10 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: reducedMotion ? 0 : 0.2 }}
-            className="fixed inset-0 z-50 lg:hidden bg-[#0B0F0D] text-[#FAF8F3] flex flex-col justify-between p-6 overflow-y-auto"
+            className="fixed inset-0 z-50 lg:hidden bg-[#141512] text-[#FFFFFF] flex flex-col justify-between p-6 overflow-y-auto"
           >
             <div>
-              <div className="flex items-center justify-between pb-5 border-b border-white/10">
+              <div className="flex items-center justify-between pb-5 border-b border-[#272922]">
                 <Link to="/" onClick={() => setMobileOpen(false)} aria-label="JUNXION Home">
                   <BrandLogo variant="light" className="h-5 w-auto" />
                 </Link>
@@ -196,7 +192,7 @@ export function Navbar() {
                   type="button"
                   onClick={() => setMobileOpen(false)}
                   aria-label="Close menu"
-                  className="w-11 h-11 rounded-full bg-white/[0.06] border border-white/15 flex items-center justify-center text-[#FAF8F3]"
+                  className="w-11 h-11 rounded-full bg-[#272922] border border-[#FFFFFF]/15 flex items-center justify-center text-[#FFFFFF]"
                 >
                   <X className="w-5 h-5" strokeWidth={1.5} />
                 </button>
@@ -204,10 +200,10 @@ export function Navbar() {
 
               {availability.showIndicator && (
                 <div className="mt-5">
-                  <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.06] border border-white/15 font-mono text-xs uppercase tracking-[0.14em] text-[#D4B996]">
+                  <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#272922] border border-[#FFFFFF]/15 text-xs uppercase tracking-[0.14em] text-[#FFFFFF]">
                     <span
-                      className={`w-2 h-2 rounded-full ring-2 ring-[#D4B996]/40 ${
-                        availability.acceptingProjects ? 'bg-[#123C2D]' : 'bg-[#66615A]'
+                      className={`w-2 h-2 rounded-full ${
+                        availability.acceptingProjects ? 'bg-[#D7F36A]' : 'bg-[#A9A99F]'
                       }`}
                     />
                     <span>{statusText}</span>
@@ -231,26 +227,36 @@ export function Navbar() {
                       to={item.path}
                       onClick={() => setMobileOpen(false)}
                       className={({ isActive }) =>
-                        `flex items-center justify-between min-h-[52px] px-4 py-3 rounded-2xl text-2xl font-bold tracking-[-0.03em] transition-colors ${
+                        `flex items-center justify-between min-h-[52px] px-4 py-3 rounded-2xl font-display text-2xl font-bold tracking-[-0.03em] transition-colors ${
                           isActive
-                            ? 'bg-[#B54D28] text-[#FAF8F3]'
-                            : 'text-[#FAF8F3]/85 hover:bg-white/[0.06]'
+                            ? 'bg-[#D7F36A] text-[#141512]'
+                            : 'text-[#FFFFFF] hover:bg-[#272922]'
                         }`
                       }
                     >
-                      <span>{item.label}</span>
-                      <ArrowUpRight className="w-5 h-5 text-[#D4B996]" strokeWidth={1.5} />
+                      {({ isActive }) => (
+                        <>
+                          <span>{item.label}</span>
+                          <ArrowUpRight
+                            className={`w-5 h-5 ${isActive ? 'text-[#141512]' : 'text-[#D7F36A]'}`}
+                            strokeWidth={1.75}
+                          />
+                        </>
+                      )}
                     </NavLink>
                   </motion.div>
                 ))}
               </nav>
             </div>
 
-            <div className="pt-6 border-t border-white/10 space-y-3">
+            <div className="pt-6 border-t border-[#272922] space-y-3">
               <Link
                 to="/contact"
-                onClick={() => setMobileOpen(false)}
-                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#B54D28] hover:bg-[#9E3F1E] text-[#FAF8F3] text-base font-semibold transition-colors"
+                onClick={() => {
+                  trackEvent('cta_start_project', { location: 'navbar_mobile' });
+                  setMobileOpen(false);
+                }}
+                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#D7F36A] hover:bg-[#FFFFFF] text-[#141512] text-base font-semibold transition-colors"
               >
                 <span>Start a Project</span>
                 <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
@@ -260,10 +266,11 @@ export function Navbar() {
                   href={whatsappHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/20 text-[#FAF8F3] text-base font-semibold transition-colors"
+                  onClick={() => trackEvent('cta_whatsapp', { location: 'navbar_mobile' })}
+                  className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#272922] hover:bg-[#FFFFFF]/15 border border-[#FFFFFF]/15 text-[#FFFFFF] text-base font-semibold transition-colors"
                 >
                   <span>Message on WhatsApp</span>
-                  <ArrowUpRight className="w-4 h-4 text-[#D4B996]" strokeWidth={1.75} />
+                  <ArrowUpRight className="w-4 h-4 text-[#D7F36A]" strokeWidth={1.75} />
                 </a>
               )}
             </div>

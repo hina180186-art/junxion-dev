@@ -2,10 +2,11 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Check, Mail, MessageCircle } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
-import { getWhatsappUrl, SITE_CONFIG } from '../config/site';
+import { SITE_CONFIG } from '../config/site';
+import { trackEvent } from '../lib/analytics';
 
 const FOOTER_LINK_CLASS =
-  'inline-flex items-center min-h-[40px] py-1 md:min-h-0 md:py-0 text-sm text-[#FAF8F3]/85 hover:text-[#D4B996] transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4B996] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0F0D]';
+  'inline-flex items-center min-h-[40px] py-1 md:min-h-0 md:py-0 text-sm text-pureWhite/85 hover:text-electricLime transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime focus-visible:ring-offset-2 focus-visible:ring-offset-ink';
 
 const NAVIGATION_LINKS = [
   { label: 'Home', href: '/' },
@@ -16,20 +17,18 @@ const NAVIGATION_LINKS = [
 ];
 
 const CAPABILITY_LINKS = [
-  { label: 'Website Development', href: '/services#build' },
-  { label: 'App Development', href: '/services#build' },
-  { label: 'SEO Systems', href: '/services#grow' },
-  { label: 'AI Ads & Creative', href: '/services#grow' },
-  { label: 'Branding & Identity', href: '/services#brand' },
-  { label: 'WhatsApp Automation', href: '/services#build' },
+  { label: 'Website Design & Development', href: '/services#build' },
+  { label: 'E-Commerce Development', href: '/services#build' },
+  { label: 'Web & Mobile Apps', href: '/services#build' },
+  { label: 'AI & WhatsApp Automation', href: '/services#build' },
+  { label: 'SEO & Growth Systems', href: '/services#grow' },
+  { label: 'Branding & AI Ad Creatives', href: '/services#brand' },
 ];
 
 export function Footer() {
   const [copied, setCopied] = useState(false);
   const email = SITE_CONFIG.email.trim();
-  const whatsappUrl = getWhatsappUrl(
-    `Hi Mohid, I'm interested in a project with ${SITE_CONFIG.studioName}.`
-  );
+  const whatsappUrl = SITE_CONFIG.whatsappDirectUrl;
 
   useEffect(() => {
     if (!copied) return;
@@ -48,38 +47,47 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative bg-[#0B0F0D] text-[#FAF8F3] border-t border-white/10 pt-16 pb-10">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Executive 12-Column Footer Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12 border-b border-white/10">
-          {/* Column 1 (4 cols — Brand & Direct Contact) */}
-          <div className="sm:col-span-2 lg:col-span-4 space-y-5">
+    <footer
+      id="site-footer"
+      className="relative border-t border-softGraphite bg-ink pb-10 pt-14 text-pureWhite md:pt-16"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-softGraphite pb-12 lg:grid-cols-12 lg:gap-8">
+          {/* Column 1 (Brand & Direct Contact — Full Width on Mobile, 4 Cols Desktop) */}
+          <div className="col-span-2 space-y-5 lg:col-span-4">
             <Link
               to="/"
-              aria-label="JUNXION Digital Studio Home"
-              className="inline-block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4B996]"
+              aria-label="JUNXION Home"
+              className="inline-block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
             >
-              <BrandLogo variant="light" className="h-7 sm:h-8 w-auto" />
+              <BrandLogo variant="light" className="h-7 w-auto sm:h-8" />
             </Link>
 
-            <p className="text-sm leading-relaxed text-[#A3ABA7] max-w-sm">
-              Founder-led digital studio engineering custom websites, apps, AI ads, and automation.
+            <p className="max-w-sm text-[15px] leading-relaxed text-pureWhite/75">
+              Digital studio engineering custom websites, apps, AI ads and automation.
             </p>
 
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              {email && (
+                <a
+                  href={`mailto:${email}`}
+                  onClick={() => trackEvent('cta_email', { location: 'footer' })}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-pureWhite/15 bg-softGraphite px-3.5 py-2 text-[13px] font-medium text-pureWhite transition-colors hover:bg-pureWhite/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
+                >
+                  <Mail className="h-3.5 w-3.5 text-electricLime" strokeWidth={1.6} aria-hidden="true" />
+                  <span>{email}</span>
+                </a>
+              )}
+
               {email && (
                 <button
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label={copied ? 'Email address copied' : `Copy email address ${email}`}
-                  className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-xs font-medium text-[#FAF8F3] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4B996]"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-pureWhite/15 bg-softGraphite/70 px-3.5 py-2 text-[13px] font-medium text-pureWhite/85 transition-colors hover:bg-pureWhite/15 hover:text-pureWhite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
                 >
-                  {copied ? (
-                    <Check className="w-3.5 h-3.5 text-[#10B981]" strokeWidth={2} />
-                  ) : (
-                    <Mail className="w-3.5 h-3.5 text-[#D4B996]" strokeWidth={1.6} />
-                  )}
-                  <span>{copied ? 'Copied' : email}</span>
+                  {copied && <Check className="h-3.5 w-3.5 text-electricLime" strokeWidth={2} />}
+                  <span>{copied ? 'Copied' : 'Copy'}</span>
                 </button>
               )}
 
@@ -88,22 +96,23 @@ export function Footer() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-full bg-[#B54D28] hover:bg-[#9E3F1E] text-xs font-semibold text-[#FAF8F3] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B54D28]"
+                  onClick={() => trackEvent('cta_whatsapp', { location: 'footer' })}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-electricLime px-4 py-2 text-[13px] font-semibold text-ink transition-colors hover:bg-pureWhite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
                 >
-                  <MessageCircle className="w-3.5 h-3.5" strokeWidth={1.75} />
-                  <span>WhatsApp</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                  <MessageCircle className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                  <span>{SITE_CONFIG.whatsappDisplay}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
                 </a>
               )}
             </div>
           </div>
 
-          {/* Column 2 (2 cols — Navigation) */}
-          <div className="lg:col-span-2">
-            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#D4B996] mb-5">
-              NAVIGATION
+          {/* Column 2 (Navigation — 1 Col Mobile Grid, 2 Cols Desktop) */}
+          <div className="col-span-1 lg:col-span-2">
+            <h3 className="mb-4 font-mono text-xs font-semibold uppercase tracking-technical text-electricLime">
+              Navigation
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-2">
               {NAVIGATION_LINKS.map((item) => (
                 <li key={item.label}>
                   <Link to={item.href} className={FOOTER_LINK_CLASS}>
@@ -114,12 +123,12 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 3 (3 cols — Single Vertical Capabilities List) */}
-          <div className="lg:col-span-3">
-            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#D4B996] mb-5">
-              CAPABILITIES
+          {/* Column 3 (Capabilities — 1 Col Mobile Grid, 3 Cols Desktop) */}
+          <div className="col-span-1 lg:col-span-3">
+            <h3 className="mb-4 font-mono text-xs font-semibold uppercase tracking-technical text-electricLime">
+              Capabilities
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-2">
               {CAPABILITY_LINKS.map((item) => (
                 <li key={item.label}>
                   <Link to={item.href} className={FOOTER_LINK_CLASS}>
@@ -130,31 +139,58 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 4 (3 cols — Studio Info) */}
-          <div className="lg:col-span-3">
-            <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-[#D4B996] mb-5">
-              STUDIO
+          {/* Column 4 (Studio Info — Compact on Mobile Grid, 3 Cols Desktop) */}
+          <div className="col-span-2 lg:col-span-3">
+            <h3 className="mb-4 font-mono text-xs font-semibold uppercase tracking-technical text-electricLime">
+              Studio
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#A3ABA7]">
-              <li>{SITE_CONFIG.availability.studioLocationLine}</li>
+            <ul className="grid grid-cols-1 gap-2 text-sm text-pureWhite/75 sm:grid-cols-2 lg:grid-cols-1">
+              <li>{SITE_CONFIG.location}</li>
+              <li>{SITE_CONFIG.coverage}</li>
               <li>{SITE_CONFIG.availability.studioModelLine}</li>
               <li>{SITE_CONFIG.availability.studioScopeLine}</li>
             </ul>
             <div className="pt-4">
               <Link
                 to="/contact"
-                className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#D4B996] hover:text-[#FAF8F3] transition-colors"
+                onClick={() => trackEvent('cta_start_project', { location: 'footer' })}
+                className="group inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-electricLime transition-colors hover:text-pureWhite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
               >
                 <span>Start a Project</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>
+
+            {SITE_CONFIG.socialLinks.length > 0 && (
+              <ul className="flex flex-wrap gap-3 pt-2">
+                {SITE_CONFIG.socialLinks.map((social) => (
+                  <li key={social.label}>
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={FOOTER_LINK_CLASS}
+                    >
+                      {social.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
 
-        {/* Bottom Legal Bar */}
-        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono uppercase tracking-[0.14em] text-[#A3ABA7]">
-          <p>© 2026 {SITE_CONFIG.studioName}. All rights reserved.</p>
+        {/* Bottom Legal + Build Stack Bar */}
+        <div className="flex flex-col items-center justify-between gap-4 pt-7 text-xs uppercase tracking-[0.14em] text-pureWhite/70 sm:flex-row">
+          <div className="flex flex-col items-center gap-2 text-center sm:flex-row sm:gap-4 sm:text-left">
+            <p>© 2026 {SITE_CONFIG.studioName}. All rights reserved.</p>
+            <span className="hidden text-softGraphite sm:inline" aria-hidden="true">
+              ·
+            </span>
+            <p className="normal-case tracking-normal text-pureWhite/70">
+              Built with React, TypeScript, Tailwind, Vercel
+            </p>
+          </div>
           <div className="flex items-center gap-6">
             <Link to="/privacy" className={FOOTER_LINK_CLASS}>
               Privacy Policy
@@ -163,6 +199,24 @@ export function Footer() {
               Terms
             </Link>
           </div>
+        </div>
+      </div>
+
+      {/* Signature Full-Width Monumental Wordmark (cleanly unclipped across desktop & mobile) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none mx-auto mt-10 w-full max-w-7xl select-none px-5 pt-2 sm:mt-14 sm:px-8"
+      >
+        <div className="border-t border-softGraphite/60 pt-8 sm:pt-10">
+          <img
+            src="/images/junxion-logo.png"
+            alt=""
+            width={691}
+            height={102}
+            loading="lazy"
+            decoding="async"
+            className="mx-auto block w-full max-w-6xl object-contain opacity-[0.09] brightness-0 invert"
+          />
         </div>
       </div>
     </footer>
