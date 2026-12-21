@@ -21,7 +21,7 @@ export const HOMEPAGE_FAQS: HomepageFaqItem[] = [
     num: '03',
     question: 'Who will I work with?',
     answer:
-      'Every project is led by a senior creative and technical director from the first call to launch. You always know who is responsible, and you can reach us directly on WhatsApp, phone or email.',
+      'Every project is led by a creative and technical director from the first call to launch. You always know who is responsible, and you can reach us directly on WhatsApp, phone or email.',
   },
   {
     num: '04',

@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Check, X } from 'lucide-react';
-import { Reveal, useIsDesktop } from '../MotionPrimitives';
+import { Reveal, useDesktopFinePointer } from '../MotionPrimitives';
 
 interface ComparisonPair {
   num: string;
@@ -9,21 +9,6 @@ interface ComparisonPair {
   junxionTitle: string;
   proofNote: string;
 }
-
-const MERGED_STANDARDS = [
-  {
-    label: 'Custom-Built',
-    detail: '100% hand-engineered UI and clean React code—zero rigid templates.',
-  },
-  {
-    label: '24h Response',
-    detail: 'Every new project enquiry gets a personal reply within 24 hours.',
-  },
-  {
-    label: 'Fixed Scope',
-    detail: 'Written deliverables, timeline, and custom quote agreed before starting.',
-  },
-];
 
 const PAIRED_COMPARISON: ComparisonPair[] = [
   {
@@ -48,7 +33,7 @@ const PAIRED_COMPARISON: ComparisonPair[] = [
     num: '04',
     otherOption: 'Passed off to junior contractors',
     junxionTitle: 'Single-Point Executive Ownership',
-    proofNote: 'One senior lead oversees strategy, design, code, and final QA.',
+    proofNote: 'One accountable lead oversees strategy, design, code, and final QA.',
   },
   {
     num: '05',
@@ -58,9 +43,26 @@ const PAIRED_COMPARISON: ComparisonPair[] = [
   },
 ];
 
+function StudioStandardsButton() {
+  return (
+    <Link
+      to="/studio"
+      className="group inline-flex min-h-[48px] items-center gap-2 rounded-full border border-ink bg-ink px-6 py-3 text-sm font-semibold text-pureWhite transition-colors hover:bg-electricLime hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+    >
+      <span>See Studio Standards</span>
+      <ArrowUpRight
+        className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+        aria-hidden="true"
+      />
+    </Link>
+  );
+}
+
 export function ComparisonSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const isDesktop = useIsDesktop();
+  const finePointer = useDesktopFinePointer();
+  // Prevents stationary cursor position from switching rows while scrolling past the section
+  const pointerMovedRef = useRef(false);
 
   return (
     <section
@@ -68,8 +70,8 @@ export function ComparisonSection() {
       className="relative overflow-x-clip border-b border-borderNeutral bg-pureWhite py-14 text-ink md:py-24"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Sticky Header + Equal-Height Standards Stack (5 Cols) */}
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+          {/* Left Sticky Header + CTA on Desktop (approx. 40% width) */}
           <div className="lg:sticky lg:top-28 lg:col-span-5">
             <Reveal>
               <div className="flex items-center gap-2.5">
@@ -90,43 +92,20 @@ export function ComparisonSection() {
               </p>
             </Reveal>
 
-            {/* Merged 3 Standards Cards (Consistent Equal Height & Compact Stack) */}
-            <div className="mt-7 grid grid-cols-1 gap-3 auto-rows-fr">
-              {MERGED_STANDARDS.map((std, idx) => (
-                <Reveal key={std.label} delay={idx * 0.04} className="h-full">
-                  <div className="flex h-full flex-col justify-between rounded-card border border-borderNeutral bg-warmCanvas/70 p-4 transition-colors hover:border-ink/40 sm:p-5">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-display text-base font-bold text-ink sm:text-lg">
-                        {std.label}
-                      </span>
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-ink bg-electricLime text-ink">
-                        <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
-                      </span>
-                    </div>
-                    <p className="mt-1.5 text-[15px] leading-relaxed text-softGraphite">
-                      {std.detail}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-
-            <div className="mt-7">
-              <Link
-                to="/studio"
-                className="group inline-flex min-h-[48px] items-center gap-2 rounded-full border border-ink bg-ink px-6 py-3 text-sm font-semibold text-pureWhite transition-colors hover:bg-electricLime hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
-              >
-                <span>See Studio Standards</span>
-                <ArrowUpRight
-                  className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
-              </Link>
+            <div className="mt-7 hidden lg:block">
+              <StudioStandardsButton />
             </div>
           </div>
 
-          {/* Right Interactive Paired Comparison Rows (Full Contrast >= 4.5:1 on All Rows) */}
-          <div className="lg:col-span-7">
+          {/* Right Interactive Paired Comparison Rows (approx. 60% width) */}
+          <div
+            className="lg:col-span-7"
+            onPointerMove={(e) => {
+              if (e.pointerType === 'mouse') {
+                pointerMovedRef.current = true;
+              }
+            }}
+          >
             <div className="hidden grid-cols-12 items-center gap-4 pb-3 md:grid">
               <div className="col-span-5 pl-3">
                 <span className="font-mono text-xs uppercase tracking-technical text-softGraphite">
@@ -149,13 +128,17 @@ export function ComparisonSection() {
                   <button
                     key={row.num}
                     type="button"
+                    data-comparison-row={row.num}
+                    data-active={isActive ? 'true' : 'false'}
                     aria-pressed={isActive}
                     onMouseEnter={() => {
-                      if (isDesktop) setActiveIndex(idx);
+                      if (finePointer && pointerMovedRef.current) {
+                        setActiveIndex(idx);
+                      }
                     }}
                     onFocus={() => setActiveIndex(idx)}
                     onClick={() => setActiveIndex(idx)}
-                    className={`grid w-full grid-cols-1 items-stretch gap-3 rounded-card border p-4 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink md:grid-cols-12 md:items-center md:gap-3 md:p-5 ${
+                    className={`grid w-full grid-cols-1 items-stretch gap-3 rounded-card border p-4 text-left transition-[border-color,background-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink md:grid-cols-12 md:items-center md:gap-3 md:p-5 ${
                       isActive
                         ? 'border-ink bg-warmCanvas shadow-card'
                         : 'border-borderNeutral bg-warmCanvas/50 hover:border-ink/40'
@@ -222,6 +205,11 @@ export function ComparisonSection() {
                 );
               })}
             </div>
+          </div>
+
+          {/* Mobile CTA renders after comparison list */}
+          <div className="lg:hidden">
+            <StudioStandardsButton />
           </div>
         </div>
       </div>

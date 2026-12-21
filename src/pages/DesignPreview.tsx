@@ -16,6 +16,7 @@ import {
 import { Scene3D } from '../components/three/Scene3D';
 import { DeviceStackFallback } from '../components/three/DeviceStackFallback';
 import { TOKENS } from '../styles/tokens';
+import { isWorkVisible } from '../data/work';
 
 const LazyDeviceStack3D = lazy(() =>
   import('../components/three/DeviceStack3D').then((m) => ({ default: m.DeviceStack3D }))
@@ -95,7 +96,7 @@ export default function DesignPreview() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[#E6E0D4]">
-              <Button variant="secondary" size="lg" arrow="right" to="/work">
+              <Button variant="secondary" size="lg" arrow="right" to={isWorkVisible ? '/work' : '/services'}>
                 Secondary Large
               </Button>
               <Button variant="secondary" size="md" arrow="external" href="https://junxion.dev">
@@ -193,9 +194,9 @@ export default function DesignPreview() {
             <Card surface="dashed" interactive className="p-7 h-full flex flex-col justify-between gap-4">
               <div className="space-y-2">
                 <Chip variant="terracotta">DASHED SLOT</Chip>
-                <h3 className="font-sans text-xl font-bold">Your project could be next</h3>
+                <h3 className="font-sans text-xl font-bold">Upcoming project slot</h3>
                 <p className="text-sm text-[#66615A]">
-                  Dashed card preview matching the upcoming Phase 4 Work archive grid.
+                  Dashed card preview for upcoming case studies.
                 </p>
               </div>
               <Button variant="primary" size="md" arrow="right" to="/contact">

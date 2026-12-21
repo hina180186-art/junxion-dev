@@ -34,11 +34,11 @@ export const SITE_CONFIG = {
     unavailableLabel: 'By Enquiry',
     studioLocationLine: 'Gujranwala, Pakistan',
     studioCoverageLine: 'Serving Clients Worldwide',
-    studioModelLine: 'Senior-Led Delivery',
+    studioModelLine: 'Direct Delivery',
     studioScopeLine: 'Custom Written Scope',
   },
 
-  telemetryPills: ['SENIOR-LED', 'REACT + TYPESCRIPT', 'LAUNCH-READY', 'WHATSAPP-CONNECTED'],
+  telemetryPills: ['DIRECT-LED', 'REACT + TYPESCRIPT', 'LAUNCH-READY', 'WHATSAPP-CONNECTED'],
 
   marqueeItems: [
     'WEBSITES THAT CONVERT',
@@ -131,7 +131,7 @@ export const SITE_CONFIG = {
   fitList: {
     goodFit: [
       'You want a website or system engineered around clear business goals.',
-      'You value a direct working relationship with senior engineering.',
+      'You value a direct working relationship with the team leading your product.',
       'You care about clear communication and thoughtful craft.',
     ],
     notAFit: [
@@ -152,7 +152,7 @@ export const SITE_CONFIG = {
     },
     {
       q: 'Who will I work with?',
-      a: 'Every project is led by a senior creative and technical director from the first call to launch. You always know who is responsible, and you can reach us directly on WhatsApp, phone or email.',
+      a: 'Every project is led by a creative and technical director from the first call to launch. You always know who is responsible, and you can reach us directly on WhatsApp, phone or email.',
     },
     {
       q: 'What does handover include?',

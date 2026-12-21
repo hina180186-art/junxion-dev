@@ -30,7 +30,7 @@ function createLaptopScreenTexture(): THREE.CanvasTexture {
 
     ctx.fillStyle = '#66615A';
     ctx.font = '500 18px monospace';
-    ctx.fillText('steelkhata.sample // dashboard', 118, 37);
+    ctx.fillText('junxion.sample // dashboard', 118, 37);
 
     // "Sample data" pill
     ctx.fillStyle = '#F2EDE2';
@@ -49,7 +49,7 @@ function createLaptopScreenTexture(): THREE.CanvasTexture {
 
     ctx.fillStyle = '#161513';
     ctx.font = '700 20px sans-serif';
-    ctx.fillText('SteelKhata AI', 48, 124);
+    ctx.fillText('Client Workspace', 48, 124);
 
     ['Ledger Overview', 'Branch Yards', 'Cash & Credit', 'SKU Lookup'].forEach((item, i) => {
       if (i === 0) {

@@ -4,13 +4,14 @@ import { ArrowRight, ArrowUpRight, Check, Mail, MessageCircle } from 'lucide-rea
 import { BrandLogo } from './BrandLogo';
 import { SITE_CONFIG } from '../config/site';
 import { trackEvent } from '../lib/analytics';
+import { isWorkVisible } from '../data/work';
 
 const FOOTER_LINK_CLASS =
   'inline-flex items-center min-h-[40px] py-1 md:min-h-0 md:py-0 text-sm text-pureWhite/85 hover:text-electricLime transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime focus-visible:ring-offset-2 focus-visible:ring-offset-ink';
 
 const NAVIGATION_LINKS = [
   { label: 'Home', href: '/' },
-  { label: 'Work', href: '/work' },
+  ...(isWorkVisible ? [{ label: 'Work', href: '/work' }] : []),
   { label: 'Services', href: '/services' },
   { label: 'Studio', href: '/studio' },
   { label: 'Contact', href: '/contact' },
@@ -188,7 +189,7 @@ export function Footer() {
               ·
             </span>
             <p className="normal-case tracking-normal text-pureWhite/70">
-              Built with React, TypeScript, Tailwind, Vercel
+              Built with React, TypeScript and Tailwind
             </p>
           </div>
           <div className="flex items-center gap-6">

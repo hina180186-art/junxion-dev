@@ -1,7 +1,7 @@
-﻿import { Suspense, lazy, useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
-import { Analytics } from '@vercel/analytics/react';
+import { initAnalytics } from './lib/analytics';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
@@ -19,7 +19,6 @@ const Terms = lazy(() => import('./pages/Terms').then((m) => ({ default: m.Terms
 const NotFound = lazy(() =>
   import('./pages/PlaceholderPages').then((m) => ({ default: m.NotFound }))
 );
-const DesignPreview = lazy(() => import('./pages/DesignPreview'));
 
 function ScrollToHash() {
   const { pathname, hash } = useLocation();
@@ -85,7 +84,6 @@ function AppShell() {
               <Route path="/contact" element={<Contact />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
-              <Route path="/design-preview" element={<DesignPreview />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </RouteTransition>
@@ -99,13 +97,16 @@ function AppShell() {
 }
 
 export function App() {
+  useEffect(() => {
+    initAnalytics();
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <ScrollToHash />
         <AppShell />
       </BrowserRouter>
-      {import.meta.env.PROD && <Analytics mode="production" />}
     </MotionConfig>
   );
 }

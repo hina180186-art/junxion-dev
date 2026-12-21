@@ -90,15 +90,11 @@ export function IncludedSection() {
                 delay: reducedMotion ? 0 : idx * 0.04,
                 ease: JUNXION_EASE,
               }}
-              className="group flex flex-col rounded-card bg-warmCanvas p-5 transition-colors hover:bg-warmCanvas/85 sm:p-6"
+              className="group flex flex-col rounded-card border border-borderNeutral bg-warmCanvas p-6 transition-colors duration-200 hover:border-ink/35"
             >
               <div className="flex items-center gap-3.5">
-                <span
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-ink text-electricLime transition-transform duration-200 ${
-                    reducedMotion ? '' : 'group-hover:scale-105'
-                  }`}
-                >
-                  <Icon className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-ink text-electricLime">
+                  <Icon className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
                 </span>
                 <h3 className="font-display text-base font-bold tracking-editorial text-ink sm:text-lg">
                   {title}

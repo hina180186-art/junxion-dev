@@ -12,7 +12,7 @@ export function DeviceStackFallback() {
             <span className="w-2.5 h-2.5 rounded-full bg-[#E6E0D4]" />
             <span className="w-2.5 h-2.5 rounded-full bg-[#C81E1E]" />
           </div>
-          <span className="font-mono text-xs text-[#66615A]">steelkhata.sample // dashboard</span>
+          <span className="font-mono text-xs text-[#66615A]">junxion.sample // dashboard</span>
           <span className="font-mono text-xs uppercase px-2 py-0.5 rounded bg-[#F2EDE2] border border-[#E6E0D4] text-[#66615A]">
             Sample data
           </span>

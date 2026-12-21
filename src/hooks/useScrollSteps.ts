@@ -76,7 +76,7 @@ export function useScrollSteps({
   );
 
   const tipOpacity = useTransform<number, number>(progress, (v) =>
-    !reducedMotion && v > 0.01 && v < 0.995 ? 1 : 0
+    !reducedMotion && v > 0.02 && v < 0.975 ? 1 : 0
   );
 
   const [filledCount, setFilledCount] = useState<number>(() =>

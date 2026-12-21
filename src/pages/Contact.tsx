@@ -16,6 +16,7 @@ import {
 import { getWhatsappUrl, SITE_CONFIG } from '../config/site';
 import { FadeUp, SplitHeadline } from '../components/MotionPrimitives';
 import { DEFAULT_SEO_DESCRIPTION, SeoHead } from '../components/SeoHead';
+import { HairlineFigure } from '../components/ui/HairlineFigure';
 import { submitWeb3FormsBrief } from '../lib/submitBrief';
 import { trackEvent } from '../lib/analytics';
 
@@ -271,34 +272,40 @@ export function Contact() {
     focusEl?.focus({ preventScroll: true });
   };
 
+  const routingActiveSlot =
+    selectedServices.length > 0 ? Math.min(3, selectedServices.length - 1) : 0;
+
   return (
-    <div className="bg-[#FAF8F3] text-[#161513]">
+    <div className="bg-warmCanvas text-ink">
       <SeoHead
         title="Contact — JUNXION Digital Studio | Websites, Apps & AI Automation"
         description={DEFAULT_SEO_DESCRIPTION}
       />
 
-      {/* HERO (#FAF8F3) */}
-      <section className="relative bg-architectural-grid pt-12 pb-12 sm:pt-16 sm:pb-14 border-b border-[#E6E0D4]">
+      {/* HERO (Warm Canvas Architectural Grid) */}
+      <section className="relative bg-architectural-grid pt-12 pb-12 sm:pt-16 sm:pb-14 border-b border-borderNeutral">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl">
             <FadeUp immediate>
-              <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#66615A] block mb-4">
-                CONTACT
-              </span>
+              <div className="flex items-center gap-2.5 mb-4">
+                <span className="h-0.5 w-4 bg-electricLime" aria-hidden="true" />
+                <span className="font-mono text-xs uppercase tracking-technical text-softGraphite">
+                  CONTACT
+                </span>
+              </div>
             </FadeUp>
 
-            <SplitHeadline as="h1" immediate className="font-display-hero text-[#161513] mb-4">
+            <SplitHeadline as="h1" immediate className="font-display-hero text-ink mb-4">
               Tell me what you&apos;re{' '}
-              <span className="font-serif italic font-normal text-[#B54D28] lg:whitespace-nowrap">
+              <span className="font-serif italic font-normal text-ink underline decoration-electricLime decoration-4 underline-offset-4 lg:whitespace-nowrap">
                 building.
               </span>
             </SplitHeadline>
 
             <FadeUp immediate delay={0.1}>
-              <p className="font-body-fluid text-[#66615A] max-w-2xl">
-                Answer four quick questions. You&apos;ll hear back promptly from the founder with
-                honest next steps, even if that means recommending another path.
+              <p className="font-body-fluid text-softGraphite max-w-2xl">
+                Answer four quick questions. You&apos;ll hear back promptly from a clear point of
+                contact with honest next steps, even if that means recommending another path.
               </p>
 
               {directWhatsappHref && (
@@ -308,7 +315,7 @@ export function Contact() {
                     target="_blank"
                     rel="noreferrer"
                     onClick={() => trackEvent('cta_whatsapp', { location: 'contact_hero' })}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#B54D28] hover:text-[#9A3F1F] underline underline-offset-4 transition-colors py-1"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-softGraphite underline decoration-ink underline-offset-4 transition-colors py-1"
                   >
                     <span>Prefer WhatsApp? Message me →</span>
                   </a>
@@ -324,19 +331,15 @@ export function Contact() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* DIRECT CONTACT DARK CARD: Second on Mobile, Left on Desktop */}
           <aside className="order-2 md:order-1 md:col-span-5">
-            <div className="relative overflow-hidden rounded-[22px] bg-[#0B0F0D] border border-white/10 text-[#FAF8F3] p-7 sm:p-8 space-y-6 shadow-[0_24px_60px_-15px_rgba(11,15,13,0.4)]">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-14 -top-14 h-44 w-44 rounded-full bg-[radial-gradient(circle,rgba(18,60,45,0.55),transparent_70%)] blur-xl"
-              />
-              <div className="relative">
-                <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#D4B996] block mb-3">
-                  DIRECT FOUNDER LINE
+            <div className="rounded-card-lg bg-ink border border-ink text-pureWhite p-7 sm:p-8 space-y-6 shadow-floating">
+              <div>
+                <span className="font-mono text-xs uppercase tracking-technical text-electricLime block mb-3">
+                  DIRECT LINE
                 </span>
-                <h2 className="font-sans text-2xl sm:text-3xl font-bold text-[#FAF8F3] mb-3">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-pureWhite mb-3">
                   Prefer to talk now?
                 </h2>
-                <p className="text-sm sm:text-base text-[#A3ABA7] leading-relaxed mb-6">
+                <p className="text-sm sm:text-base text-pureWhite/75 leading-relaxed mb-6">
                   Message me on WhatsApp. Tell me what you need in one sentence and I&apos;ll reply
                   with next steps.
                 </p>
@@ -347,42 +350,42 @@ export function Contact() {
                     target="_blank"
                     rel="noreferrer"
                     onClick={() => trackEvent('cta_whatsapp', { location: 'contact_sidebar' })}
-                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] text-[#FAF8F3] text-base font-semibold transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-electricLime hover:bg-pureWhite text-ink text-base font-semibold transition-colors"
                   >
-                    <MessageCircle className="w-4 h-4" strokeWidth={1.75} />
+                    <MessageCircle className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                     <span>Message on WhatsApp ↗</span>
                   </a>
                 )}
               </div>
 
               {SITE_CONFIG.email.trim() && (
-                <div className="pt-5 border-t border-white/10">
-                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#A3ABA7] block mb-2.5">
+                <div className="pt-5 border-t border-pureWhite/15">
+                  <span className="font-mono text-xs uppercase tracking-technical text-mutedStone block mb-2.5">
                     EMAIL DIRECTLY
                   </span>
-                  <div className="rounded-xl bg-[#141917] border border-white/10 px-4 py-1.5 flex items-center justify-between gap-3">
+                  <div className="rounded-control bg-softGraphite border border-pureWhite/15 px-4 py-1.5 flex items-center justify-between gap-3">
                     <a
                       href={`mailto:${SITE_CONFIG.email.trim()}`}
                       onClick={() => trackEvent('cta_email', { location: 'contact_sidebar' })}
-                      className="inline-flex items-center gap-2 min-h-[44px] py-2 text-sm font-medium text-[#FAF8F3] hover:text-[#D4B996] transition-colors truncate"
+                      className="inline-flex items-center gap-2 min-h-[44px] py-2 text-sm font-medium text-pureWhite hover:text-electricLime transition-colors truncate"
                     >
-                      <Mail className="w-4 h-4 text-[#D4B996] shrink-0" strokeWidth={1.5} />
+                      <Mail className="w-4 h-4 text-electricLime shrink-0" strokeWidth={1.6} aria-hidden="true" />
                       <span className="truncate">{SITE_CONFIG.email.trim()}</span>
                     </a>
 
                     <button
                       type="button"
                       onClick={handleCopyEmail}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-lg bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 font-mono text-xs text-[#FAF8F3] shrink-0 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-lg bg-ink hover:bg-pureWhite/15 border border-pureWhite/15 font-mono text-xs text-pureWhite shrink-0 transition-colors"
                     >
                       {copiedEmail ? (
                         <>
-                          <Check className="w-3.5 h-3.5 text-[#D4B996]" strokeWidth={1.75} />
-                          <span className="text-[#D4B996]">Copied</span>
+                          <Check className="w-3.5 h-3.5 text-electricLime" strokeWidth={1.8} />
+                          <span className="text-electricLime">Copied</span>
                         </>
                       ) : (
                         <>
-                          <Copy className="w-3.5 h-3.5" strokeWidth={1.5} />
+                          <Copy className="w-3.5 h-3.5" strokeWidth={1.6} />
                           <span>Copy</span>
                         </>
                       )}
@@ -391,7 +394,22 @@ export function Contact() {
                 </div>
               )}
 
-              <p className="pt-4 border-t border-white/10 font-mono text-xs text-[#A3ABA7] leading-relaxed">
+              {/* Desktop-only isometric brief routing dock (keeps mobile compact & form-first) */}
+              <div className="hidden lg:block pt-3 border-t border-pureWhite/15">
+                <HairlineFigure
+                  kind="routing"
+                  compact
+                  externalActive={routingActiveSlot}
+                  restLabel={
+                    selectedServices.length > 0
+                      ? `${selectedServices.length} selected`
+                      : 'ready'
+                  }
+                  ariaLabel="Brief scope intake dock"
+                />
+              </div>
+
+              <p className="pt-4 border-t border-pureWhite/15 font-mono text-xs text-mutedStone leading-relaxed">
                 Based in Pakistan. Working with clients across time zones.
               </p>
             </div>
@@ -402,15 +420,18 @@ export function Contact() {
             <form
               noValidate
               onSubmit={handleSubmit(onSubmit, onInvalid)}
-              className="rounded-2xl bg-white border border-[#E6E0D4] p-6 sm:p-9 space-y-7 shadow-[0_20px_50px_-15px_rgba(22,21,19,0.06)]"
+              className="rounded-card-lg bg-pureWhite border border-borderNeutral p-6 sm:p-9 space-y-7 shadow-card"
             >
               <div aria-live="polite">
                 {submitCount > 0 && errorCount > 0 && (
                   <div
                     role="alert"
-                    className="rounded-xl bg-[#FAF8F3] border border-[#C81E1E]/40 px-4 py-3 text-sm font-medium text-[#161513]"
+                    className="rounded-control bg-warmCanvas border border-ink px-4 py-3 flex items-center gap-2 text-sm font-semibold text-ink"
                   >
-                    Please fix {errorCount} {errorCount === 1 ? 'field' : 'fields'}.
+                    <AlertCircle className="w-4 h-4 shrink-0 text-ink" aria-hidden="true" />
+                    <span>
+                      Please fix {errorCount} {errorCount === 1 ? 'field' : 'fields'}.
+                    </span>
                   </div>
                 )}
               </div>
@@ -428,10 +449,10 @@ export function Contact() {
               {/* 1. SERVICE (MULTI-SELECT, REQUIRED) */}
               <div id="field-services" className="scroll-mt-36">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-                  <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#161513] font-medium">
+                  <span className="font-mono text-xs uppercase tracking-technical text-ink font-medium">
                     1. Service (Select one or more) *
                   </span>
-                  <span className="font-mono text-xs text-[#66615A]">
+                  <span className="font-mono text-xs text-softGraphite tabular-nums">
                     {selectedServices.length} selected
                   </span>
                 </div>
@@ -450,28 +471,35 @@ export function Contact() {
                         type="button"
                         aria-pressed={active}
                         onClick={() => toggleService(service)}
-                        className={`px-4 py-2.5 min-h-[44px] rounded-full text-xs sm:text-sm font-medium border transition-colors ${
+                        className={`inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full text-xs sm:text-sm font-medium border transition-colors ${
                           active
-                            ? 'bg-[#B54D28] border-[#B54D28] text-[#FAF8F3]'
-                            : 'bg-[#FAF8F3] border-[#E6E0D4] text-[#161513] hover:border-[#B54D28]'
+                            ? 'bg-ink border-ink text-pureWhite'
+                            : 'bg-warmCanvas border-borderNeutral text-ink hover:border-ink'
                         }`}
                       >
-                        {service}
+                        {active && (
+                          <span
+                            className="h-2 w-2 rounded-full bg-electricLime shrink-0"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <span>{service}</span>
                       </button>
                     );
                   })}
                 </div>
 
                 {errors.services && (
-                  <p role="alert" className="mt-2 text-xs font-medium text-[#C81E1E]">
-                    {errors.services.message}
+                  <p role="alert" className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-ink">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{errors.services.message}</span>
                   </p>
                 )}
               </div>
 
               {/* 2. BUDGET RANGE (SINGLE-SELECT, REQUIRED) */}
               <div id="field-budget" className="scroll-mt-28">
-                <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#161513] font-medium block mb-3">
+                <span className="font-mono text-xs uppercase tracking-technical text-ink font-medium block mb-3">
                   2. Budget Range *
                 </span>
 
@@ -490,10 +518,10 @@ export function Contact() {
                         role="radio"
                         aria-checked={active}
                         onClick={() => setValue('budget', budget, { shouldValidate: true })}
-                        className={`px-4 py-2.5 min-h-[44px] rounded-full text-xs sm:text-sm font-medium border transition-colors ${
+                        className={`px-4 py-2.5 min-h-[44px] rounded-full text-xs sm:text-sm font-medium border transition-colors tabular-nums ${
                           active
-                            ? 'bg-[#0B0F0D] border-[#0B0F0D] text-[#FAF8F3]'
-                            : 'bg-[#FAF8F3] border-[#E6E0D4] text-[#161513] hover:border-[#161513]'
+                            ? 'bg-ink border-ink text-pureWhite'
+                            : 'bg-warmCanvas border-borderNeutral text-ink hover:border-ink'
                         }`}
                       >
                         {budget}
@@ -503,22 +531,23 @@ export function Contact() {
                 </div>
 
                 {selectedBudget === 'Under $1,500' && (
-                  <p className="mt-3 rounded-xl bg-[#F2EDE2] border border-[#E6E0D4] px-4 py-3 text-xs sm:text-sm text-[#161513] leading-relaxed">
+                  <p className="mt-3 rounded-control bg-warmCanvas border border-borderNeutral px-4 py-3 text-xs sm:text-sm text-ink leading-relaxed">
                     Projects usually start above this range. Tell me what&apos;s essential and
                     I&apos;ll tell you honestly what&apos;s possible.
                   </p>
                 )}
 
                 {errors.budget && (
-                  <p role="alert" className="mt-2 text-xs font-medium text-[#C81E1E]">
-                    {errors.budget.message}
+                  <p role="alert" className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-ink">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{errors.budget.message}</span>
                   </p>
                 )}
               </div>
 
               {/* 3. TIMELINE (SINGLE-SELECT, REQUIRED) */}
               <div id="field-timeline" className="scroll-mt-28">
-                <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#161513] font-medium block mb-3">
+                <span className="font-mono text-xs uppercase tracking-technical text-ink font-medium block mb-3">
                   3. Timeline *
                 </span>
 
@@ -539,8 +568,8 @@ export function Contact() {
                         onClick={() => setValue('timeline', option, { shouldValidate: true })}
                         className={`px-4 py-2.5 min-h-[44px] rounded-full text-xs sm:text-sm font-medium border transition-colors ${
                           active
-                            ? 'bg-[#0B0F0D] border-[#0B0F0D] text-[#FAF8F3]'
-                            : 'bg-[#FAF8F3] border-[#E6E0D4] text-[#161513] hover:border-[#161513]'
+                            ? 'bg-ink border-ink text-pureWhite'
+                            : 'bg-warmCanvas border-borderNeutral text-ink hover:border-ink'
                         }`}
                       >
                         {option}
@@ -550,8 +579,9 @@ export function Contact() {
                 </div>
 
                 {errors.timeline && (
-                  <p role="alert" className="mt-2 text-xs font-medium text-[#C81E1E]">
-                    {errors.timeline.message}
+                  <p role="alert" className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-ink">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{errors.timeline.message}</span>
                   </p>
                 )}
               </div>
@@ -561,11 +591,11 @@ export function Contact() {
                 <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2.5">
                   <label
                     htmlFor="project-details"
-                    className="font-mono text-xs uppercase tracking-[0.16em] text-[#161513] font-medium"
+                    className="font-mono text-xs uppercase tracking-technical text-ink font-medium"
                   >
                     4. Project Details *
                   </label>
-                  <span className="font-mono text-xs text-[#66615A]">
+                  <span className="font-mono text-xs text-softGraphite tabular-nums">
                     {watchedDetails.trim().length}/20 min chars
                   </span>
                 </div>
@@ -575,11 +605,12 @@ export function Contact() {
                   aria-invalid={Boolean(errors.details)}
                   {...register('details')}
                   placeholder="What does your business do, and what should this project achieve? Add a link to your current site if you have one."
-                  className="w-full rounded-xl bg-[#FAF8F3] border border-[#E6E0D4] px-4 py-3 text-sm sm:text-base text-[#161513] placeholder:text-[#66615A] focus:border-[#B54D28]"
+                  className="w-full rounded-control bg-warmCanvas border border-borderNeutral px-4 py-3 text-sm sm:text-base text-ink placeholder:text-softGraphite/75 focus:border-ink"
                 />
                 {errors.details && (
-                  <p role="alert" className="mt-2 text-xs font-medium text-[#C81E1E]">
-                    {errors.details.message}
+                  <p role="alert" className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-ink">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{errors.details.message}</span>
                   </p>
                 )}
               </div>
@@ -589,7 +620,7 @@ export function Contact() {
                 <div id="field-name" className="scroll-mt-28">
                   <label
                     htmlFor="contact-name"
-                    className="font-mono text-xs uppercase tracking-[0.14em] text-[#161513] font-medium block mb-2"
+                    className="font-mono text-xs uppercase tracking-technical text-ink font-medium block mb-2"
                   >
                     Name *
                   </label>
@@ -600,11 +631,12 @@ export function Contact() {
                     aria-invalid={Boolean(errors.name)}
                     {...register('name')}
                     placeholder="Your name"
-                    className="w-full min-h-[44px] rounded-xl bg-[#FAF8F3] border border-[#E6E0D4] px-4 py-2.5 text-sm text-[#161513]"
+                    className="w-full min-h-[44px] rounded-control bg-warmCanvas border border-borderNeutral px-4 py-2.5 text-sm text-ink placeholder:text-softGraphite/75 focus:border-ink"
                   />
                   {errors.name && (
-                    <p role="alert" className="mt-1.5 text-xs font-medium text-[#C81E1E]">
-                      {errors.name.message}
+                    <p role="alert" className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-ink">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{errors.name.message}</span>
                     </p>
                   )}
                 </div>
@@ -612,7 +644,7 @@ export function Contact() {
                 <div id="field-email" className="scroll-mt-28">
                   <label
                     htmlFor="contact-email"
-                    className="font-mono text-xs uppercase tracking-[0.14em] text-[#161513] font-medium block mb-2"
+                    className="font-mono text-xs uppercase tracking-technical text-ink font-medium block mb-2"
                   >
                     Email *
                   </label>
@@ -623,11 +655,12 @@ export function Contact() {
                     aria-invalid={Boolean(errors.email)}
                     {...register('email')}
                     placeholder="you@company.com"
-                    className="w-full min-h-[44px] rounded-xl bg-[#FAF8F3] border border-[#E6E0D4] px-4 py-2.5 text-sm text-[#161513]"
+                    className="w-full min-h-[44px] rounded-control bg-warmCanvas border border-borderNeutral px-4 py-2.5 text-sm text-ink placeholder:text-softGraphite/75 focus:border-ink"
                   />
                   {errors.email && (
-                    <p role="alert" className="mt-1.5 text-xs font-medium text-[#C81E1E]">
-                      {errors.email.message}
+                    <p role="alert" className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-ink">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{errors.email.message}</span>
                     </p>
                   )}
                 </div>
@@ -635,7 +668,7 @@ export function Contact() {
                 <div>
                   <label
                     htmlFor="contact-whatsapp"
-                    className="font-mono text-xs uppercase tracking-[0.14em] text-[#161513] font-medium block mb-2"
+                    className="font-mono text-xs uppercase tracking-technical text-ink font-medium block mb-2"
                   >
                     WhatsApp (optional)
                   </label>
@@ -645,17 +678,17 @@ export function Contact() {
                     autoComplete="tel"
                     {...register('whatsapp')}
                     placeholder="+92 300 ..."
-                    className="w-full min-h-[44px] rounded-xl bg-[#FAF8F3] border border-[#E6E0D4] px-4 py-2.5 text-sm text-[#161513]"
+                    className="w-full min-h-[44px] rounded-control bg-warmCanvas border border-borderNeutral px-4 py-2.5 text-sm text-ink placeholder:text-softGraphite/75 focus:border-ink"
                   />
                 </div>
               </div>
 
               {/* LIVE BRIEF SUMMARY BOX */}
-              <div className="rounded-xl bg-[#FAF8F3] border border-[#E6E0D4] p-4">
-                <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#66615A] block mb-2">
+              <div className="rounded-control bg-warmCanvas border border-borderNeutral p-4">
+                <span className="font-mono text-xs uppercase tracking-technical text-softGraphite block mb-2">
                   LIVE BRIEF SUMMARY
                 </span>
-                <pre className="font-mono text-xs leading-relaxed text-[#161513] whitespace-pre-wrap break-words">
+                <pre className="font-mono text-xs leading-relaxed text-ink whitespace-pre-wrap break-words">
                   {liveBriefText}
                 </pre>
               </div>
@@ -663,17 +696,16 @@ export function Contact() {
               {/* ARIA-LIVE SUBMISSION STATUS REGION */}
               <div aria-live="polite">
                 {submitStatus === 'success' && (
-                  <div className="rounded-xl bg-[#F2EDE2] border border-[#E6E0D4] p-4 flex items-start gap-3 text-sm text-[#161513]">
-                    <CheckCircle2
-                      className="w-5 h-5 text-[#123C2D] shrink-0 mt-0.5"
-                      strokeWidth={1.75}
-                    />
+                  <div className="rounded-control bg-warmCanvas border border-ink p-4 flex items-start gap-3 text-sm text-ink">
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-ink bg-electricLime text-ink">
+                      <CheckCircle2 className="w-4 h-4" strokeWidth={2} />
+                    </span>
                     <div>
                       <p className="font-semibold">
                         Thanks, we received your brief. Expect a reply within 24 hours.
                       </p>
                       {cooldownSeconds > 0 && (
-                        <p className="font-mono text-xs text-[#66615A] mt-1">
+                        <p className="font-mono text-xs text-softGraphite mt-1">
                           Another submission enabled in {cooldownSeconds}s.
                         </p>
                       )}
@@ -682,15 +714,14 @@ export function Contact() {
                 )}
 
                 {submitStatus === 'whatsapp' && (
-                  <div className="rounded-xl bg-[#F2EDE2] border border-[#E6E0D4] p-4 space-y-3 text-sm text-[#161513]">
+                  <div className="rounded-control bg-warmCanvas border border-ink p-4 space-y-3 text-sm text-ink">
                     <div className="flex items-start gap-2.5">
-                      <CheckCircle2
-                        className="w-5 h-5 text-[#123C2D] shrink-0 mt-0.5"
-                        strokeWidth={1.75}
-                      />
+                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-ink bg-electricLime text-ink">
+                        <CheckCircle2 className="w-4 h-4" strokeWidth={2} />
+                      </span>
                       <div>
                         <p className="font-semibold">Your WhatsApp brief is ready.</p>
-                        <p className="text-xs sm:text-sm text-[#66615A] mt-1">
+                        <p className="text-xs sm:text-sm text-softGraphite mt-1">
                           We opened WhatsApp with your project brief prefilled. If it did not open
                           automatically, use the options below.
                         </p>
@@ -704,7 +735,7 @@ export function Contact() {
                           target="_blank"
                           rel="noreferrer"
                           onClick={() => trackEvent('cta_whatsapp', { location: 'contact_fallback' })}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-[#B54D28] text-[#FAF8F3] text-xs font-semibold"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-electricLime border border-ink text-ink text-xs font-semibold hover:bg-ink hover:text-pureWhite transition-colors"
                         >
                           <span>Open WhatsApp Brief ↗</span>
                         </a>
@@ -713,7 +744,7 @@ export function Contact() {
                         <a
                           href={mailtoHref}
                           onClick={() => trackEvent('cta_email', { location: 'contact_fallback' })}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-white border border-[#E6E0D4] text-[#161513] text-xs font-semibold"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-pureWhite border border-borderNeutral hover:border-ink text-ink text-xs font-semibold transition-colors"
                         >
                           <span>Email Brief</span>
                         </a>
@@ -723,10 +754,10 @@ export function Contact() {
                 )}
 
                 {submitStatus === 'error' && (
-                  <div className="rounded-xl bg-[#F2EDE2] border border-[#C81E1E]/35 p-4 space-y-3 text-sm text-[#161513]">
+                  <div className="rounded-control bg-warmCanvas border border-ink p-4 space-y-3 text-sm text-ink">
                     <div className="flex items-start gap-2.5">
                       <AlertCircle
-                        className="w-5 h-5 text-[#C81E1E] shrink-0 mt-0.5"
+                        className="w-5 h-5 text-ink shrink-0 mt-0.5"
                         strokeWidth={1.75}
                       />
                       <p className="font-medium">
@@ -740,7 +771,7 @@ export function Contact() {
                           href={briefWhatsappHref}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-[#B54D28] text-[#FAF8F3] text-xs font-semibold"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-electricLime border border-ink text-ink text-xs font-semibold"
                         >
                           <span>Open WhatsApp Brief ↗</span>
                         </a>
@@ -748,7 +779,7 @@ export function Contact() {
                       {mailtoHref && (
                         <a
                           href={mailtoHref}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-white border border-[#E6E0D4] text-[#161513] text-xs font-semibold"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-pureWhite border border-borderNeutral text-ink text-xs font-semibold"
                         >
                           <span>Email Brief</span>
                         </a>
@@ -757,7 +788,7 @@ export function Contact() {
                         <button
                           type="button"
                           onClick={handleCopyEmail}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-white border border-[#E6E0D4] text-[#161513] text-xs font-semibold"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full bg-pureWhite border border-borderNeutral text-ink text-xs font-semibold"
                         >
                           <span>{copiedEmail ? 'Email Copied' : 'Copy Email'}</span>
                         </button>
@@ -772,7 +803,7 @@ export function Contact() {
                 <button
                   type="submit"
                   disabled={submitStatus === 'submitting' || cooldownSeconds > 0}
-                  className="flex-1 inline-flex items-center justify-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-[#B54D28] hover:bg-[#9A3F1F] disabled:opacity-60 disabled:cursor-not-allowed text-[#FAF8F3] text-base font-semibold transition-colors"
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full border border-ink bg-ink hover:bg-electricLime text-pureWhite hover:text-ink disabled:opacity-60 disabled:cursor-not-allowed text-base font-semibold transition-colors"
                 >
                   <span>
                     {submitStatus === 'submitting'
@@ -782,7 +813,7 @@ export function Contact() {
                       : 'Send Project Details'}
                   </span>
                   {submitStatus !== 'submitting' && cooldownSeconds === 0 && (
-                    <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
+                    <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                   )}
                 </button>
 
@@ -792,19 +823,19 @@ export function Contact() {
                     target="_blank"
                     rel="noreferrer"
                     onClick={() => trackEvent('cta_whatsapp', { location: 'contact_brief_whatsapp' })}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-[#FAF8F3] hover:bg-[#F2EDE2] border border-[#E6E0D4] text-[#161513] text-base font-semibold transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-warmCanvas hover:border-ink border border-borderNeutral text-ink text-base font-semibold transition-colors"
                   >
                     <span>Send Brief via WhatsApp</span>
-                    <ArrowUpRight className="w-4 h-4 text-[#B54D28]" strokeWidth={1.75} />
+                    <ArrowUpRight className="w-4 h-4 text-ink" strokeWidth={1.75} aria-hidden="true" />
                   </a>
                 )}
               </div>
 
-              <p className="font-mono text-xs text-[#66615A]">
+              <p className="font-mono text-xs text-softGraphite">
                 Your details stay private. No newsletters.{' '}
                 <Link
                   to="/privacy"
-                  className="text-[#161513] underline decoration-[#B54D28] underline-offset-4 hover:text-[#B54D28]"
+                  className="text-ink underline decoration-ink underline-offset-4 hover:text-softGraphite"
                 >
                   Privacy Policy
                 </Link>

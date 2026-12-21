@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
-    "build": "tsc -b && vite build",
+    "sync:sitemap": "node scripts/sync-sitemap.mjs",
+    "build": "node scripts/sync-sitemap.mjs && tsc -b && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -13,7 +14,6 @@
     "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.18.0",
     "@types/three": "^0.187.0",
-    "@vercel/analytics": "^2.0.1",
     "framer-motion": "^11.11.17",
     "lucide-react": "^0.454.0",
     "react": "^18.3.1",

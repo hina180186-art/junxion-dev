@@ -17,6 +17,13 @@ export interface Project {
   status: ProjectStatus;
 }
 
+/**
+ * Visibility switch for /work links, sitemap entry, and the Homepage Selected Work band.
+ * Flip this single boolean to `false` (or publish at least one `status: 'live'` entry below)
+ * to restore Work across navigation, footer, sitemap.xml, search indexing, and Homepage.
+ */
+export const HIDE_WORK_UNTIL_FIRST_PROJECT = true;
+
 const DEFAULT_PLACEHOLDERS: Project[] = [
   {
     slug: 'case-study-01',
@@ -65,28 +72,40 @@ export const WORK_PROJECTS: Project[] = [...DEFAULT_PLACEHOLDERS];
 /** Count of live published projects (0 until real client projects are marked status: 'live'). */
 export const publishedCount: number = WORK_PROJECTS.filter((p) => p.status === 'live').length;
 
+/** Controls whether Work appears in navigation, footer, sitemap.xml, and Homepage Selected Work. */
+export const isWorkVisible: boolean = !HIDE_WORK_UNTIL_FIRST_PROJECT || publishedCount > 0;
+
+/** Returns up to `limit` live published projects only (never coming-soon fillers). */
+export function getLiveProjects(limit = 3): Project[] {
+  return WORK_PROJECTS.filter((p) => p.status === 'live').slice(0, limit);
+}
+
 /**
- * Returns live projects first, then coming-soon slots up to minSlots (default 3).
- * Used by both Homepage ("Selected work") and /work (Index + Grid views).
+ * Returns live projects first, then coming-soon slots up to minSlots.
+ * Real live projects automatically replace coming-soon fillers first.
  */
-export function getSlots(minSlots = 3): Project[] {
+export function getSlots(minSlots = 2): Project[] {
   const live = WORK_PROJECTS.filter((p) => p.status === 'live');
   const comingSoon = WORK_PROJECTS.filter((p) => p.status === 'coming-soon');
-  const ordered = [...live, ...comingSoon];
 
-  if (ordered.length >= minSlots) {
-    return ordered;
+  if (live.length >= minSlots) {
+    return live;
   }
 
-  const filled = [...ordered];
+  const filled = [...live];
   for (let i = filled.length; i < minSlots; i += 1) {
-    const num = String(i + 1).padStart(2, '0');
-    const fallback = DEFAULT_PLACEHOLDERS[i % DEFAULT_PLACEHOLDERS.length];
-    filled.push({
-      ...fallback,
-      slug: `case-study-${num}`,
-      title: `Case study ${num}`,
-    });
+    const candidate = comingSoon[i - live.length];
+    if (candidate) {
+      filled.push(candidate);
+    } else {
+      const num = String(i + 1).padStart(2, '0');
+      const fallback = DEFAULT_PLACEHOLDERS[i % DEFAULT_PLACEHOLDERS.length];
+      filled.push({
+        ...fallback,
+        slug: `case-study-${num}`,
+        title: `Case study ${num}`,
+      });
+    }
   }
 
   return filled;

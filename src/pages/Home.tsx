@@ -13,6 +13,7 @@ import {
 } from '../components/MotionPrimitives';
 import { HeroShowcaseLazy } from '../components/home/HeroShowcaseLazy';
 import { ServicesPillarBand } from '../components/home/ServicesPillarBand';
+import { SelectedWorkSection } from '../components/home/SelectedWorkSection';
 import { TestimonialsSection } from '../components/home/TestimonialsSection';
 import { ComparisonSection } from '../components/home/ComparisonSection';
 import { IncludedSection } from '../components/home/IncludedSection';
@@ -26,7 +27,7 @@ const TRUST_STRIP_ITEMS = [
   { label: 'Reply within 24h', icon: Clock },
   { label: 'Fixed quote first', icon: FileCheck2 },
   { label: '100% code ownership', icon: ShieldCheck },
-  { label: 'Senior-led from call to launch', icon: UserCheck },
+  { label: 'Direct leadership, call to launch', icon: UserCheck },
 ];
 
 const LEADERSHIP_CHIPS = [
@@ -298,7 +299,10 @@ export function Home() {
       {/* 3. SERVICES (Dark Band + Rounded Top + Spotlight Cards + Hover/Focus Micro-Visuals) */}
       <ServicesPillarBand />
 
-      {/* 4. TESTIMONIALS (Hidden automatically until real testimonials exist) */}
+      {/* 4. SELECTED WORK (Shown only when HIDE_WORK_UNTIL_FIRST_PROJECT is false or live projects exist) */}
+      <SelectedWorkSection />
+
+      {/* 5. TESTIMONIALS (Hidden automatically until real testimonials exist) */}
       <TestimonialsSection />
 
       {/* 6. WHY JUNXION (Merged Comparison + Clear Standards) */}
@@ -364,7 +368,7 @@ export function Home() {
               </Reveal>
             </div>
 
-            {/* Senior Direction Narrative + Staggered Chip Row */}
+            {/* Direct Leadership Narrative + Staggered Chip Row */}
             <div className="lg:col-span-7">
               <Reveal>
                 <div className="flex items-center gap-2.5">
@@ -378,13 +382,13 @@ export function Home() {
                   id="leadership-heading"
                   className="font-section-h2 mt-3 font-bold text-ink"
                 >
-                  Senior direction. Direct accountability.
+                  Clear direction. Direct accountability.
                 </h2>
 
                 <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-softGraphite sm:text-lg">
-                  Every JUNXION project is led by a senior creative and technical director, from the
-                  first call to launch day. Strategy, design and engineering stay under one
-                  direction, so nothing gets lost between steps and every decision is owned.
+                  Every JUNXION project is led by a creative and technical director from the first
+                  call to launch day. Strategy, design and engineering stay under one direction, so
+                  nothing gets lost between steps and every decision is owned.
                 </p>
 
                 <Reveal staggerChildren={0.07} y={10}>

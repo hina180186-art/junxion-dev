@@ -1,89 +1,51 @@
-# My Portfolio Website - Overview 🚀
+# JUNXION Digital Studio (`junxion.dev`)
 
-This repository contains the open-source version of my personal portfolio website.  
-Feel free to explore the code and use it for learning and inspiration.
-
----
-
-## ⚠️ Usage Notice
-
-This project is shared for learning purposes only.
-
-Please do NOT:
-- Clone or replicate the full website or design
-- Repost it with minor content changes
-- Use this project for commercial/client work
-- Create tutorials or content using this exact project
-
-If you use parts of the code, you must provide proper credit linking back to the original repository.
-
-Build your own version — don’t just copy.
-
-— Moncy Yohannan
+Custom websites, online stores, web applications, brand systems, ad creatives, and WhatsApp automation engineered with React, TypeScript, Tailwind CSS, Framer Motion, and React Three Fiber.
 
 ---
 
-## Lead capture setup
+## Hosting & Deployment (Cloudflare)
 
-The Homepage Mini Brief card and the `/contact` project brief form both read `VITE_WEB3FORMS_ACCESS_KEY` at build time:
+This site deploys as a static SPA bundle (`./dist`) via `wrangler.jsonc` (`not_found_handling: "single-page-application"`).
 
-1. Generate an access key at [web3forms.com](https://web3forms.com/).
-2. Add `VITE_WEB3FORMS_ACCESS_KEY` to your **Vercel Project Settings -> Environment Variables** (or `.env.local` for local testing).
-3. **Redeploy** the project on Vercel so Vite bundles the variable into the production build.
+```bash
+npm install
+npm run build
+npx wrangler deploy
+```
 
-If `VITE_WEB3FORMS_ACCESS_KEY` is unset or left as the placeholder in `.env.example`, both forms automatically fall back to opening a prefilled `wa.me` WhatsApp brief message.
+> `npm run build` automatically regenerates `public/sitemap.xml` via `scripts/sync-sitemap.mjs`, runs `tsc -b`, and builds `./dist`.
+
+---
+
+## Environment Variables (`VITE_WEB3FORMS_ACCESS_KEY` & `VITE_CF_ANALYTICS_TOKEN`)
+
+Vite inlines `VITE_*` environment variables at **build time**, so **any change requires a fresh rebuild and redeploy**.
+
+1. **`VITE_WEB3FORMS_ACCESS_KEY`** — Used by both the Homepage Mini Brief card and `/contact` brief form ([web3forms.com](https://web3forms.com/)). When unset or left as the placeholder, both forms automatically fall back to a prefilled WhatsApp brief (`wa.me`).
+2. **`VITE_CF_ANALYTICS_TOKEN`** — Optional Cloudflare Web Analytics token. In production builds only, when set, loads `https://static.cloudflareinsights.com/beacon.min.js` deferred after window load. (Cloudflare Web Analytics records cookieless pageviews and Web Vitals only and does not support custom event tracking.)
+
+### Two Ways to Supply Environment Variables
+
+- **Option A — Local build then deploy (`npx wrangler deploy`):**
+  1. Create a local `.env` file in the repo root (`.env` is listed in `.gitignore` — never commit it).
+  2. Set `VITE_WEB3FORMS_ACCESS_KEY=...` and `VITE_CF_ANALYTICS_TOKEN=...`.
+  3. Run `npm run build` and then `npx wrangler deploy`.
+- **Option B — Cloudflare Git-connected builds:**
+  1. Open your project in the Cloudflare dashboard and go to **Settings → Build → Variables and Secrets (Build variables)**.
+  2. Add `VITE_WEB3FORMS_ACCESS_KEY` and `VITE_CF_ANALYTICS_TOKEN`.
+  3. Trigger a fresh build and deploy so Vite bundles the updated values.
 
 ---
 
 ## Content & Asset Maintenance
 
-- **Replace Hero 3D Screen Mockups:**
-  - Desktop static fallback (`16:10`): replace `public/mockups/screen-laptop.png` (`1920×1200`).
-  - Desktop auto-scroll long website texture: replace `public/mockups/screen-laptop-long.png` (`1920×4800`).
-  - Mobile phone screen (`9:19.5`): replace `public/mockups/screen-phone.png` (`1080×2340`).
-- **Add a Real Project (`Selected work` & `/work`):** Edit `WORK_PROJECTS` in `src/data/work.ts` (`title`, `label: 'BUILD' | 'BRAND' | 'GROW'`, `summary`, `image` (`1920×1200`), `href`, `status: 'live'`). While empty, both Homepage and `/work` display honest "Coming soon" slots. With 4+ live projects, `/work` switches to a filterable 2–3 column grid.
-- **Add Testimonials:** Edit `TESTIMONIALS` in `src/data/testimonials.ts` (`quote`, `name`, `role`, `business`). While empty, `TestimonialsSection` renders nothing.
-- **Add Footer Social Links:** Add `{ label, href }` entries to `socialLinks` inside `src/config/site.ts`. While empty, no social links render.
-
----
-
-## 🛠️ Instructions
-
-I have modified the GSAP Club plugins using trial versions.  
-⚠️ Note: Trial plugins cannot be used for production or hosting.
-
-For official GSAP Club plugins, refer here:  
-https://gsap.com/docs/v3/Installation/
-
----
-
-## ⚙️ Tech Stack
-
-React • TypeScript • GSAP • Three.js • WebGL • HTML • CSS • JavaScript
-
----
-
-## 🎨 Assets Usage
-
-Some 3D assets included in this repository are free to use for learning purposes.
-
-However:
-
-- The original 3D avatar used on my live portfolio is NOT included in this repository
-- That avatar is a custom asset created over ~1 month
-- It is not open source and not available for reuse
-
-Any usage, extraction, or redistribution of that avatar from my live website is strictly prohibited.
-
----
-
-![Protfolio-Preview](https://github.com/user-attachments/assets/3c4557e7-6392-4928-b8a9-7b2476ef4edd)
-
----
-
-## 📄 License
-
-This project is licensed under the Personal Portfolio License (PPL) v1.0.
-
-See the LICENSE file for full details
-
+- **Show / Hide Work in Navigation & Sitemap:** Edit `HIDE_WORK_UNTIL_FIRST_PROJECT` in `src/data/work.ts` (`true` hides Work links, `sitemap.xml` entry, and Homepage Selected Work while `publishedCount === 0`, while keeping `/work` reachable directly with `noindex`; flipping to `false` or adding `status: 'live'` projects exposes Work everywhere on the next build).
+- **Add Real Case Studies:** Edit `WORK_PROJECTS` in `src/data/work.ts` (`title`, `label: 'BUILD' | 'BRAND' | 'GROW'`, `summary`, `image`, `href`, `status: 'live'`). Homepage renders up to 3 live projects; `/work` replaces coming-soon fillers first.
+- **Hero 3D Screen Mockups:**
+  - Desktop static texture (`16:10`): `public/mockups/screen-laptop.png` (`1920×1200`)
+  - Desktop auto-scroll long texture: `public/mockups/screen-laptop-long.png` (`1920×4800`)
+  - Mobile screen (`9:19.5`): `public/mockups/screen-phone.png` (`1080×2340`)
+  - Transparent fast-LCP posters: `public/mockups/hero-poster-desktop.webp` (`1400×1000`) & `public/mockups/hero-poster-mobile.webp` (`900×800`)
+- **Add Testimonials:** Edit `TESTIMONIALS` in `src/data/testimonials.ts` (`TestimonialsSection` renders nothing while empty).
+- **Footer Social Links:** Add `{ label, href }` entries in `src/config/site.ts` (`socialLinks`).

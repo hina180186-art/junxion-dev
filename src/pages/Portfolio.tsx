@@ -9,15 +9,21 @@
 } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Check, Mail, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { useDesktopFinePointer, useReducedMotion } from '../components/MotionPrimitives';
 import { useScrollSteps } from '../hooks/useScrollSteps';
 import { SeoHead } from '../components/SeoHead';
 import { ProjectCard } from '../components/work/ProjectCard';
 import { ProjectVisualSurface } from '../components/work/ProjectVisualSurface';
 import { FinalCtaBand } from '../components/home/FinalCtaBand';
-import { SITE_CONFIG } from '../config/site';
-import { getSlots, type Project, type ProjectLabel, publishedCount, WORK_PROJECTS } from '../data/work';
+import {
+  getSlots,
+  isWorkVisible,
+  type Project,
+  type ProjectLabel,
+  publishedCount,
+  WORK_PROJECTS,
+} from '../data/work';
 
 const WORK_SEO_DESCRIPTION =
   'Explore JUNXION Digital Studio case studies and upcoming builds across custom websites, web applications, brand identity systems, and WhatsApp automation.';
@@ -31,31 +37,30 @@ const FILTER_OPTIONS: Array<{ label: string; value: 'ALL' | ProjectLabel }> = [
   { label: 'Grow', value: 'GROW' },
 ];
 
-const TICKER_ITEMS = [
-  'YOUR PROJECT COULD BE HERE',
-  'BUILD',
-  'BRAND',
-  'GROW',
-];
+const TICKER_ITEMS = ['BUILD', 'BRAND', 'GROW'];
 
 const CASE_STUDY_ANATOMY = [
   {
     num: '01',
+    label: 'BUSINESS GOAL & SCOPE',
     title: 'The brief',
     summary: 'The business goal, target customers, and project scope before design begins.',
   },
   {
     num: '02',
+    label: 'UX & VISUAL DIRECTION',
     title: 'The approach',
     summary: 'Information architecture, visual direction, and key technical decisions.',
   },
   {
     num: '03',
+    label: 'CODE & INTEGRATIONS',
     title: 'The build',
     summary: 'Clean custom development, workflows, and responsive checks across devices.',
   },
   {
     num: '04',
+    label: 'LAUNCH & HANDOVER',
     title: 'The outcome',
     summary: 'What shipped at launch, complete code handover, and documented results.',
   },
@@ -71,7 +76,9 @@ export function Portfolio() {
   const [activeFilter, setActiveFilter] = useState<'ALL' | ProjectLabel>('ALL');
 
   const hasFilterBar = publishedCount >= 4;
-  const allSlots = useMemo(() => getSlots(3), []);
+  const hasViewToggle = publishedCount >= 3;
+  const activeViewMode: ViewMode = hasViewToggle ? viewMode : 'index';
+  const allSlots = useMemo(() => getSlots(2), []);
 
   const visibleProjects = useMemo(() => {
     if (!hasFilterBar || activeFilter === 'ALL') {
@@ -82,9 +89,7 @@ export function Portfolio() {
     );
   }, [hasFilterBar, activeFilter, allSlots]);
 
-  const publishedLabel = `PUBLISHED ${String(publishedCount).padStart(2, '0')}`;
-
-  // Scroll-linked bidirectional progression for "How every case study will read"
+  // Scroll-linked bidirectional progression for "Inside every case study"
   const anatomySectionRef = useRef<HTMLElement>(null);
   const {
     progress: anatomyProgress,
@@ -240,6 +245,7 @@ export function Portfolio() {
         title="Our Work | JUNXION Digital Studio"
         description={WORK_SEO_DESCRIPTION}
         canonicalPath="/work"
+        noIndex={!isWorkVisible}
       />
 
       {/* 1. DARK GALLERY HERO ("Work.") */}
@@ -265,7 +271,6 @@ export function Portfolio() {
           {/* Top Mono Meta Row */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-pureWhite/15 pb-4 font-mono text-xs uppercase tracking-technical text-pureWhite/70">
             <span>INDEX / CASE STUDIES</span>
-            <span>{publishedLabel}</span>
           </div>
 
           {/* Giant Display Wordmark Headline */}
@@ -308,7 +313,7 @@ export function Portfolio() {
                   to="/contact"
                   className="btn-shine-sweep inline-flex min-h-[48px] items-center gap-2 rounded-full bg-electricLime px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-pureWhite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
                 >
-                  <span>Be our next project</span>
+                  <span>Start a project</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
 
@@ -317,7 +322,7 @@ export function Portfolio() {
                   onClick={handleAnatomyScroll}
                   className="inline-flex min-h-[44px] items-center text-sm font-medium text-pureWhite/85 underline decoration-pureWhite/35 underline-offset-4 transition-colors hover:text-electricLime hover:decoration-electricLime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
                 >
-                  How a case study reads
+                  Inside every case study
                 </a>
               </div>
             </div>
@@ -395,121 +400,66 @@ export function Portfolio() {
                 </div>
               )}
 
-              {/* View Mode Toggle: Index | Grid */}
-              <div
-                role="tablist"
-                aria-label="Case study layout"
-                className="inline-flex rounded-full border border-pureWhite/15 bg-softGraphite/70 p-1"
-              >
-                <button
-                  id="work-tab-index"
-                  data-view-tab="index"
-                  type="button"
-                  role="tab"
-                  aria-selected={viewMode === 'index'}
-                  aria-controls="work-view-panel"
-                  tabIndex={viewMode === 'index' ? 0 : -1}
-                  onClick={() => setViewMode('index')}
-                  onKeyDown={handleTabKeyDown}
-                  className={`min-h-[36px] rounded-full px-4 py-1.5 font-mono text-xs uppercase tracking-technical transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime ${
-                    viewMode === 'index'
-                      ? 'bg-electricLime font-semibold text-ink'
-                      : 'text-pureWhite/75 hover:text-pureWhite'
-                  }`}
+              {/* View Mode Toggle: Index | Grid (shown only with 3 or more live projects) */}
+              {hasViewToggle && (
+                <div
+                  role="tablist"
+                  aria-label="Case study layout"
+                  className="inline-flex rounded-full border border-pureWhite/15 bg-softGraphite/70 p-1"
                 >
-                  Index
-                </button>
-                <button
-                  id="work-tab-grid"
-                  data-view-tab="grid"
-                  type="button"
-                  role="tab"
-                  aria-selected={viewMode === 'grid'}
-                  aria-controls="work-view-panel"
-                  tabIndex={viewMode === 'grid' ? 0 : -1}
-                  onClick={() => setViewMode('grid')}
-                  onKeyDown={handleTabKeyDown}
-                  className={`min-h-[36px] rounded-full px-4 py-1.5 font-mono text-xs uppercase tracking-technical transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime ${
-                    viewMode === 'grid'
-                      ? 'bg-electricLime font-semibold text-ink'
-                      : 'text-pureWhite/75 hover:text-pureWhite'
-                  }`}
-                >
-                  Grid
-                </button>
-              </div>
+                  <button
+                    id="work-tab-index"
+                    data-view-tab="index"
+                    type="button"
+                    role="tab"
+                    aria-selected={viewMode === 'index'}
+                    aria-controls="work-view-panel"
+                    tabIndex={viewMode === 'index' ? 0 : -1}
+                    onClick={() => setViewMode('index')}
+                    onKeyDown={handleTabKeyDown}
+                    className={`min-h-[36px] rounded-full px-4 py-1.5 font-mono text-xs uppercase tracking-technical transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime ${
+                      viewMode === 'index'
+                        ? 'bg-electricLime font-semibold text-ink'
+                        : 'text-pureWhite/75 hover:text-pureWhite'
+                    }`}
+                  >
+                    Index
+                  </button>
+                  <button
+                    id="work-tab-grid"
+                    data-view-tab="grid"
+                    type="button"
+                    role="tab"
+                    aria-selected={viewMode === 'grid'}
+                    aria-controls="work-view-panel"
+                    tabIndex={viewMode === 'grid' ? 0 : -1}
+                    onClick={() => setViewMode('grid')}
+                    onKeyDown={handleTabKeyDown}
+                    className={`min-h-[36px] rounded-full px-4 py-1.5 font-mono text-xs uppercase tracking-technical transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime ${
+                      viewMode === 'grid'
+                        ? 'bg-electricLime font-semibold text-ink'
+                        : 'text-pureWhite/75 hover:text-pureWhite'
+                    }`}
+                  >
+                    Grid
+                  </button>
+                </div>
+              )}
             </div>
           </div>
 
-          {/* Intentional Pre-Launch Panel while no live case studies are published */}
-          {publishedCount === 0 && (
-            <div
-              data-work-empty-panel="true"
-              className="mb-10 flex flex-col justify-between gap-6 rounded-card-lg border border-pureWhite/15 bg-softGraphite/75 p-6 sm:p-8 lg:flex-row lg:items-center"
-            >
-              <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-technical text-electricLime">
-                  <span
-                    aria-hidden="true"
-                    className={`h-2 w-2 rounded-full bg-electricLime ${
-                      reducedMotion ? '' : 'animate-pulse'
-                    }`}
-                  />
-                  <span>In preparation</span>
-                </div>
-
-                <h3 className="mt-2.5 font-display text-xl font-bold tracking-editorial text-pureWhite sm:text-2xl">
-                  Verified client case studies are being prepared for publication.
-                </h3>
-
-                <p className="mt-2 text-sm leading-relaxed text-pureWhite/75 sm:text-[15px]">
-                  Every project is shipped directly with the senior studio. Message us for private
-                  live links or write a brief to scope your build.
-                </p>
-
-                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-pureWhite/75">
-                  <span>{SITE_CONFIG.whatsappDisplay}</span>
-                  <span aria-hidden="true" className="text-pureWhite/35">
-                    ·
-                  </span>
-                  <a
-                    href={`mailto:${SITE_CONFIG.email}`}
-                    className="inline-flex items-center gap-1.5 underline decoration-pureWhite/35 underline-offset-4 transition-colors hover:text-electricLime hover:decoration-electricLime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
-                  >
-                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{SITE_CONFIG.email}</span>
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <Link
-                  to="/contact"
-                  className="btn-shine-sweep inline-flex min-h-[48px] items-center gap-2 rounded-full bg-electricLime px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-pureWhite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
-                >
-                  <span>Start a Project</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-
-                <a
-                  href={SITE_CONFIG.whatsappDirectUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-pureWhite/25 bg-ink/80 px-5 py-3 text-sm font-semibold text-pureWhite transition-colors hover:border-electricLime hover:text-electricLime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
-                >
-                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Request Live Demos on WhatsApp</span>
-                </a>
-              </div>
-            </div>
-          )}
-
           <div
             id="work-view-panel"
-            role="tabpanel"
-            aria-labelledby={viewMode === 'index' ? 'work-tab-index' : 'work-tab-grid'}
+            role={hasViewToggle ? 'tabpanel' : undefined}
+            aria-labelledby={
+              hasViewToggle
+                ? activeViewMode === 'index'
+                  ? 'work-tab-index'
+                  : 'work-tab-grid'
+                : undefined
+            }
           >
-            {viewMode === 'index' ? (
+            {activeViewMode === 'index' ? (
               <div
                 ref={listRef}
                 onMouseMove={handleListMouseMove}
@@ -731,7 +681,7 @@ export function Portfolio() {
         </div>
       </section>
 
-      {/* 3. ANATOMY STRIP ("How every case study will read") — Pure White with Rounded Top Corners */}
+      {/* 3. ANATOMY STRIP ("Inside every case study") — Pure White with Rounded Top Corners */}
       <div className="bg-ink">
         <section
           ref={anatomySectionRef}
@@ -752,7 +702,7 @@ export function Portfolio() {
                 id="how-a-case-study-reads-heading"
                 className="font-section-h2 mt-3 font-bold text-ink"
               >
-                How every case study will read
+                Inside every case study
               </h2>
             </div>
 
@@ -834,7 +784,7 @@ export function Portfolio() {
                             isFilled ? 'text-ink' : 'text-ink/60'
                           }`}
                         >
-                          {step.num} · {step.title}
+                          {step.num} · {step.label}
                         </span>
 
                         <h3
@@ -867,8 +817,8 @@ export function Portfolio() {
         eyebrow="Work together"
         heading={
           <>
-            Be the project we feature{' '}
-            <span className="font-serif font-normal italic">next.</span>
+            Let&apos;s scope your{' '}
+            <span className="font-serif font-normal italic">build.</span>
           </>
         }
         copy="Send a brief here or message directly on WhatsApp. Expect a clear reply and written fixed quote within 24 hours."

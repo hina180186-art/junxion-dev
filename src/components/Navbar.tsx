@@ -6,9 +6,10 @@ import { BrandLogo } from './BrandLogo';
 import { JUNXION_EASE, useDesktopFinePointer, useReducedMotion } from './MotionPrimitives';
 import { getWhatsappUrl, SITE_CONFIG } from '../config/site';
 import { trackEvent } from '../lib/analytics';
+import { isWorkVisible } from '../data/work';
 
 const NAV_LINKS = [
-  { label: 'Work', path: '/work', aliases: ['/work'] },
+  ...(isWorkVisible ? [{ label: 'Work', path: '/work', aliases: ['/work'] }] : []),
   { label: 'Services', path: '/services', aliases: ['/services'] },
   { label: 'Studio', path: '/studio', aliases: ['/studio', '/about'] },
   { label: 'Contact', path: '/contact', aliases: ['/contact'] },

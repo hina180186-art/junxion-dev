@@ -1,7 +1,8 @@
-import { type CSSProperties, type MouseEvent as ReactMouseEvent, useRef } from 'react';
+import { type CSSProperties, type MouseEvent as ReactMouseEvent, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Bot, Check } from 'lucide-react';
 import { Reveal, useDesktopFinePointer, useReducedMotion } from '../MotionPrimitives';
+import { HairlineFigure } from '../ui/HairlineFigure';
 
 interface PillarSpec {
   id: 'build' | 'brand' | 'grow';
@@ -53,138 +54,6 @@ const INDUSTRY_CHIPS = [
   'Startups',
 ];
 
-function PillarAbstractVisual({
-  kind,
-  reducedMotion,
-}: {
-  kind: 'build' | 'brand' | 'grow';
-  reducedMotion: boolean;
-}) {
-  if (kind === 'build') {
-    return (
-      <div
-        aria-hidden="true"
-        className="rounded-control border border-pureWhite/15 bg-ink p-3"
-      >
-        <div className="flex items-center gap-1.5 border-b border-pureWhite/10 pb-2">
-          <span className="h-1.5 w-1.5 rounded-full bg-electricLime" />
-          <span className="h-1.5 w-1.5 rounded-full bg-pureWhite/30 transition-colors duration-300 group-hover:bg-electricLime/70 group-focus-visible:bg-electricLime/70" />
-          <span className="h-1.5 w-1.5 rounded-full bg-pureWhite/30 transition-colors duration-300 delay-100 group-hover:bg-electricLime/50 group-focus-visible:bg-electricLime/50" />
-        </div>
-        <div className="mt-2.5 grid grid-cols-12 gap-2">
-          <span
-            className={`col-span-7 h-7 rounded bg-pureWhite/10 transition-colors duration-300 ${
-              reducedMotion
-                ? ''
-                : 'group-hover:bg-pureWhite/25 group-focus-visible:bg-pureWhite/25'
-            }`}
-          />
-          <span
-            className={`col-span-5 h-7 rounded bg-electricLime/75 transition-all duration-300 delay-75 ${
-              reducedMotion
-                ? ''
-                : 'group-hover:bg-electricLime group-hover:shadow-limeGlow group-focus-visible:bg-electricLime'
-            }`}
-          />
-        </div>
-      </div>
-    );
-  }
-
-  if (kind === 'brand') {
-    return (
-      <div
-        aria-hidden="true"
-        className="flex items-center justify-between gap-3 rounded-control border border-pureWhite/15 bg-ink p-3"
-      >
-        <div className="flex items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-electricLime/70 bg-softGraphite">
-            <span
-              className={`h-3.5 w-3.5 rotate-45 rounded-sm bg-electricLime transition-transform duration-500 ${
-                reducedMotion
-                  ? ''
-                  : 'group-hover:rotate-[135deg] group-focus-visible:rotate-[135deg]'
-              }`}
-            />
-          </span>
-          <span className="h-2.5 w-12 rounded-full bg-pureWhite/25" />
-        </div>
-        <div className="flex items-center gap-1.5">
-          <span
-            className={`h-6 w-6 rounded bg-warmCanvas transition-transform duration-300 ${
-              reducedMotion
-                ? ''
-                : 'group-hover:-translate-y-0.5 group-focus-visible:-translate-y-0.5'
-            }`}
-          />
-          <span
-            className={`h-6 w-6 rounded bg-electricLime transition-transform duration-300 delay-75 ${
-              reducedMotion
-                ? ''
-                : 'group-hover:translate-y-0.5 group-focus-visible:translate-y-0.5'
-            }`}
-          />
-          <span
-            className={`h-6 w-6 rounded border border-pureWhite/25 bg-ink transition-transform duration-300 delay-150 ${
-              reducedMotion
-                ? ''
-                : 'group-hover:-translate-y-0.5 group-focus-visible:-translate-y-0.5'
-            }`}
-          />
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div
-      aria-hidden="true"
-      className="flex h-[58px] items-end justify-between gap-2 rounded-control border border-pureWhite/15 bg-ink px-4 pb-2.5 pt-3"
-    >
-      <div className="flex flex-1 items-end gap-2">
-        <span
-          className={`h-3 w-full origin-bottom rounded-t bg-pureWhite/20 transition-transform duration-300 ${
-            reducedMotion ? '' : 'group-hover:scale-y-125 group-focus-visible:scale-y-125'
-          }`}
-        />
-        <span
-          className={`h-5 w-full origin-bottom rounded-t bg-pureWhite/30 transition-transform duration-300 delay-75 ${
-            reducedMotion ? '' : 'group-hover:scale-y-110 group-focus-visible:scale-y-110'
-          }`}
-        />
-        <span
-          className={`h-7 w-full origin-bottom rounded-t bg-electricLime/65 transition-transform duration-300 delay-100 ${
-            reducedMotion ? '' : 'group-hover:scale-y-115 group-focus-visible:scale-y-115'
-          }`}
-        />
-        <span
-          className={`h-9 w-full origin-bottom rounded-t bg-electricLime transition-transform duration-300 delay-150 ${
-            reducedMotion ? '' : 'group-hover:scale-y-105 group-focus-visible:scale-y-105'
-          }`}
-        />
-      </div>
-      <svg
-        viewBox="0 0 36 22"
-        className="h-6 w-9 shrink-0 text-electricLime"
-        fill="none"
-      >
-        <path
-          d="M2 19L13 11L21 14L34 3M34 3H25M34 3V11"
-          stroke="currentColor"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className={
-            reducedMotion
-              ? ''
-              : 'transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5'
-          }
-        />
-      </svg>
-    </div>
-  );
-}
-
 function InteractivePillarCard({
   pillar,
   finePointer,
@@ -195,6 +64,7 @@ function InteractivePillarCard({
   reducedMotion: boolean;
 }) {
   const cardRef = useRef<HTMLAnchorElement>(null);
+  const [cardHovered, setCardHovered] = useState(false);
 
   const handleMouseMove = (e: ReactMouseEvent<HTMLAnchorElement>) => {
     if (!finePointer || !cardRef.current) return;
@@ -208,7 +78,7 @@ function InteractivePillarCard({
   const spotlightStyle = finePointer
     ? ({
         backgroundImage:
-          'radial-gradient(280px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(215, 243, 106, 0.14), transparent 72%)',
+          'radial-gradient(280px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255, 255, 255, 0.06), transparent 72%)',
       } as CSSProperties)
     : undefined;
 
@@ -217,18 +87,30 @@ function InteractivePillarCard({
       ref={cardRef}
       to={pillar.href}
       onMouseMove={handleMouseMove}
-      className="group relative flex h-full flex-col justify-between overflow-hidden rounded-card-lg border border-pureWhite/15 bg-softGraphite/60 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-electricLime hover:shadow-limeGlow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime focus-visible:ring-offset-2 focus-visible:ring-offset-ink sm:p-7"
+      onMouseEnter={() => setCardHovered(true)}
+      onMouseLeave={() => setCardHovered(false)}
+      onFocus={() => setCardHovered(true)}
+      onBlur={() => setCardHovered(false)}
+      className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-card-lg border border-pureWhite/15 bg-softGraphite/60 p-6 transition-[border-color,background-color,transform] duration-200 hover:border-electricLime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime focus-visible:ring-offset-2 focus-visible:ring-offset-ink ${
+        reducedMotion ? '' : 'hover:-translate-y-0.5'
+      }`}
     >
       {finePointer && (
         <span
           aria-hidden="true"
           style={spotlightStyle}
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
         />
       )}
 
       <div className="relative z-10">
-        <PillarAbstractVisual kind={pillar.id} reducedMotion={reducedMotion} />
+        <HairlineFigure
+          kind={pillar.id}
+          compact
+          externalActive={cardHovered ? (pillar.id === 'grow' ? 3 : 2) : 0}
+          restLabel={pillar.tag.toLowerCase()}
+          ariaLabel={`${pillar.tag} isometric architectural illustration`}
+        />
 
         <div className="mt-5 flex items-center justify-between">
           <span className="font-mono text-xs font-semibold uppercase tracking-technical text-electricLime">
@@ -251,9 +133,9 @@ function InteractivePillarCard({
             >
               <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-electricLime text-ink">
                 {item.includes('WhatsApp') ? (
-                  <Bot className="h-2.5 w-2.5" strokeWidth={2.5} aria-hidden="true" />
+                  <Bot className="h-2.5 w-2.5" strokeWidth={2.2} aria-hidden="true" />
                 ) : (
-                  <Check className="h-2.5 w-2.5" strokeWidth={2.75} aria-hidden="true" />
+                  <Check className="h-2.5 w-2.5" strokeWidth={2.4} aria-hidden="true" />
                 )}
               </span>
               <span>{item}</span>
@@ -266,6 +148,7 @@ function InteractivePillarCard({
         <span>Explore {pillar.tag} scope</span>
         <ArrowUpRight
           className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          strokeWidth={1.6}
           aria-hidden="true"
         />
       </div>
@@ -313,14 +196,15 @@ export function ServicesPillarBand() {
                 <span>View Full Services</span>
                 <ArrowUpRight
                   className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  strokeWidth={1.6}
                   aria-hidden="true"
                 />
               </Link>
             </Reveal>
           </div>
 
-          {/* 3 Interactive Spotlight Pillar Cards */}
-          <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-6">
+          {/* 3 Interactive Hairline + Spotlight Pillar Cards */}
+          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
             {SERVICE_PILLARS.map((pillar, idx) => (
               <Reveal key={pillar.id} delay={idx * 0.05}>
                 <InteractivePillarCard

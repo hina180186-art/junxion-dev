@@ -3,11 +3,11 @@ import { useIsDesktop, useReducedMotion, useSaveData } from '../MotionPrimitives
 
 const LazyHeroDeviceShowcase3D = lazy(() => import('./HeroDeviceShowcase3D'));
 
-function StaticDeviceFallback() {
+function StaticCardPlaceholder() {
   return (
     <div
       aria-hidden="true"
-      className="relative flex h-[400px] w-full items-center justify-center sm:h-[440px] lg:h-[600px]"
+      className="relative flex h-[390px] w-full items-center justify-center sm:h-[430px] lg:h-[600px]"
     >
       <div className="relative w-full max-w-[460px] rounded-card-lg border border-borderNeutral bg-ink p-4 shadow-floating sm:p-5">
         <div className="flex items-center justify-between border-b border-softGraphite pb-3">
@@ -48,12 +48,39 @@ function StaticDeviceFallback() {
   );
 }
 
+function HeroPosterFallback({ isDesktop }: { isDesktop: boolean }) {
+  const [posterFailed, setPosterFailed] = useState(false);
+
+  if (posterFailed) {
+    return <StaticCardPlaceholder />;
+  }
+
+  return (
+    <div
+      aria-hidden="true"
+      className="relative flex h-[390px] w-full items-center justify-center sm:h-[430px] lg:h-[600px]"
+    >
+      <img
+        src={isDesktop ? '/mockups/hero-poster-desktop.webp' : '/mockups/hero-poster-mobile.webp'}
+        alt=""
+        width={isDesktop ? 1400 : 900}
+        height={isDesktop ? 1000 : 800}
+        loading="eager"
+        decoding="sync"
+        fetchPriority="high"
+        onError={() => setPosterFailed(true)}
+        className="h-full w-full select-none object-contain pointer-events-none"
+      />
+    </div>
+  );
+}
+
 interface WebGLErrorBoundaryState {
   hasError: boolean;
 }
 
 class WebGLErrorBoundary extends Component<
-  { children: ReactNode; fallback: ReactNode },
+  { children: ReactNode; fallback: ReactNode; onError?: () => void },
   WebGLErrorBoundaryState
 > {
   state: WebGLErrorBoundaryState = { hasError: false };
@@ -63,7 +90,7 @@ class WebGLErrorBoundary extends Component<
   }
 
   componentDidCatch(_error: Error, _info: ErrorInfo) {
-    // Gracefully keep static preview if WebGL fails
+    this.props.onError?.();
   }
 
   render() {
@@ -79,10 +106,12 @@ export function HeroShowcaseLazy() {
   const reducedMotion = useReducedMotion();
   const saveData = useSaveData();
   const [mount3D, setMount3D] = useState(false);
+  const [canvasReady, setCanvasReady] = useState(false);
+  const [webglFailed, setWebglFailed] = useState(false);
 
-  const handleMoveOrIntent = () => setMount3D(true);
+  const handleIntentMount = () => setMount3D(true);
 
-  // Defer 3D chunk hydration until after first paint + idle (or first interaction) so H1 stays the LCP element
+  // Defer 3D chunk until after first paint + idle (or interaction) so H1 stays the fast LCP element
   useEffect(() => {
     if (saveData || typeof window === 'undefined') return;
 
@@ -102,26 +131,32 @@ export function HeroShowcaseLazy() {
 
     const cleanupListeners = () => {
       window.removeEventListener('pointerdown', onIntent);
+      window.removeEventListener('touchstart', onIntent);
       window.removeEventListener('scroll', onIntent);
       window.removeEventListener('keydown', onIntent);
     };
 
     window.addEventListener('pointerdown', onIntent, { passive: true, once: true });
+    window.addEventListener('touchstart', onIntent, { passive: true, once: true });
     window.addEventListener('scroll', onIntent, { passive: true, once: true });
     window.addEventListener('keydown', onIntent, { passive: true, once: true });
 
     const scheduleIdle = () => {
       if (cancelled) return;
+      if (!isDesktop) {
+        // Mobile/tablet: prioritize fast poster LCP & zero main-thread TBT on initial load;
+        // hydrates immediately on any touch/scroll/key interaction or after idle settles.
+        timerId = window.setTimeout(triggerMount, 8500);
+        return;
+      }
       const w = window as Window & {
         requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
         cancelIdleCallback?: (id: number) => void;
       };
       if (w.requestIdleCallback) {
-        idleId = w.requestIdleCallback(triggerMount, {
-          timeout: isDesktop ? 1400 : 4800,
-        });
+        idleId = w.requestIdleCallback(triggerMount, { timeout: 900 });
       } else {
-        timerId = window.setTimeout(triggerMount, isDesktop ? 1100 : 4200);
+        timerId = window.setTimeout(triggerMount, 800);
       }
     };
 
@@ -139,23 +174,39 @@ export function HeroShowcaseLazy() {
     };
   }, [isDesktop, saveData]);
 
-  const fallback = <StaticDeviceFallback />;
-
-  if (!mount3D) {
-    return (
-      <div onMouseEnter={handleMoveOrIntent} className="relative w-full">
-        {fallback}
-      </div>
-    );
-  }
+  const fallback = <HeroPosterFallback isDesktop={isDesktop} />;
 
   return (
-    <div className="relative w-full">
-      <WebGLErrorBoundary fallback={fallback}>
-        <Suspense fallback={fallback}>
-          <LazyHeroDeviceShowcase3D isMobile={!isDesktop} reducedMotion={reducedMotion} />
-        </Suspense>
-      </WebGLErrorBoundary>
+    <div
+      onMouseEnter={handleIntentMount}
+      className="relative h-[390px] w-full sm:h-[430px] lg:h-[600px]"
+    >
+      {/* Poster stays smoothly opaque until the live 3D canvas renders frame 1 (zero blank flash, CLS 0) */}
+      <div
+        className={`pointer-events-none absolute inset-0 z-10 transition-opacity duration-300 ${
+          canvasReady && !webglFailed ? 'opacity-0' : 'opacity-100'
+        }`}
+      >
+        {fallback}
+      </div>
+
+      {mount3D && !webglFailed && (
+        <div
+          className={`relative z-20 h-full w-full transition-opacity duration-300 ${
+            canvasReady ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          <WebGLErrorBoundary fallback={null} onError={() => setWebglFailed(true)}>
+            <Suspense fallback={null}>
+              <LazyHeroDeviceShowcase3D
+                isMobile={!isDesktop}
+                reducedMotion={reducedMotion}
+                onReady={() => setCanvasReady(true)}
+              />
+            </Suspense>
+          </WebGLErrorBoundary>
+        </div>
+      )}
     </div>
   );
 }
