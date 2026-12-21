@@ -59,6 +59,29 @@ const STUDIO_NOT_FIT = [
 
 const STACK_PILLS = ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'WhatsApp Flows'];
 
+const WORKING_AGREEMENTS = [
+  {
+    num: '01',
+    title: 'Written scope before work starts',
+    desc: 'Pages, features, deliverables, and timeline confirmed in writing upfront.',
+  },
+  {
+    num: '02',
+    title: 'Progress shared at agreed checkpoints',
+    desc: 'Live preview links shared at key stages so feedback happens early.',
+  },
+  {
+    num: '03',
+    title: 'A reply within 24 hours',
+    desc: 'Clear answers on email or WhatsApp throughout your project.',
+  },
+  {
+    num: '04',
+    title: 'You own the code and accounts at handover',
+    desc: 'Full source code, domains, and hosting logins belong to you at launch.',
+  },
+] as const;
+
 export function Studio() {
   return (
     <div className="bg-warmCanvas text-ink">
@@ -336,8 +359,53 @@ export function Studio() {
         </div>
       </section>
 
-      {/* COMPACT DARK FINAL CTA (Warm Canvas) */}
-      <section className="py-16 md:py-24 bg-warmCanvas">
+      {/* WORKING AGREEMENTS (Warm Canvas) */}
+      <section className="py-16 md:py-24 bg-warmCanvas border-b border-borderNeutral">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="max-w-2xl mb-12">
+            <div className="flex items-center gap-2.5 mb-3">
+              <span className="h-0.5 w-4 bg-electricLime" aria-hidden="true" />
+              <span className="font-mono text-xs uppercase tracking-technical text-softGraphite font-medium">
+                WORKING AGREEMENTS
+              </span>
+            </div>
+            <SplitHeadline as="h2" className="font-section-h2 text-ink">
+              What you can hold us{' '}
+              <span className="font-serif italic font-normal text-ink underline decoration-electricLime decoration-4 underline-offset-4 lg:whitespace-nowrap">
+                to in writing.
+              </span>
+            </SplitHeadline>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {WORKING_AGREEMENTS.map((item, idx) => (
+              <FadeUp key={item.num} delay={idx * 0.04}>
+                <div className="h-full rounded-card bg-pureWhite border border-borderNeutral p-6 space-y-3">
+                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-ink bg-electricLime font-mono text-xs font-bold text-ink">
+                    {item.num}
+                  </span>
+                  <h3 className="font-display text-base sm:text-lg font-bold text-ink leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-softGraphite leading-relaxed">{item.desc}</p>
+                </div>
+              </FadeUp>
+            ))}
+          </div>
+
+          <div className="mt-6 rounded-card bg-pureWhite border border-borderNeutral px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+            <span className="font-mono text-xs uppercase tracking-technical text-ink font-semibold shrink-0">
+              WHAT WE DO NOT DO
+            </span>
+            <p className="text-sm text-softGraphite">
+              No off-the-shelf template swaps · No surprise charges · No agency-held client logins · No ad account management
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* COMPACT DARK FINAL CTA (Pure White) */}
+      <section className="py-16 md:py-24 bg-pureWhite">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="rounded-card-lg border border-ink bg-ink px-7 py-10 text-pureWhite shadow-floating md:px-12 md:py-12">
             <div className="lg:flex lg:items-center lg:justify-between lg:gap-10">

@@ -38,8 +38,8 @@ const PAIRED_COMPARISON: ComparisonPair[] = [
   {
     num: '05',
     otherOption: 'Agency keeps your files & logins',
-    junxionTitle: 'You Own 100% of Everything',
-    proofNote: 'Full source code, design files, domain, and hosting accounts handed over.',
+    junxionTitle: 'Accounts Registered in Your Name',
+    proofNote: 'Domains, hosting accounts, and project assets stay registered to your business.',
   },
 ];
 
@@ -47,7 +47,7 @@ function StudioStandardsButton() {
   return (
     <Link
       to="/studio"
-      className="group inline-flex min-h-[48px] items-center gap-2 rounded-full border border-ink bg-ink px-6 py-3 text-sm font-semibold text-pureWhite transition-colors hover:bg-electricLime hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+      className="group inline-flex min-h-[48px] items-center gap-2 rounded-full border border-ink bg-ink px-6 py-3 text-sm font-semibold text-pureWhite transition-colors hover:bg-electricLime hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-pureWhite"
     >
       <span>See Studio Standards</span>
       <ArrowUpRight

@@ -19,32 +19,32 @@ interface IncludedItem {
 const INCLUDED_ITEMS: IncludedItem[] = [
   {
     title: 'Responsive build',
-    description: 'Verified on mobile, tablet, and desktop viewports before launch.',
+    description: 'Tested across mobile, tablet, and desktop viewports before launch.',
     icon: Smartphone,
   },
   {
     title: 'Search-ready foundations',
-    description: 'Clean HTML structure and metadata prepared for search engines.',
+    description: 'Semantic HTML, metadata, and structured sitemap setup ready to index.',
     icon: Search,
   },
   {
     title: 'Domain & hosting setup',
-    description: 'Deployment coordinated cleanly with your domain and hosting accounts.',
+    description: 'Production deployment connected cleanly to your domain and DNS.',
     icon: Globe,
   },
   {
-    title: 'WhatsApp & enquiry flows',
-    description: 'Direct WhatsApp routing and lead capture connected where needed.',
+    title: 'Enquiry & WhatsApp routing',
+    description: 'Validated contact forms and click-to-chat flows connected cleanly.',
     icon: MessageCircle,
   },
   {
-    title: 'Full source handover',
-    description: 'Clean production code, project files, and onboarding notes delivered.',
+    title: 'Source & asset package',
+    description: 'Structured repository, build configuration, and handover notes delivered.',
     icon: FolderCode,
   },
   {
-    title: 'Checkpoint previews',
-    description: 'Live progress shared at agreed milestones so you review early.',
+    title: 'Staging checkpoints',
+    description: 'Live preview links shared at agreed stages before going live.',
     icon: Eye,
   },
 ];

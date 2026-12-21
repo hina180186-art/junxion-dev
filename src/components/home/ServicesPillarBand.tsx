@@ -180,7 +180,7 @@ export function ServicesPillarBand() {
                 </div>
                 <h2
                   id="services-band-heading"
-                  className="mt-3 font-display text-3xl font-bold leading-tight tracking-editorial text-pureWhite sm:text-4xl lg:text-5xl"
+                  className="font-section-h2 mt-3 font-bold text-pureWhite"
                 >
                   Everything needed to launch cleanly and{' '}
                   <span className="font-serif font-normal italic text-electricLime">grow.</span>

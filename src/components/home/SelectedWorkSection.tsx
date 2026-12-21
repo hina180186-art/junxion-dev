@@ -10,11 +10,11 @@ import { getLiveProjects, isWorkVisible } from '../../data/work';
  * Never displays coming-soon filler cards on the Homepage.
  */
 export function SelectedWorkSection() {
-  if (!isWorkVisible) {
+  const liveProjects = getLiveProjects(3);
+
+  if (!isWorkVisible || liveProjects.length === 0) {
     return null;
   }
-
-  const liveProjects = getLiveProjects(3);
 
   return (
     <section

@@ -47,6 +47,33 @@ const TIMELINE_OPTIONS = [
   'Flexible',
 ] as const;
 
+const WHATSAPP_TOPICS = [
+  { id: 'website', label: 'Website', prefill: 'a Website project' },
+  { id: 'ecommerce', label: 'E-commerce store', prefill: 'an E-commerce store' },
+  { id: 'branding', label: 'Branding', prefill: 'Branding & visual identity' },
+  { id: 'ads_seo', label: 'Ads and SEO', prefill: 'Ads creative and SEO' },
+  { id: 'automation', label: 'Automation', prefill: 'WhatsApp & workflow automation' },
+  { id: 'not_sure', label: 'Not sure yet', prefill: 'a project (not sure on scope yet)' },
+] as const;
+
+const POST_BRIEF_STEPS = [
+  {
+    num: '01',
+    title: 'Reply within 24 hours',
+    desc: 'We review what you shared and reply within 24 hours on email or WhatsApp.',
+  },
+  {
+    num: '02',
+    title: 'Confirm the scope',
+    desc: 'A short chat or call to clarify your pages, features, and target timeline.',
+  },
+  {
+    num: '03',
+    title: 'Written fixed quote',
+    desc: 'You receive a clear written scope, timeline, and fixed quote before work starts.',
+  },
+] as const;
+
 const contactSchema = z.object({
   services: z.array(z.string()).min(1, 'Select at least one service option.'),
   budget: z.string().min(1, 'Select an estimated budget range.'),
@@ -345,16 +372,49 @@ export function Contact() {
                 </p>
 
                 {directWhatsappHref && (
-                  <a
-                    href={directWhatsappHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() => trackEvent('cta_whatsapp', { location: 'contact_sidebar' })}
-                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-electricLime hover:bg-pureWhite text-ink text-base font-semibold transition-colors"
-                  >
-                    <MessageCircle className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-                    <span>Message on WhatsApp ↗</span>
-                  </a>
+                  <>
+                    <a
+                      href={directWhatsappHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => trackEvent('cta_whatsapp', { location: 'contact_sidebar' })}
+                      className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-full bg-electricLime hover:bg-pureWhite text-ink text-base font-semibold transition-colors"
+                    >
+                      <MessageCircle className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                      <span>Message on WhatsApp ↗</span>
+                    </a>
+
+                    <div className="mt-5">
+                      <p className="font-mono text-xs uppercase tracking-technical text-mutedStone mb-2.5">
+                        Quick-start by topic
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {WHATSAPP_TOPICS.map((topic) => {
+                          const topicHref = getWhatsappUrl(
+                            `Hi Mohid, I'd like to discuss ${topic.prefill} with JUNXION.`,
+                          );
+                          if (!topicHref) return null;
+                          return (
+                            <a
+                              key={topic.id}
+                              href={topicHref}
+                              target="_blank"
+                              rel="noreferrer"
+                              onClick={() =>
+                                trackEvent('cta_whatsapp', {
+                                  location: 'contact_whatsapp_chip',
+                                  topic: topic.id,
+                                })
+                              }
+                              className="inline-flex items-center px-3.5 py-2 min-h-[44px] rounded-full border border-pureWhite/20 bg-softGraphite text-pureWhite hover:border-electricLime hover:text-electricLime text-xs font-medium transition-colors"
+                            >
+                              {topic.label}
+                            </a>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </>
                 )}
               </div>
 
@@ -842,6 +902,41 @@ export function Contact() {
                 .
               </p>
             </form>
+          </div>
+        </div>
+      </section>
+
+      {/* WHAT HAPPENS AFTER YOU SEND YOUR BRIEF (Pure White) */}
+      <section className="py-14 sm:py-20 bg-pureWhite border-t border-borderNeutral">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="max-w-2xl mb-10">
+            <div className="flex items-center gap-2.5 mb-3">
+              <span className="h-0.5 w-4 bg-electricLime" aria-hidden="true" />
+              <span className="font-mono text-xs uppercase tracking-technical text-softGraphite font-medium">
+                AFTER YOU SEND
+              </span>
+            </div>
+            <h2 className="font-section-h2 text-ink">
+              What happens after you send{' '}
+              <span className="font-serif italic font-normal text-ink underline decoration-electricLime decoration-4 underline-offset-4 lg:whitespace-nowrap">
+                your brief.
+              </span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {POST_BRIEF_STEPS.map((step) => (
+              <div
+                key={step.num}
+                className="rounded-card bg-warmCanvas/50 border border-borderNeutral p-6 space-y-2.5"
+              >
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-ink bg-electricLime font-mono text-xs font-bold text-ink">
+                  {step.num}
+                </span>
+                <h3 className="font-display text-lg font-bold text-ink">{step.title}</h3>
+                <p className="text-sm text-softGraphite leading-relaxed">{step.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -1,7 +1,14 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useReducedMotion } from '../MotionPrimitives';
 
-export type HairlineKind = 'build' | 'brand' | 'grow' | 'pillars' | 'conduit' | 'routing';
+export type HairlineKind =
+  | 'build'
+  | 'brand'
+  | 'grow'
+  | 'pillars'
+  | 'conduit'
+  | 'routing'
+  | 'quoting';
 
 export interface HairlineFigureProps {
   kind: HairlineKind;
@@ -514,6 +521,71 @@ function getFigureSpec(kind: HairlineKind): FigureSceneSpec {
         return {
           guides: [ptsToPath(guideAxis, false)],
           solids: [{ geom: rail, isActive: false }, ...stageSolids],
+        };
+      },
+    };
+  }
+
+  if (kind === 'quoting') {
+    const cx = 202;
+    const cy = 192;
+    const scale = 1.05;
+    const folios = [
+      { ox: -54, oy: -28, z0: 2, z1: 11, label: '01 scope' },
+      { ox: -18, oy: -10, z0: 12, z1: 21, label: '02 timeline' },
+      { ox: 18, oy: 8, z0: 22, z1: 31, label: '03 price' },
+      { ox: 54, oy: 26, z0: 32, z1: 41, label: '04 handover' },
+    ];
+    return {
+      cx,
+      cy,
+      scale,
+      items: folios.map((f, i) => ({
+        id: `quote-${i}`,
+        label: f.label,
+        restHit: projectIso(f.ox, f.oy, f.z1, cx, cy, scale),
+      })),
+      compute: (blends, pxNorm, pyNorm, activeIdx) => {
+        const tray = buildSolidPaths(
+          { x0: -92, y0: -64, x1: 92, y1: 64, z0: -10, z1: 0, r: 10, bevel: 2.5 },
+          cx,
+          cy,
+          scale
+        );
+        const guideRing = [
+          projectIso(-98, -70, -10, cx, cy, scale),
+          projectIso(98, -70, -10, cx, cy, scale),
+          projectIso(98, 70, -10, cx, cy, scale),
+          projectIso(-98, 70, -10, cx, cy, scale),
+        ];
+        const folioSolids = folios.map((f, i) => {
+          const b = blends[i] ?? 0;
+          const lift = b * 14;
+          const ox = f.ox + pxNorm * (2 + i * 0.7);
+          const oy = f.oy + pyNorm * (2 + i * 0.7);
+          return {
+            geom: buildSolidPaths(
+              {
+                x0: ox - 28,
+                y0: oy - 36,
+                x1: ox + 28,
+                y1: oy + 36,
+                z0: f.z0 + lift,
+                z1: f.z1 + lift,
+                r: 7,
+                bevel: 2,
+                notchCorner: true,
+              },
+              cx,
+              cy,
+              scale
+            ),
+            isActive: i === activeIdx,
+          };
+        });
+        return {
+          guides: [ptsToPath(guideRing, true)],
+          solids: [{ geom: tray, isActive: false }, ...folioSolids],
         };
       },
     };

@@ -524,9 +524,7 @@ export function Portfolio() {
                               <span className="inline-flex items-center gap-1.5 rounded-full border border-pureWhite/20 bg-softGraphite/85 px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-technical text-pureWhite">
                                 <span
                                   aria-hidden="true"
-                                  className={`h-1.5 w-1.5 rounded-full bg-electricLime ${
-                                    reducedMotion ? '' : 'animate-pulse'
-                                  }`}
+                                  className="h-1.5 w-1.5 rounded-full bg-electricLime"
                                 />
                                 <span>Coming soon</span>
                               </span>
@@ -575,9 +573,7 @@ export function Portfolio() {
                             <span className="hidden items-center gap-2 rounded-full border border-pureWhite/20 bg-softGraphite/85 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-technical text-pureWhite lg:inline-flex">
                               <span
                                 aria-hidden="true"
-                                className={`h-1.5 w-1.5 rounded-full bg-electricLime ${
-                                  reducedMotion ? '' : 'animate-pulse'
-                                }`}
+                                className="h-1.5 w-1.5 rounded-full bg-electricLime"
                               />
                               <span>Coming soon</span>
                             </span>
@@ -719,7 +715,7 @@ export function Portfolio() {
                 />
                 <motion.span
                   style={{ left: anatomyTipPos, opacity: anatomyTipOpacity }}
-                  className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink bg-electricLime shadow-limeGlow"
+                  className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink bg-electricLime"
                 />
               </div>
 
@@ -735,7 +731,7 @@ export function Portfolio() {
                 />
                 <motion.span
                   style={{ top: anatomyTipPos, opacity: anatomyTipOpacity }}
-                  className="absolute left-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink bg-electricLime shadow-limeGlow"
+                  className="absolute left-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink bg-electricLime"
                 />
               </div>
 
@@ -750,24 +746,15 @@ export function Portfolio() {
                       data-filled={isFilled ? 'true' : 'false'}
                       className="relative border-b border-borderNeutral pb-8 last:border-b-0 last:pb-0 lg:border-b-0 lg:pb-0"
                     >
-                      {/* Step Indicator Circle (Unfilled: pureWhite + borderNeutral; Filled: electricLime + ink border + glow + Check icon badge) */}
+                      {/* Step Indicator Circle */}
                       <div
                         aria-hidden="true"
                         className={`absolute -left-14 top-0 z-10 flex h-11 w-11 items-center justify-center rounded-full border-2 font-mono text-xs transition-colors duration-200 sm:-left-16 lg:relative lg:left-0 lg:top-0 ${
                           isFilled
-                            ? 'border-ink bg-electricLime font-bold text-ink ring-4 ring-electricLime/35 shadow-limeGlow'
+                            ? 'border-ink bg-electricLime font-bold text-ink'
                             : 'border-borderNeutral bg-pureWhite font-medium text-ink/60'
                         }`}
                       >
-                        {!reducedMotion && isFilled && (
-                          <motion.span
-                            key={`anatomy-pulse-${step.num}`}
-                            initial={{ boxShadow: '0 0 0 0px rgba(215, 243, 106, 0.75)' }}
-                            animate={{ boxShadow: '0 0 0 12px rgba(215, 243, 106, 0)' }}
-                            transition={{ duration: 0.55, ease: 'easeOut' }}
-                            className="pointer-events-none absolute inset-0 rounded-full"
-                          />
-                        )}
                         <span className="relative">{step.num}</span>
                         {isFilled && (
                           <Check

@@ -57,7 +57,7 @@ export function FinalCtaBand({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent('cta_whatsapp', { location: 'final_cta_secondary' })}
-                className="inline-flex min-h-[44px] items-center gap-1.5 underline decoration-ink/45 underline-offset-4 transition-colors hover:decoration-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-sm underline decoration-ink/45 underline-offset-4 transition-colors hover:decoration-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-electricLime"
               >
                 <MessageCircle className="h-4 w-4 shrink-0" strokeWidth={1.9} aria-hidden="true" />
                 <span>Chat on WhatsApp</span>
@@ -70,7 +70,7 @@ export function FinalCtaBand({
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
                 onClick={() => trackEvent('cta_email', { location: 'final_cta_secondary' })}
-                className="inline-flex min-h-[44px] items-center gap-1.5 underline decoration-ink/45 underline-offset-4 transition-colors hover:decoration-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-sm underline decoration-ink/45 underline-offset-4 transition-colors hover:decoration-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-electricLime"
               >
                 <Mail className="h-4 w-4 shrink-0" strokeWidth={1.9} aria-hidden="true" />
                 <span>{SITE_CONFIG.email}</span>

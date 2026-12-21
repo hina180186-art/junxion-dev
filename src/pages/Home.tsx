@@ -25,9 +25,9 @@ import { trackEvent } from '../lib/analytics';
 
 const TRUST_STRIP_ITEMS = [
   { label: 'Reply within 24h', icon: Clock },
-  { label: 'Fixed quote first', icon: FileCheck2 },
-  { label: '100% code ownership', icon: ShieldCheck },
-  { label: 'Direct leadership, call to launch', icon: UserCheck },
+  { label: 'Written quote first', icon: FileCheck2 },
+  { label: 'Code & accounts yours', icon: ShieldCheck },
+  { label: 'One lead, call to launch', icon: UserCheck },
 ];
 
 const LEADERSHIP_CHIPS = [
@@ -244,7 +244,7 @@ export function Home() {
                 <Link
                   to="/contact"
                   onClick={() => trackEvent('cta_start_project', { location: 'hero' })}
-                  className="btn-shine-sweep group inline-flex min-h-[50px] shrink-0 whitespace-nowrap items-center justify-center gap-2 rounded-full border border-ink bg-electricLime px-7 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:bg-ink hover:text-pureWhite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-warmCanvas"
+                  className="btn-shine-sweep group inline-flex min-h-[48px] shrink-0 whitespace-nowrap items-center justify-center gap-2 rounded-full border border-ink bg-electricLime px-7 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:bg-ink hover:text-pureWhite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-warmCanvas"
                 >
                   <span>Start a Project</span>
                   <ArrowUpRight
@@ -256,7 +256,7 @@ export function Home() {
 
                 <Link
                   to="/services"
-                  className="group inline-flex min-h-[50px] shrink-0 whitespace-nowrap items-center justify-center gap-2 rounded-full border border-borderNeutral bg-pureWhite px-7 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-warmCanvas"
+                  className="group inline-flex min-h-[48px] shrink-0 whitespace-nowrap items-center justify-center gap-2 rounded-full border border-borderNeutral bg-pureWhite px-7 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-warmCanvas"
                 >
                   <span>Explore Services</span>
                   <ArrowUpRight

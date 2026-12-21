@@ -181,11 +181,7 @@ export function ProjectVisualSurface({
       {/* Frosted "Coming soon" top-left label (AA contrast over dark ink) */}
       {!isThumb && (
         <div className="glass-pill-frosted absolute left-3 top-3 z-10 inline-flex items-center gap-2 rounded-full border border-pureWhite/25 px-3 py-1 shadow-card sm:left-3.5 sm:top-3.5">
-          <span
-            className={`h-2 w-2 rounded-full bg-electricLime ${
-              reducedMotion ? '' : 'animate-pulse'
-            }`}
-          />
+          <span className="h-2 w-2 rounded-full bg-electricLime" aria-hidden="true" />
           <span className="font-mono text-[11px] font-medium uppercase tracking-technical text-pureWhite">
             Coming soon
           </span>

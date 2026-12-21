@@ -1,0 +1,51 @@
+# JUNXION Digital Studio
+
+> Digital design, engineering, brand systems, and WhatsApp automation studio based in Gujranwala, Pakistan, serving clients worldwide.
+
+## Overview
+
+JUNXION Digital Studio (`https://junxion.dev`) designs and engineers custom websites, online stores, web and mobile applications, visual brand systems, ad creatives, and automated WhatsApp workflows. Every project works with one clear point of contact from the first call through launch day and full source handover.
+
+## Core Services
+
+### BUILD — Digital Products
+- **Website Design & Development:** Custom-coded responsive business websites built for clarity, fast loading, and lead conversion.
+- **E-commerce:** Online storefronts with clean product architecture, structured navigation, and mobile checkout flows.
+- **App Development:** Custom web applications, customer portals, and business software workflows.
+
+### BRAND — Identity & Visuals
+- **Branding & Logos:** Logo marks, typography, color systems, and brand guidelines.
+- **Posters & Social Creatives:** Launch posters, social campaign graphics, and print-ready artwork.
+
+### GROW — Search, Creatives & Automation
+- **SEO:** Semantic HTML structure, metadata, technical speed, and search-ready site architecture.
+- **Paid Ads Creative:** Ad visual production and copy formatting built for paid social campaigns (creative production only, not ad account management).
+- **AI Ads (UGC & Product Visuals):** Product visuals and campaign creative variants formatted for digital ads.
+- **AI & WhatsApp Automation:** Enquiry routing, booking confirmations, and structured customer follow-ups connected to WhatsApp.
+
+## Typical Scope by Business Type
+
+Illustrative scope areas cover Clinics, Gyms, Restaurants, Shops, Real Estate, and Startups. Exact deliverables depend on the written scope agreed for each project.
+
+## How Projects Work
+
+1. **Brief & 24-Hour Reply:** Share goals, needed services, budget range, and timeline via `/contact` or WhatsApp. Replies arrive within 24 hours.
+2. **Written Fixed Quote:** Scope, pages, features, timeline, and price are confirmed in writing before any work starts.
+3. **Checkpoint Previews:** Live staging links are shared at agreed checkpoints so feedback happens early.
+4. **Full Handover:** Source code, build files, domain setup, and hosting accounts belong to the client at launch.
+
+## Public Pages
+
+- **Home:** https://junxion.dev/
+- **Work:** https://junxion.dev/work
+- **Services:** https://junxion.dev/services
+- **Studio:** https://junxion.dev/studio
+- **Contact:** https://junxion.dev/contact
+- **Privacy Policy:** https://junxion.dev/privacy
+- **Terms of Service:** https://junxion.dev/terms
+
+## Contact
+
+- **Email:** hello@junxion.dev
+- **WhatsApp:** +92 302 5175801 (`https://wa.me/923025175801`)
+- **Location:** Gujranwala, Pakistan (Serving Clients Worldwide)

@@ -258,12 +258,14 @@ export function RevealItem({
  */
 export function TextReveal({
   as = 'h2',
+  id,
   lines,
   children,
   immediate = false,
   className = '',
 }: {
   as?: 'h1' | 'h2' | 'h3';
+  id?: string;
   lines?: ReactNode[];
   children?: ReactNode;
   immediate?: boolean;
@@ -274,11 +276,15 @@ export function TextReveal({
   const content = lines ?? [children];
 
   if (reduced) {
-    return <Tag className={className}>{content}</Tag>;
+    return (
+      <Tag id={id} className={className}>
+        {content}
+      </Tag>
+    );
   }
 
   return (
-    <Tag className={className}>
+    <Tag id={id} className={className}>
       {content.map((line, idx) => (
         <span key={idx} className="block overflow-hidden pt-1 pb-3 -mb-2">
           {immediate ? (

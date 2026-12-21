@@ -22,7 +22,7 @@ export interface Project {
  * Flip this single boolean to `false` (or publish at least one `status: 'live'` entry below)
  * to restore Work across navigation, footer, sitemap.xml, search indexing, and Homepage.
  */
-export const HIDE_WORK_UNTIL_FIRST_PROJECT = true;
+export const HIDE_WORK_UNTIL_FIRST_PROJECT = false;
 
 const DEFAULT_PLACEHOLDERS: Project[] = [
   {

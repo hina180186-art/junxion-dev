@@ -41,6 +41,7 @@ Vite inlines `VITE_*` environment variables at **build time**, so **any change r
 ## Content & Asset Maintenance
 
 - **Show / Hide Work in Navigation & Sitemap:** Edit `HIDE_WORK_UNTIL_FIRST_PROJECT` in `src/data/work.ts` (`true` hides Work links, `sitemap.xml` entry, and Homepage Selected Work while `publishedCount === 0`, while keeping `/work` reachable directly with `noindex`; flipping to `false` or adding `status: 'live'` projects exposes Work everywhere on the next build).
+- **LLM & Crawler Summary (`public/llms.txt`):** Plain-Markdown studio summary served at `/llms.txt` (allowed by `public/robots.txt`) reflecting verified services, quoting workflow, public URLs, and contact details without prices or unverified claims.
 - **Add Real Case Studies:** Edit `WORK_PROJECTS` in `src/data/work.ts` (`title`, `label: 'BUILD' | 'BRAND' | 'GROW'`, `summary`, `image`, `href`, `status: 'live'`). Homepage renders up to 3 live projects; `/work` replaces coming-soon fillers first.
 - **Hero 3D Screen Mockups:**
   - Desktop static texture (`16:10`): `public/mockups/screen-laptop.png` (`1920×1200`)
