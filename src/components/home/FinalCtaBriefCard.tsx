@@ -79,7 +79,7 @@ export function FinalCtaBriefCard() {
 
     const noteLine = data.message?.trim();
     const waText = [
-      `Hi Mohid, here is my project brief from JUNXION:`,
+      `Hi JUNXION, here is a project brief:`,
       `Name: ${data.name.trim()}`,
       `WhatsApp: ${data.whatsapp.trim()}`,
       `Need: ${data.need}`,
@@ -336,11 +336,11 @@ export function FinalCtaBriefCard() {
           {submitState === 'submitting' ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              <span>Sending my brief...</span>
+              <span>Sending brief…</span>
             </>
           ) : (
             <>
-              <span>Send my brief</span>
+              <span>Send brief</span>
               <ArrowRight className="h-4 w-4" strokeWidth={1.85} aria-hidden="true" />
             </>
           )}

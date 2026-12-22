@@ -9,10 +9,57 @@ export interface ServicePillar {
   tags: string[];
 }
 
+export type BudgetCurrency = 'PKR' | 'USD';
+
+/**
+ * Editable budget brackets for /contact Step 2.
+ * Owner can update any range label here without touching form logic.
+ */
+export const BUDGET_OPTIONS_BY_CURRENCY: Record<BudgetCurrency, readonly string[]> = {
+  PKR: [
+    'Under Rs. 25,000',
+    'Rs. 25,000–75,000',
+    'Rs. 75,000–200,000',
+    'Rs. 200,000–500,000',
+    'Rs. 500,000+',
+    'Not sure yet',
+  ],
+  USD: [
+    'Under $1,500',
+    '$1,500–$3,000',
+    '$3,000–$7,500',
+    '$7,500–$15,000',
+    '$15,000+',
+    'Not sure yet',
+  ],
+};
+
+/**
+ * Single source of truth for aligned service taxonomy across Home, Services,
+ * Contact, Footer, SEO structured data, and public/llms.txt.
+ */
+export const SERVICE_TAXONOMY = {
+  build: [
+    'Website Design & Development',
+    'E-commerce Stores',
+    'Apps & Web Platforms',
+    'Automation & WhatsApp Systems',
+  ],
+  brand: [
+    'Branding & Logo Systems',
+    'Social Media & Print Creatives',
+  ],
+  grow: [
+    'Technical & On-Page SEO Foundations',
+    'Ad Creatives for Meta & Google',
+    'AI Product Visuals',
+  ],
+} as const;
+
 export const SITE_CONFIG = {
   studioName: 'JUNXION DIGITAL STUDIO',
   directorName: 'Mr. Mohid',
-  tagline: 'Digital studio engineering custom websites, apps, AI ads and automation.',
+  tagline: 'Digital studio engineering custom websites, stores, web apps, brand systems, and WhatsApp automation.',
   whatsappNumber: '923025175801',
   whatsappDisplay: '+92 302 5175801',
   whatsappDirectUrl: 'https://wa.me/923025175801',
@@ -52,33 +99,33 @@ export const SITE_CONFIG = {
     {
       id: 'build',
       label: 'BUILD',
-      title: 'Websites, apps and automation that do real work.',
+      title: 'Websites, stores, apps & automation.',
       summary:
-        'Custom websites, web apps and WhatsApp systems built to turn attention into enquiries, bookings and sales.',
-      ctaLabel: 'See Build →',
+        'Custom-coded digital products built to turn attention into enquiries, bookings, and sales.',
+      ctaLabel: 'Explore BUILD',
       href: '/services#build',
       featured: true,
-      tags: ['Custom Websites', 'Web Platforms', 'WhatsApp & AI Flows'],
+      tags: [...SERVICE_TAXONOMY.build],
     },
     {
       id: 'brand',
       label: 'BRAND',
-      title: 'An identity people remember.',
+      title: 'Identity systems built to stick.',
       summary:
-        'Logos, brand systems, posters and social media designs that look consistent across every customer touchpoint.',
-      ctaLabel: 'See Brand →',
+        'Logo marks, typography systems, posters, and social media creatives delivered ready to publish.',
+      ctaLabel: 'Explore BRAND',
       href: '/services#brand',
-      tags: ['Identity Systems', 'Posters & Print', 'Social Design Kits'],
+      tags: [...SERVICE_TAXONOMY.brand],
     },
     {
       id: 'grow',
       label: 'GROW',
-      title: 'Creative that earns attention.',
+      title: 'SEO foundations & ad creatives.',
       summary:
-        'Social media ad creatives and AI product visuals designed to communicate the offer clearly.',
-      ctaLabel: 'See Grow →',
+        'Search-ready technical foundations, ad creatives for Meta & Google, and AI product visuals (creative production only).',
+      ctaLabel: 'Explore GROW',
       href: '/services#grow',
-      tags: ['Ad Creatives', 'AI Product Visuals'],
+      tags: [...SERVICE_TAXONOMY.grow],
     },
   ] as ServicePillar[],
 
@@ -135,7 +182,7 @@ export const SITE_CONFIG = {
       'You care about clear communication and thoughtful craft.',
     ],
     notAFit: [
-      'Price is your only decision criteria.',
+      'Lowest price is the only deciding factor.',
       'You want an off-the-shelf template with minor swaps.',
       'You require a multi-layer committee approving every detail.',
     ],

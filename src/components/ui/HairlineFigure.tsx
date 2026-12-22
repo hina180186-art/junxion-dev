@@ -8,7 +8,10 @@ export type HairlineKind =
   | 'pillars'
   | 'conduit'
   | 'routing'
-  | 'quoting';
+  | 'quoting'
+  | 'included'
+  | 'process'
+  | 'work-frames';
 
 export interface HairlineFigureProps {
   kind: HairlineKind;
@@ -18,6 +21,10 @@ export interface HairlineFigureProps {
   restLabel?: string;
   /** Compact variant trims vertical padding for dense cards (e.g. Home pillar cards) */
   compact?: boolean;
+  /** Optional borderless treatment when nested inside an existing dark card */
+  borderless?: boolean;
+  /** Optional readout strip below SVG (hidden by default for clean minimal craft) */
+  showReadout?: boolean;
   /** Optional accessible title */
   ariaLabel?: string;
   className?: string;
@@ -31,12 +38,13 @@ interface Pt2 {
 const COS30 = Math.sqrt(3) / 2;
 const VIEW_W = 400;
 const VIEW_H = 320;
-const STROKE_REST = '#52554A';
-const STROKE_CREASE = '#2B2D26';
-const STROKE_GUIDE = '#2E3029';
+// High-contrast legibility on #141512 Ink surfaces (#DDDAD0 @ 40% structural, 22% secondary, #D7F36A active)
+const STROKE_REST = 'rgba(221, 218, 208, 0.40)';
+const STROKE_CREASE = 'rgba(221, 218, 208, 0.22)';
+const STROKE_GUIDE = 'rgba(221, 218, 208, 0.22)';
 const STROKE_LIME = '#D7F36A';
 const FILL_SOLID = '#141512';
-const FILL_TOP = '#181A16';
+const FILL_TOP = '#1B1D18';
 
 function clamp(v: number, min: number, max: number): number {
   return v < min ? min : v > max ? max : v;
@@ -591,15 +599,190 @@ function getFigureSpec(kind: HairlineKind): FigureSceneSpec {
     };
   }
 
-  // 'routing' — dark compact contact sidebar intake dock (4 service intake keys)
+  if (kind === 'included') {
+    // Layered isometric checklist stack (4 precision plates)
+    const cx = 200;
+    const cy = 198;
+    const scale = 1.05;
+    const layers = [
+      { w: 82, d: 52, z0: 0, z1: 9, label: 'responsive' },
+      { w: 74, d: 46, z0: 16, z1: 25, label: 'seo foundations' },
+      { w: 66, d: 40, z0: 32, z1: 41, label: 'whatsapp routing' },
+      { w: 58, d: 34, z0: 48, z1: 57, label: 'handover' },
+    ];
+    return {
+      cx,
+      cy,
+      scale,
+      items: layers.map((l, i) => ({
+        id: `included-${i}`,
+        label: l.label,
+        restHit: projectIso(0, 0, l.z1, cx, cy, scale),
+      })),
+      compute: (blends, pxNorm, pyNorm, activeIdx) => {
+        const guideFrame = [
+          projectIso(-92, -62, -4, cx, cy, scale),
+          projectIso(92, -62, -4, cx, cy, scale),
+          projectIso(92, 62, -4, cx, cy, scale),
+          projectIso(-92, 62, -4, cx, cy, scale),
+        ];
+        const solids = layers.map((l, i) => {
+          const b = blends[i] ?? 0;
+          const lift = b * 11;
+          const ox = pxNorm * (2 + i * 1.1);
+          const oy = pyNorm * (2 + i * 1.0);
+          return {
+            geom: buildSolidPaths(
+              {
+                x0: -l.w + ox,
+                y0: -l.d + oy,
+                x1: l.w + ox,
+                y1: l.d + oy,
+                z0: l.z0 + lift,
+                z1: l.z1 + lift,
+                r: 8,
+                bevel: 2.1,
+                notchCorner: i === activeIdx || i === 3,
+              },
+              cx,
+              cy,
+              scale
+            ),
+            isActive: i === activeIdx,
+          };
+        });
+        return { guides: [ptsToPath(guideFrame, true)], solids };
+      },
+    };
+  }
+
+  if (kind === 'process') {
+    // 4-node connected engineering path ascending smoothly across an isometric rail
+    const cx = 200;
+    const cy = 192;
+    const scale = 1.05;
+    const nodes = [
+      { x: -72, y: -18, h: 20, label: 'discover' },
+      { x: -24, y: -6, h: 32, label: 'design' },
+      { x: 24, y: 6, h: 46, label: 'develop' },
+      { x: 72, y: 18, h: 60, label: 'launch' },
+    ];
+    return {
+      cx,
+      cy,
+      scale,
+      items: nodes.map((n, i) => ({
+        id: `process-${i}`,
+        label: n.label,
+        restHit: projectIso(n.x, n.y, n.h * 0.6, cx, cy, scale),
+      })),
+      compute: (blends, pxNorm, pyNorm, activeIdx) => {
+        const pathPts = nodes.map((n) => projectIso(n.x, n.y, 4, cx, cy, scale));
+        const baseRing = [
+          projectIso(-98, -46, -4, cx, cy, scale),
+          projectIso(98, -46, -4, cx, cy, scale),
+          projectIso(98, 46, -4, cx, cy, scale),
+          projectIso(-98, 46, -4, cx, cy, scale),
+        ];
+        const solids = nodes.map((n, i) => {
+          const b = blends[i] ?? 0;
+          const lift = b * 12;
+          const ox = pxNorm * 2.2;
+          const oy = pyNorm * 2.2;
+          return {
+            geom: buildSolidPaths(
+              {
+                x0: n.x - 16 + ox,
+                y0: n.y - 16 + oy,
+                x1: n.x + 16 + ox,
+                y1: n.y + 16 + oy,
+                z0: 4 + lift,
+                z1: n.h + lift,
+                r: 7,
+                bevel: 2,
+                notchCorner: i === activeIdx,
+              },
+              cx,
+              cy,
+              scale
+            ),
+            isActive: i === activeIdx,
+          };
+        });
+        return {
+          guides: [ptsToPath(baseRing, true), ptsToPath(pathPts, false)],
+          solids,
+        };
+      },
+    };
+  }
+
+  if (kind === 'work-frames') {
+    // Layered architectural wireframe frames (used on /work case-study anatomy)
+    const cx = 200;
+    const cy = 190;
+    const scale = 1.04;
+    const frames = [
+      { ox: -36, oy: -22, w: 66, d: 46, z0: 0, z1: 8, label: 'brief' },
+      { ox: -12, oy: -8, w: 66, d: 46, z0: 14, z1: 22, label: 'approach' },
+      { ox: 12, oy: 6, w: 66, d: 46, z0: 28, z1: 36, label: 'build' },
+      { ox: 36, oy: 20, w: 66, d: 46, z0: 42, z1: 50, label: 'outcome' },
+    ];
+    return {
+      cx,
+      cy,
+      scale,
+      items: frames.map((f, i) => ({
+        id: `work-frame-${i}`,
+        label: f.label,
+        restHit: projectIso(f.ox, f.oy, f.z1, cx, cy, scale),
+      })),
+      compute: (blends, pxNorm, pyNorm, activeIdx) => {
+        const outer = [
+          projectIso(-108, -74, -4, cx, cy, scale),
+          projectIso(108, -74, -4, cx, cy, scale),
+          projectIso(108, 74, -4, cx, cy, scale),
+          projectIso(-108, 74, -4, cx, cy, scale),
+        ];
+        const solids = frames.map((f, i) => {
+          const b = blends[i] ?? 0;
+          const lift = b * 12;
+          const ox = f.ox + pxNorm * (2 + i * 0.8);
+          const oy = f.oy + pyNorm * (2 + i * 0.8);
+          return {
+            geom: buildSolidPaths(
+              {
+                x0: ox - f.w,
+                y0: oy - f.d,
+                x1: ox + f.w,
+                y1: oy + f.d,
+                z0: f.z0 + lift,
+                z1: f.z1 + lift,
+                r: 8,
+                bevel: 2.1,
+                notchCorner: true,
+              },
+              cx,
+              cy,
+              scale
+            ),
+            isActive: i === activeIdx,
+          };
+        });
+        return { guides: [ptsToPath(outer, true)], solids };
+      },
+    };
+  }
+
+  // 'routing' — upgraded message-routing circuit dock for Contact
   const cx = 200;
   const cy = 186;
   const scale = 1.04;
   const slots = [
-    { x: -60, y: -28, label: 'scope 01' },
-    { x: 6, y: -28, label: 'scope 02' },
-    { x: -60, y: 24, label: 'scope 03' },
-    { x: 6, y: 24, label: 'scope 04' },
+    { x: -64, y: -32, label: 'brief' },
+    { x: 10, y: -32, label: 'channel' },
+    { x: -64, y: 26, label: 'review' },
+    { x: 10, y: 26, label: 'reply' },
   ];
   return {
     cx,
@@ -612,11 +795,23 @@ function getFigureSpec(kind: HairlineKind): FigureSceneSpec {
     })),
     compute: (blends, pxNorm, pyNorm, activeIdx) => {
       const dock = buildSolidPaths(
-        { x0: -84, y0: -50, x1: 84, y1: 68, z0: -10, z1: 2, r: 10, bevel: 2.4 },
+        { x0: -90, y0: -56, x1: 90, y1: 72, z0: -10, z1: 2, r: 10, bevel: 2.4 },
         cx,
         cy,
         scale
       );
+      const circuitA = [
+        projectIso(-37, 6, 3, cx, cy, scale),
+        projectIso(37, 6, 3, cx, cy, scale),
+      ];
+      const circuitB = [
+        projectIso(-37, -14, 3, cx, cy, scale),
+        projectIso(-37, 42, 3, cx, cy, scale),
+      ];
+      const circuitC = [
+        projectIso(37, -14, 3, cx, cy, scale),
+        projectIso(37, 42, 3, cx, cy, scale),
+      ];
       const slotSolids = slots.map((s, i) => {
         const b = blends[i] ?? 0;
         const lift = b * 12;
@@ -628,7 +823,7 @@ function getFigureSpec(kind: HairlineKind): FigureSceneSpec {
               x0: s.x + ox,
               y0: s.y + oy,
               x1: s.x + 54 + ox,
-              y1: s.y + 38 + oy,
+              y1: s.y + 36 + oy,
               z0: 3 + lift,
               z1: 18 + lift,
               r: 6,
@@ -643,7 +838,11 @@ function getFigureSpec(kind: HairlineKind): FigureSceneSpec {
         };
       });
       return {
-        guides: [],
+        guides: [
+          ptsToPath(circuitA, false),
+          ptsToPath(circuitB, false),
+          ptsToPath(circuitC, false),
+        ],
         solids: [{ geom: dock, isActive: false }, ...slotSolids],
       };
     },
@@ -655,6 +854,8 @@ export function HairlineFigure({
   externalActive = null,
   restLabel = 'rest',
   compact = false,
+  borderless = false,
+  showReadout = false,
   ariaLabel,
   className = '',
 }: HairlineFigureProps) {
@@ -676,6 +877,7 @@ export function HairlineFigure({
       : 0;
 
   const [isVisible, setIsVisible] = useState(true);
+  const [hasEntered, setHasEntered] = useState(reducedMotion);
   const [readoutText, setReadoutText] = useState(
     spec.items[initialActive]?.label ?? restLabel
   );
@@ -717,7 +919,7 @@ export function HairlineFigure({
       if (sil) {
         sil.setAttribute('d', s.geom.silPath);
         sil.setAttribute('stroke', s.isActive ? STROKE_LIME : STROKE_REST);
-        sil.setAttribute('stroke-width', s.isActive ? '1.65' : '1.25');
+        sil.setAttribute('stroke-width', s.isActive ? '1.8' : '1.35');
       }
       if (top) {
         top.setAttribute('d', s.geom.topPath);
@@ -785,6 +987,9 @@ export function HairlineFigure({
         const visible = entries[0]?.isIntersecting ?? true;
         animRef.current.inView = visible;
         setIsVisible(visible);
+        if (visible) {
+          setHasEntered(true);
+        }
         if (!visible && animRef.current.rafId) {
           cancelAnimationFrame(animRef.current.rafId);
           animRef.current.rafId = 0;
@@ -994,16 +1199,18 @@ export function HairlineFigure({
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       onClick={handleClick}
-      className={`relative w-full max-w-full overflow-hidden rounded-control border border-pureWhite/15 bg-ink ${
-        compact ? 'px-2 pt-1.5 pb-1' : 'px-3 pt-2.5 pb-2'
-      } ${className}`}
+      className={`relative w-full max-w-full overflow-hidden rounded-[20px] bg-ink ${
+        borderless ? '' : 'border border-warmCanvas/15'
+      } ${compact ? 'px-2 py-1.5' : 'px-3 py-2.5'} ${className}`}
     >
       <svg
         ref={svgRef}
         viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
         role="img"
         aria-labelledby={titleId}
-        className="block h-auto w-full max-w-full select-none"
+        className={`block h-auto w-full max-w-full select-none transition-opacity duration-500 ${
+          hasEntered || reducedMotion ? 'opacity-100' : 'opacity-85'
+        }`}
       >
         <title id={titleId}>{ariaLabel ?? `Interactive ${kind} isometric diagram`}</title>
 
@@ -1017,7 +1224,7 @@ export function HairlineFigure({
             d={d}
             fill="none"
             stroke={STROKE_GUIDE}
-            strokeWidth={1}
+            strokeWidth={1.1}
             strokeDasharray="4 4"
           />
         ))}
@@ -1032,7 +1239,7 @@ export function HairlineFigure({
               d={s.geom.silPath}
               fill={FILL_SOLID}
               stroke={s.isActive ? STROKE_LIME : STROKE_REST}
-              strokeWidth={s.isActive ? 1.65 : 1.25}
+              strokeWidth={s.isActive ? 1.8 : 1.35}
               strokeLinejoin="round"
               strokeLinecap="round"
             />
@@ -1051,7 +1258,7 @@ export function HairlineFigure({
               d={s.geom.creasePath}
               fill="none"
               stroke={STROKE_CREASE}
-              strokeWidth={1.1}
+              strokeWidth={1.15}
               strokeLinecap="round"
             />
             <path
@@ -1061,7 +1268,7 @@ export function HairlineFigure({
               d={s.geom.notchPath ?? ''}
               fill={FILL_SOLID}
               stroke={s.isActive ? STROKE_LIME : STROKE_CREASE}
-              strokeWidth={1.1}
+              strokeWidth={1.15}
               strokeLinejoin="round"
               style={s.geom.notchPath ? undefined : { display: 'none' }}
             />
@@ -1069,15 +1276,13 @@ export function HairlineFigure({
         ))}
       </svg>
 
-      {/* Rule 10: compact mono readout sits outside SVG geometry */}
-      <div className="flex items-center justify-between border-t border-pureWhite/10 px-1.5 pt-1.5 font-mono text-[11px] uppercase tracking-technical text-mutedStone">
-        <span ref={readoutRef} className="text-electricLime">
-          {readoutText}
-        </span>
-        <span aria-hidden="true" className="text-pureWhite/45">
-          {spec.items.length} parts
-        </span>
-      </div>
+      {showReadout && (
+        <div className="flex items-center justify-between border-t border-warmCanvas/15 px-1.5 pt-1.5 font-mono text-xs uppercase tracking-technical text-warmCanvas/75">
+          <span ref={readoutRef} className="text-electricLime">
+            {readoutText}
+          </span>
+        </div>
+      )}
     </div>
   );
 }

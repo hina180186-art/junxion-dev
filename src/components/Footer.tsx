@@ -1,13 +1,15 @@
 ﻿import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Check, Mail, MessageCircle } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { SITE_CONFIG } from '../config/site';
 import { trackEvent } from '../lib/analytics';
 import { isWorkVisible } from '../data/work';
+import { MOTION_EASE, REVEAL_VIEWPORT, useReducedMotion } from '../lib/motion';
 
 const FOOTER_LINK_CLASS =
-  'inline-flex items-center min-h-[40px] py-1 md:min-h-0 md:py-0 text-sm text-pureWhite/85 hover:text-electricLime transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime focus-visible:ring-offset-2 focus-visible:ring-offset-ink';
+  'inline-flex items-center min-h-[40px] py-1 md:min-h-0 md:py-0 text-sm text-warmCanvas/85 hover:text-electricLime transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime focus-visible:ring-offset-2 focus-visible:ring-offset-ink';
 
 const NAVIGATION_LINKS = [
   { label: 'Home', href: '/' },
@@ -19,15 +21,19 @@ const NAVIGATION_LINKS = [
 
 const CAPABILITY_LINKS = [
   { label: 'Website Design & Development', href: '/services#build' },
-  { label: 'E-Commerce Development', href: '/services#build' },
-  { label: 'Web & Mobile Apps', href: '/services#build' },
-  { label: 'AI & WhatsApp Automation', href: '/services#build' },
-  { label: 'SEO & Growth Systems', href: '/services#grow' },
-  { label: 'Branding & AI Ad Creatives', href: '/services#brand' },
+  { label: 'E-commerce Stores', href: '/services#build' },
+  { label: 'Apps & Web Platforms', href: '/services#build' },
+  { label: 'Automation & WhatsApp Systems', href: '/services#build' },
+  { label: 'Branding & Logo Systems', href: '/services#brand' },
+  { label: 'Social Media & Print Creatives', href: '/services#brand' },
+  { label: 'Technical & On-Page SEO', href: '/services#grow' },
+  { label: 'Ad Creatives for Meta & Google', href: '/services#grow' },
+  { label: 'AI Product Visuals', href: '/services#grow' },
 ];
 
 export function Footer() {
   const [copied, setCopied] = useState(false);
+  const reducedMotion = useReducedMotion();
   const email = SITE_CONFIG.email.trim();
   const whatsappUrl = SITE_CONFIG.whatsappDirectUrl;
 
@@ -64,8 +70,8 @@ export function Footer() {
               <BrandLogo variant="light" className="h-7 w-auto sm:h-8" />
             </Link>
 
-            <p className="max-w-sm text-[15px] leading-relaxed text-pureWhite/75">
-              Digital studio engineering custom websites, apps, AI ads and automation.
+            <p className="max-w-sm text-[15px] leading-relaxed text-warmCanvas/80">
+              {SITE_CONFIG.tagline}
             </p>
 
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
@@ -208,15 +214,23 @@ export function Footer() {
         aria-hidden="true"
         className="pointer-events-none mx-auto mt-10 w-full max-w-7xl select-none px-5 pt-2 sm:mt-14 sm:px-8"
       >
-        <div className="border-t border-softGraphite/60 pt-8 sm:pt-10">
-          <img
+        <div className="border-t border-warmCanvas/15 pt-8 sm:pt-10 overflow-hidden">
+          <motion.img
             src="/images/junxion-logo.png"
             alt=""
             width={691}
             height={102}
             loading="lazy"
             decoding="async"
-            className="mx-auto block w-full max-w-6xl object-contain opacity-[0.09] brightness-0 invert"
+            initial={
+              reducedMotion
+                ? false
+                : { clipPath: 'inset(100% 0% 0% 0%)', opacity: 0.04 }
+            }
+            whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 0.1 }}
+            viewport={REVEAL_VIEWPORT}
+            transition={{ duration: reducedMotion ? 0 : 0.85, ease: MOTION_EASE }}
+            className="mx-auto block w-full max-w-6xl object-contain opacity-10 brightness-0 invert"
           />
         </div>
       </div>

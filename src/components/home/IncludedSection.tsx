@@ -7,106 +7,112 @@ import {
   Smartphone,
   type LucideIcon,
 } from 'lucide-react';
-import { motion } from 'framer-motion';
-import { JUNXION_EASE, useReducedMotion } from '../MotionPrimitives';
+import { BentoGrid, BentoTile } from '../../lib/motion';
+import { HairlineFigure } from '../ui/HairlineFigure';
 
-interface IncludedItem {
+interface IncludedTile {
   title: string;
   description: string;
   icon: LucideIcon;
+  featured?: boolean;
+  showFigure?: boolean;
 }
 
-const INCLUDED_ITEMS: IncludedItem[] = [
+const INCLUDED_TILES: IncludedTile[] = [
   {
-    title: 'Responsive build',
-    description: 'Tested across mobile, tablet, and desktop viewports before launch.',
+    title: 'Responsive custom build',
+    description:
+      'Engineered and checked across mobile, tablet, and desktop viewports before launch day.',
     icon: Smartphone,
+    featured: true,
+    showFigure: true,
+  },
+  {
+    title: 'Source, domain & account handover',
+    description:
+      'Structured repository, build configuration, domain setup, and handover notes delivered in your name.',
+    icon: FolderCode,
+    featured: true,
   },
   {
     title: 'Search-ready foundations',
-    description: 'Semantic HTML, metadata, and structured sitemap setup ready to index.',
+    description: 'Semantic HTML, metadata, structured data, and XML sitemap setup ready to index.',
     icon: Search,
   },
   {
-    title: 'Domain & hosting setup',
-    description: 'Production deployment connected cleanly to your domain and DNS.',
-    icon: Globe,
-  },
-  {
     title: 'Enquiry & WhatsApp routing',
-    description: 'Validated contact forms and click-to-chat flows connected cleanly.',
+    description: 'Validated contact forms and click-to-chat WhatsApp flows wired cleanly.',
     icon: MessageCircle,
   },
   {
-    title: 'Source & asset package',
-    description: 'Structured repository, build configuration, and handover notes delivered.',
-    icon: FolderCode,
+    title: 'Staging checkpoints',
+    description: 'Live preview links shared at agreed stages so feedback happens early.',
+    icon: Eye,
   },
   {
-    title: 'Staging checkpoints',
-    description: 'Live preview links shared at agreed stages before going live.',
-    icon: Eye,
+    title: 'Production deployment',
+    description: 'Clean DNS, SSL, and production hosting setup verified before handover.',
+    icon: Globe,
   },
 ];
 
 export function IncludedSection() {
-  const reducedMotion = useReducedMotion();
-
   return (
     <section
       aria-labelledby="included-heading"
-      className="bg-architectural-grid relative overflow-x-clip border-y border-borderNeutral bg-pureWhite py-14 text-ink md:py-24"
+      className="relative overflow-x-clip rounded-t-[28px] md:rounded-t-[32px] border-t border-borderNeutral bg-pureWhite py-16 text-ink md:py-24"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="max-w-2xl">
-          <div className="flex items-center gap-2.5">
-            <span className="h-0.5 w-4 bg-electricLime" aria-hidden="true" />
-            <span className="font-mono text-xs uppercase tracking-technical text-softGraphite">
-              Included
-            </span>
-          </div>
-
-          <h2
-            id="included-heading"
-            className="font-section-h2 mt-3 font-bold text-ink"
-          >
-            Included in every project
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mb-8 md:mb-12">
+          <p className="font-mono text-xs uppercase tracking-technical text-ink/70">
+            — Included
+          </p>
+          <h2 id="included-heading" className="font-section-h2 mt-3 font-bold text-ink">
+            Included in every project.
           </h2>
-
-          <p className="mt-3 text-[15px] leading-relaxed text-softGraphite sm:text-base">
-            What you get, whatever the size of the build.
+          <p className="mt-3 text-base leading-relaxed text-ink/75">
+            What ships cleanly, whatever the size of the build.
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-          {INCLUDED_ITEMS.map(({ title, description, icon: Icon }, idx) => (
-            <motion.article
+        {/* Unequal 6-tile Bento Grid (2 featured + 4 companion) */}
+        <BentoGrid className="grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+          {INCLUDED_TILES.map(({ title, description, icon: Icon, featured, showFigure }, idx) => (
+            <BentoTile
               key={title}
-              initial={reducedMotion ? false : { opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{
-                duration: reducedMotion ? 0 : 0.35,
-                delay: reducedMotion ? 0 : idx * 0.04,
-                ease: JUNXION_EASE,
-              }}
-              className="group flex flex-col rounded-card border border-borderNeutral bg-warmCanvas p-6 transition-colors duration-200 hover:border-ink/35"
+              index={idx}
+              surface="paper"
+              className={`flex flex-col justify-between ${
+                featured ? 'sm:col-span-2 lg:col-span-2' : 'lg:col-span-1'
+              }`}
             >
-              <div className="flex items-center gap-3.5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-ink text-electricLime">
-                  <Icon className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
-                </span>
-                <h3 className="font-display text-base font-bold tracking-editorial text-ink sm:text-lg">
-                  {title}
-                </h3>
+              <div>
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[12px] bg-ink text-electricLime">
+                    <Icon className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                  </span>
+                  <h3 className="font-display text-lg sm:text-xl font-bold tracking-tight text-ink">
+                    {title}
+                  </h3>
+                </div>
+                <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-ink/75">
+                  {description}
+                </p>
               </div>
 
-              <p className="mt-3 text-sm leading-relaxed text-softGraphite sm:text-[15px]">
-                {description}
-              </p>
-            </motion.article>
+              {showFigure && (
+                <div className="mt-5 rounded-[18px] border border-ink bg-ink p-3">
+                  <HairlineFigure
+                    kind="included"
+                    compact
+                    borderless
+                    ariaLabel="Layered checklist stack schematic"
+                  />
+                </div>
+              )}
+            </BentoTile>
           ))}
-        </div>
+        </BentoGrid>
       </div>
     </section>
   );

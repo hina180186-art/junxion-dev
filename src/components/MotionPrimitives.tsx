@@ -15,7 +15,7 @@ import {
   useSpring,
 } from 'framer-motion';
 
-export const JUNXION_EASE = [0.22, 1, 0.36, 1] as const;
+export const JUNXION_EASE = [0.28, 0.11, 0.32, 1] as const;
 
 export function useReducedMotion(): boolean {
   return Boolean(useFramerReducedMotion());
@@ -187,7 +187,7 @@ export function Reveal({
         initial="hidden"
         {...(immediate
           ? { animate: 'visible' }
-          : { whileInView: 'visible', viewport: { once: true, amount: 0.08 } })}
+          : { whileInView: 'visible', viewport: { once: true, amount: 'some' } })}
         className={className}
       >
         {children}
@@ -212,7 +212,7 @@ export function Reveal({
     <motion.div
       initial={{ opacity: 0.92, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.08 }}
+      viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.42, delay, ease: JUNXION_EASE }}
       className={className}
     >
@@ -301,7 +301,7 @@ export function TextReveal({
               className="block"
               initial={{ y: '44%' }}
               whileInView={{ y: '0%' }}
-              viewport={{ once: true, amount: 0.1 }}
+              viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.48, delay: idx * 0.07, ease: JUNXION_EASE }}
             >
               {line}

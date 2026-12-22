@@ -9,12 +9,12 @@
 } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { useDesktopFinePointer, useReducedMotion } from '../components/MotionPrimitives';
-import { useScrollSteps } from '../hooks/useScrollSteps';
 import { SeoHead } from '../components/SeoHead';
 import { ProjectCard } from '../components/work/ProjectCard';
 import { ProjectVisualSurface } from '../components/work/ProjectVisualSurface';
+import { WorkAnatomyStory } from '../components/work/WorkAnatomyStory';
 import { FinalCtaBand } from '../components/home/FinalCtaBand';
 import {
   getSlots,
@@ -39,35 +39,14 @@ const FILTER_OPTIONS: Array<{ label: string; value: 'ALL' | ProjectLabel }> = [
 
 const TICKER_ITEMS = ['BUILD', 'BRAND', 'GROW'];
 
-const CASE_STUDY_ANATOMY = [
-  {
-    num: '01',
-    label: 'BUSINESS GOAL & SCOPE',
-    title: 'The brief',
-    summary: 'The business goal, target customers, and project scope before design begins.',
-  },
-  {
-    num: '02',
-    label: 'UX & VISUAL DIRECTION',
-    title: 'The approach',
-    summary: 'Information architecture, visual direction, and key technical decisions.',
-  },
-  {
-    num: '03',
-    label: 'CODE & INTEGRATIONS',
-    title: 'The build',
-    summary: 'Clean custom development, workflows, and responsive checks across devices.',
-  },
-  {
-    num: '04',
-    label: 'LAUNCH & HANDOVER',
-    title: 'The outcome',
-    summary: 'What shipped at launch, complete code handover, and documented results.',
-  },
-];
-
-// Step i fills strictly when the progress line head reaches circle i (0, 1/3, 2/3, 1)
-const ANATOMY_THRESHOLDS = [0.03, 1 / 3 - 0.01, 2 / 3 - 0.01, 0.975] as const;
+const WORK_BREADCRUMB_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://junxion.dev/' },
+    { '@type': 'ListItem', position: 2, name: 'Work', item: 'https://junxion.dev/work' },
+  ],
+};
 
 export function Portfolio() {
   const reducedMotion = useReducedMotion();
@@ -88,20 +67,6 @@ export function Portfolio() {
       (project) => project.status === 'live' && project.label === activeFilter
     );
   }, [hasFilterBar, activeFilter, allSlots]);
-
-  // Scroll-linked bidirectional progression for "Inside every case study"
-  const anatomySectionRef = useRef<HTMLElement>(null);
-  const {
-    progress: anatomyProgress,
-    tipPosition: anatomyTipPos,
-    tipOpacity: anatomyTipOpacity,
-    filledCount: anatomyFilledCount,
-  } = useScrollSteps({
-    targetRef: anatomySectionRef,
-    thresholds: ANATOMY_THRESHOLDS,
-    offset: ['start 85%', 'end 72%'],
-    reducedMotion,
-  });
 
   // Damped pointer-following preview state (CSS custom properties only)
   const listRef = useRef<HTMLDivElement>(null);
@@ -242,10 +207,11 @@ export function Portfolio() {
   return (
     <div className="bg-ink text-pureWhite">
       <SeoHead
-        title="Our Work | JUNXION Digital Studio"
+        title="Our Work | Websites & Systems — JUNXION Gujranwala"
         description={WORK_SEO_DESCRIPTION}
         canonicalPath="/work"
         noIndex={!isWorkVisible}
+        jsonLd={WORK_BREADCRUMB_SCHEMA}
       />
 
       {/* 1. DARK GALLERY HERO ("Work.") */}
@@ -677,127 +643,8 @@ export function Portfolio() {
         </div>
       </section>
 
-      {/* 3. ANATOMY STRIP ("Inside every case study") — Pure White with Rounded Top Corners */}
-      <div className="bg-ink">
-        <section
-          ref={anatomySectionRef}
-          id="how-a-case-study-reads"
-          aria-labelledby="how-a-case-study-reads-heading"
-          className="scroll-mt-24 rounded-t-card-lg bg-pureWhite py-14 text-ink md:py-24"
-        >
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <div className="max-w-2xl">
-              <div className="flex items-center gap-2.5">
-                <span className="h-0.5 w-4 bg-electricLime" aria-hidden="true" />
-                <span className="font-mono text-xs uppercase tracking-technical text-softGraphite">
-                  Structure
-                </span>
-              </div>
-
-              <h2
-                id="how-a-case-study-reads-heading"
-                className="font-section-h2 mt-3 font-bold text-ink"
-              >
-                Inside every case study
-              </h2>
-            </div>
-
-            <div className="relative mt-12">
-              {/* Desktop Horizontal Rail (>= 1024px): 2px borderNeutral track + 3px ink progress line + electricLime leading glow dot */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute left-[22px] top-[21px] hidden h-[3px] w-[calc(75%+24px)] lg:block"
-              >
-                <div className="mt-[0.5px] h-[2px] w-full bg-borderNeutral" />
-                <motion.div
-                  style={{ scaleX: reducedMotion ? 1 : anatomyProgress }}
-                  className="absolute inset-0 h-[3px] w-full origin-left bg-ink"
-                />
-                <motion.span
-                  style={{ left: anatomyTipPos, opacity: anatomyTipOpacity }}
-                  className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink bg-electricLime"
-                />
-              </div>
-
-              {/* Mobile / Tablet Vertical Rail (< 1024px): 2px borderNeutral track + 3px ink scaleY line + electricLime dot */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-[72px] left-[20.5px] top-[22px] w-[3px] sm:bottom-[52px] lg:hidden"
-              >
-                <div className="mx-auto h-full w-[2px] bg-borderNeutral" />
-                <motion.div
-                  style={{ scaleY: reducedMotion ? 1 : anatomyProgress }}
-                  className="absolute inset-0 w-[3px] origin-top bg-ink"
-                />
-                <motion.span
-                  style={{ top: anatomyTipPos, opacity: anatomyTipOpacity }}
-                  className="absolute left-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink bg-electricLime"
-                />
-              </div>
-
-              <ol className="space-y-9 pl-14 sm:pl-16 lg:grid lg:grid-cols-4 lg:gap-8 lg:space-y-0 lg:pl-0">
-                {CASE_STUDY_ANATOMY.map((step, idx) => {
-                  const isFilled = idx < anatomyFilledCount;
-
-                  return (
-                    <li
-                      key={step.num}
-                      data-anatomy-step={step.num}
-                      data-filled={isFilled ? 'true' : 'false'}
-                      className="relative border-b border-borderNeutral pb-8 last:border-b-0 last:pb-0 lg:border-b-0 lg:pb-0"
-                    >
-                      {/* Step Indicator Circle */}
-                      <div
-                        aria-hidden="true"
-                        className={`absolute -left-14 top-0 z-10 flex h-11 w-11 items-center justify-center rounded-full border-2 font-mono text-xs transition-colors duration-200 sm:-left-16 lg:relative lg:left-0 lg:top-0 ${
-                          isFilled
-                            ? 'border-ink bg-electricLime font-bold text-ink'
-                            : 'border-borderNeutral bg-pureWhite font-medium text-ink/60'
-                        }`}
-                      >
-                        <span className="relative">{step.num}</span>
-                        {isFilled && (
-                          <Check
-                            className="absolute -right-1 -top-1 h-4 w-4 rounded-full border border-pureWhite bg-ink p-0.5 text-electricLime"
-                            strokeWidth={3}
-                          />
-                        )}
-                      </div>
-
-                      {/* Static Crisp Typography (transitions color only, >= 4.8:1 contrast even unfilled) */}
-                      <div className="pt-1 lg:pt-5">
-                        <span
-                          className={`block font-mono text-xs font-semibold uppercase tracking-technical transition-colors duration-200 ${
-                            isFilled ? 'text-ink' : 'text-ink/60'
-                          }`}
-                        >
-                          {step.num} · {step.label}
-                        </span>
-
-                        <h3
-                          className={`mt-2 font-display text-lg font-bold tracking-editorial transition-colors duration-200 sm:text-xl ${
-                            isFilled ? 'text-ink' : 'text-ink/60'
-                          }`}
-                        >
-                          {step.title}
-                        </h3>
-
-                        <p
-                          className={`mt-1.5 text-sm leading-relaxed transition-colors duration-200 sm:text-[15px] ${
-                            isFilled ? 'text-ink' : 'text-ink/60'
-                          }`}
-                        >
-                          {step.summary}
-                        </p>
-                      </div>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-          </div>
-        </section>
-      </div>
+      {/* 3. PINNED VISUAL ANATOMY STORY ("Inside every case study") */}
+      <WorkAnatomyStory />
 
       {/* 4. PARAMETERISED LIME CTA BAND WITH MINI BRIEF CARD */}
       <FinalCtaBand

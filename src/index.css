@@ -20,6 +20,15 @@
   line-gap-override: 0%;
 }
 
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  src: local('Georgia');
+  size-adjust: 90%;
+  ascent-override: 98%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
 :root {
   --color-ink: #141512;
   --color-warm-canvas: #F4F1E9;
@@ -61,25 +70,26 @@
 }
 
 .font-display-hero {
-  font-family: 'Space Grotesk', system-ui, sans-serif;
-  font-size: clamp(2.25rem, 4.75vw, 4.25rem);
+  font-family: 'Space Grotesk', 'Space Grotesk Fallback', system-ui, sans-serif;
+  font-size: clamp(2.5rem, 5.5vw, 4.75rem);
   font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
+  letter-spacing: -0.03em;
+  line-height: 1.03;
 }
 
 .font-section-h2 {
-  font-family: 'Space Grotesk', system-ui, sans-serif;
-  font-size: clamp(1.9rem, 3.8vw, 3.25rem);
+  font-family: 'Space Grotesk', 'Space Grotesk Fallback', system-ui, sans-serif;
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   line-height: 1.08;
 }
 
 .font-body-fluid {
-  font-family: 'DM Sans', system-ui, sans-serif;
-  font-size: clamp(0.97rem, 1.08vw, 1.08rem);
+  font-family: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif;
+  font-size: clamp(1rem, 1.06vw, 1.0625rem);
   line-height: 1.65;
+  max-width: 66ch;
 }
 
 .bg-architectural-grid {
@@ -142,7 +152,7 @@
   width: 45%;
   background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.42) 50%, transparent 100%);
   transform: translateX(-160%);
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.65s cubic-bezier(0.28, 0.11, 0.32, 1);
   pointer-events: none;
 }
 

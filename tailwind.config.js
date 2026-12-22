@@ -15,7 +15,7 @@ export default {
       fontFamily: {
         sans: ['"DM Sans"', '"DM Sans Fallback"', 'system-ui', 'sans-serif'],
         display: ['"Space Grotesk"', '"Space Grotesk Fallback"', 'system-ui', 'sans-serif'],
-        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        serif: ['"Instrument Serif"', '"Instrument Serif Fallback"', 'Georgia', 'serif'],
       },
       borderRadius: {
         card: '20px',

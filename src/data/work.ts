@@ -24,6 +24,12 @@ export interface Project {
  */
 export const HIDE_WORK_UNTIL_FIRST_PROJECT = false;
 
+/**
+ * Optional toggle to feature a factual self-build entry for junxion.dev on /work.
+ * Kept `false` by default until explicitly enabled by the studio owner.
+ */
+export const SHOW_OWN_SITE_STUDIO_PROJECT = false;
+
 const DEFAULT_PLACEHOLDERS: Project[] = [
   {
     slug: 'case-study-01',

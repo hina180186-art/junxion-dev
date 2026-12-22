@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motio
 import { ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { JUNXION_EASE, useDesktopFinePointer, useReducedMotion } from './MotionPrimitives';
+import { ScrollProgress } from '../lib/motion';
 import { getWhatsappUrl, SITE_CONFIG } from '../config/site';
 import { trackEvent } from '../lib/analytics';
 import { isWorkVisible } from '../data/work';
@@ -61,9 +62,19 @@ function MagneticNavCta({ to }: { to: string }) {
 export function Navbar() {
   const [openPathname, setOpenPathname] = useState<string | null>(null);
   const [hoveredPath, setHoveredPath] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const reducedMotion = useReducedMotion();
   const mobileOpen = openPathname === location.pathname;
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const setMobileOpen = (open: boolean) => {
     setOpenPathname(open ? location.pathname : null);
@@ -82,7 +93,7 @@ export function Navbar() {
     );
 
   const whatsappHref = getWhatsappUrl(
-    `Hello, I am interested in starting a project with ${SITE_CONFIG.studioName}.`
+    `Hi JUNXION, we'd like to discuss a project.`
   );
   const { availability } = SITE_CONFIG;
   const statusText = availability.acceptingProjects
@@ -91,8 +102,19 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full bg-[#F4F1E9]/90 backdrop-blur-xl border-b border-[#DDDAD0]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-[76px] flex items-center justify-between gap-4">
+      <ScrollProgress />
+      <header
+        className={`sticky top-0 z-40 w-full transition-[background-color,border-color,backdrop-filter] duration-200 ${
+          scrolled
+            ? 'bg-warmCanvas/95 backdrop-blur-xl border-b border-borderNeutral shadow-[0_6px_20px_-14px_rgba(20,21,18,0.18)]'
+            : 'bg-warmCanvas/95 backdrop-blur-md border-b border-borderNeutral/80'
+        }`}
+      >
+        <div
+          className={`max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 flex items-center justify-between gap-4 transition-[height] duration-200 ${
+            scrolled ? 'h-16' : 'h-16 sm:h-[76px]'
+          }`}
+        >
           <Link
             to="/"
             aria-label="JUNXION Home"

@@ -32,8 +32,8 @@ const PAIRED_COMPARISON: ComparisonPair[] = [
   {
     num: '04',
     otherOption: 'Passed off to junior contractors',
-    junxionTitle: 'Single-Point Executive Ownership',
-    proofNote: 'One accountable lead oversees strategy, design, code, and final QA.',
+    junxionTitle: 'One Accountable Lead',
+    proofNote: 'One lead oversees strategy, design, code, and final QA from kickoff to launch.',
   },
   {
     num: '05',
@@ -47,7 +47,7 @@ function StudioStandardsButton() {
   return (
     <Link
       to="/studio"
-      className="group inline-flex min-h-[48px] items-center gap-2 rounded-full border border-ink bg-ink px-6 py-3 text-sm font-semibold text-pureWhite transition-colors hover:bg-electricLime hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-pureWhite"
+      className="group inline-flex min-h-[48px] items-center gap-2 rounded-full border border-ink bg-ink px-6 py-3 text-sm font-semibold text-pureWhite transition-colors hover:bg-electricLime hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-warmCanvas"
     >
       <span>See Studio Standards</span>
       <ArrowUpRight
@@ -67,26 +67,23 @@ export function ComparisonSection() {
   return (
     <section
       aria-labelledby="comparison-heading"
-      className="relative overflow-x-clip border-b border-borderNeutral bg-pureWhite py-14 text-ink md:py-24"
+      className="relative overflow-x-clip rounded-t-[28px] md:rounded-t-[32px] bg-warmCanvas py-16 text-ink md:py-24"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
-          {/* Left Sticky Header + CTA on Desktop (approx. 40% width) */}
-          <div className="lg:sticky lg:top-28 lg:col-span-5">
+          {/* Left Sticky Header + CTA on Desktop */}
+          <div className="lg:sticky lg:top-24 lg:col-span-5">
             <Reveal>
-              <div className="flex items-center gap-2.5">
-                <span className="h-0.5 w-4 bg-electricLime" aria-hidden="true" />
-                <span className="font-mono text-xs uppercase tracking-technical text-softGraphite">
-                  Why JUNXION
-                </span>
-              </div>
+              <p className="font-mono text-xs uppercase tracking-technical text-ink/70">
+                — Why JUNXION
+              </p>
               <h2
                 id="comparison-heading"
                 className="font-section-h2 mt-3 font-bold text-ink"
               >
                 What you actually get with us.
               </h2>
-              <p className="mt-4 max-w-md text-[15px] leading-relaxed text-softGraphite sm:text-base">
+              <p className="mt-4 max-w-md text-base leading-relaxed text-ink/75">
                 Hover or tap any row to compare common agency friction against our fixed studio
                 standards.
               </p>
@@ -138,10 +135,10 @@ export function ComparisonSection() {
                     }}
                     onFocus={() => setActiveIndex(idx)}
                     onClick={() => setActiveIndex(idx)}
-                    className={`grid w-full grid-cols-1 items-stretch gap-3 rounded-card border p-4 text-left transition-[border-color,background-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink md:grid-cols-12 md:items-center md:gap-3 md:p-5 ${
+                    className={`grid w-full grid-cols-1 items-stretch gap-3 rounded-[20px] border p-4 text-left transition-[border-color,background-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink md:grid-cols-12 md:items-center md:gap-3 md:p-5 ${
                       isActive
-                        ? 'border-ink bg-warmCanvas shadow-card'
-                        : 'border-borderNeutral bg-warmCanvas/50 hover:border-ink/40'
+                        ? 'border-ink bg-pureWhite shadow-card'
+                        : 'border-borderNeutral bg-pureWhite/80 hover:border-ink/40'
                     }`}
                   >
                     {/* Left Side (Full Contrast Text Always) */}

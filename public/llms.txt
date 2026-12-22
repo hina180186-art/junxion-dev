@@ -4,35 +4,37 @@
 
 ## Overview
 
-JUNXION Digital Studio (`https://junxion.dev`) designs and engineers custom websites, online stores, web and mobile applications, visual brand systems, ad creatives, and automated WhatsApp workflows. Every project works with one clear point of contact from the first call through launch day and full source handover.
+JUNXION Digital Studio (`https://junxion.dev`) designs and engineers custom websites, online stores, web applications, visual brand systems, ad creatives, and automated WhatsApp workflows. Every project works with one clear point of contact from the first call through launch day and full source handover.
 
 ## Core Services
 
-### BUILD — Digital Products
-- **Website Design & Development:** Custom-coded responsive business websites built for clarity, fast loading, and lead conversion.
-- **E-commerce:** Online storefronts with clean product architecture, structured navigation, and mobile checkout flows.
-- **App Development:** Custom web applications, customer portals, and business software workflows.
+### BUILD
+- **Website Design & Development:** Custom-coded responsive business sites and landing pages engineered for fast loading, clarity, and enquiries.
+- **E-commerce Stores:** Fast online storefronts with structured product catalogues and mobile checkout flows.
+- **Apps & Web Platforms:** Custom dashboards, client portals, and internal tools built around real workflows.
+- **Automation & WhatsApp Systems:** Repetitive enquiry intake, notifications, and routing connected directly to WhatsApp.
 
-### BRAND — Identity & Visuals
-- **Branding & Logos:** Logo marks, typography, color systems, and brand guidelines.
-- **Posters & Social Creatives:** Launch posters, social campaign graphics, and print-ready artwork.
+### BRAND
+- **Branding & Logo Systems:** Wordmark, typography, colour system, brand guidelines (PDF), and stationery kit.
+- **Social Media & Print Creatives:** Posters, post designs, and story templates delivered ready to publish (creative delivery only; no social account management).
 
-### GROW — Search, Creatives & Automation
-- **SEO:** Semantic HTML structure, metadata, technical speed, and search-ready site architecture.
-- **Paid Ads Creative:** Ad visual production and copy formatting built for paid social campaigns (creative production only, not ad account management).
-- **AI Ads (UGC & Product Visuals):** Product visuals and campaign creative variants formatted for digital ads.
-- **AI & WhatsApp Automation:** Enquiry routing, booking confirmations, and structured customer follow-ups connected to WhatsApp.
+### GROW
+- **Technical & On-Page SEO Foundations:** Search-ready architecture, semantic HTML, metadata, structured JSON-LD data, XML sitemap, and Core Web Vitals checks.
+- **Ad Creatives for Meta & Google:** Static and motion ad creatives with copy formatted for Meta and Google campaigns (creative production only — not ongoing ad account management or media buying).
+- **AI Product Visuals:** Refined product scenes and lifestyle sets created without a traditional studio shoot.
 
 ## Typical Scope by Business Type
 
-Illustrative scope areas cover Clinics, Gyms, Restaurants, Shops, Real Estate, and Startups. Exact deliverables depend on the written scope agreed for each project.
+Sample starting scopes cover Clinics, Gyms, Restaurants, Shops, Real Estate, and Startups. Every build is custom-scoped in writing around actual project goals.
 
-## How Projects Work
+## How We Quote & Working Agreements
 
-1. **Brief & 24-Hour Reply:** Share goals, needed services, budget range, and timeline via `/contact` or WhatsApp. Replies arrive within 24 hours.
-2. **Written Fixed Quote:** Scope, pages, features, timeline, and price are confirmed in writing before any work starts.
-3. **Checkpoint Previews:** Live staging links are shared at agreed checkpoints so feedback happens early.
-4. **Full Handover:** Source code, build files, domain setup, and hosting accounts belong to the client at launch.
+1. **Brief & 24-Hour Reply:** Share goals, needed services, and contact details via `/contact` or WhatsApp. We reply within 24 hours.
+2. **Written Fixed Quote:** Scope, pages, features, timeline, and price are locked in writing before any work starts.
+3. **Checkpoint Previews:** Live progress is shared at agreed checkpoints so feedback happens early.
+4. **Full Handover:** Source code, design files, domains, and hosting accounts belong to the client at launch.
+
+What we do not do: No off-the-shelf template swaps, no surprise charges, no agency-held client logins, and no ad account management.
 
 ## Public Pages
 
