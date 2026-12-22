@@ -1,16 +1,17 @@
 ﻿import { type MouseEvent as ReactMouseEvent, useEffect, useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SeoHead, DEFAULT_SEO_TITLE, DEFAULT_SEO_DESCRIPTION } from '../components/SeoHead';
 import {
   useDesktopFinePointer,
   useIsDesktop,
   useReducedMotion,
 } from '../components/MotionPrimitives';
-import { ParallaxLayer, ScrubText } from '../lib/motion';
+import { ParallaxLayer } from '../lib/motion';
 import { HeroShowcaseLazy } from '../components/home/HeroShowcaseLazy';
 import { ServicesPillarBand } from '../components/home/ServicesPillarBand';
+import { CapabilityShowcase } from '../components/home/CapabilityShowcase';
 import { SelectedWorkSection } from '../components/home/SelectedWorkSection';
 import { TestimonialsSection } from '../components/home/TestimonialsSection';
 import { ComparisonSection } from '../components/home/ComparisonSection';
@@ -167,17 +168,17 @@ export function Home() {
                   />
                 </Link>
 
-                <Link
-                  to="/services"
+                <a
+                  href="#capability-showcase"
                   className="group inline-flex min-h-[48px] shrink-0 whitespace-nowrap items-center justify-center gap-2 rounded-full border border-borderNeutral bg-pureWhite px-7 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-warmCanvas"
                 >
-                  <span>Explore Services</span>
-                  <ArrowUpRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  <span>See Live Previews</span>
+                  <ArrowDown
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5"
                     strokeWidth={1.75}
                     aria-hidden="true"
                   />
-                </Link>
+                </a>
               </div>
             </motion.div>
 
@@ -218,6 +219,9 @@ export function Home() {
 
       {/* 3. SERVICES BENTO BAND (#141512 Ink Sheet) */}
       <ServicesPillarBand />
+
+      {/* 3B. INTERACTIVE LIVE CAPABILITY SHOWCASE (Pure White Sheet) */}
+      <CapabilityShowcase />
 
       {/* 4. SELECTED WORK (Hidden automatically while liveCount === 0) */}
       <SelectedWorkSection />
@@ -270,12 +274,12 @@ export function Home() {
                         className="aspect-[4/5] w-full object-cover object-top"
                       />
                     </picture>
-                    <div className="flex items-center justify-between gap-3 border-t border-warmCanvas/15 bg-ink px-6 py-4">
+                    <div className="flex items-center justify-between gap-3 border-t border-warmCanvas/15 bg-ink px-6 pt-4 pb-5">
                       <div>
-                        <p className="font-display text-base font-bold text-pureWhite leading-tight">
+                        <p className="font-display text-base font-bold text-pureWhite leading-snug">
                           {SITE_CONFIG.directorName}
                         </p>
-                        <p className="text-xs text-warmCanvas/75 mt-0.5">
+                        <p className="text-xs text-warmCanvas/80 mt-0.5 leading-snug">
                           Creative &amp; Technical Director
                         </p>
                       </div>
@@ -299,10 +303,11 @@ export function Home() {
               </h2>
 
               <div className="mt-6 max-w-2xl">
-                <ScrubText
-                  text="Every JUNXION project is led by a creative and technical director from the first call to launch day. Strategy, design, and engineering stay under one direction, so nothing gets lost between steps and every decision is owned."
-                  className="font-display text-lg sm:text-xl lg:text-2xl leading-[1.45] font-medium text-ink tracking-tight"
-                />
+                <p className="font-display text-lg sm:text-xl lg:text-2xl leading-[1.45] font-medium text-ink tracking-tight">
+                  Every JUNXION project is led by a creative and technical director from the first
+                  call to launch day. Strategy, design, and engineering stay under one direction, so
+                  nothing gets lost between steps and every decision is owned.
+                </p>
               </div>
 
               <ul className="mt-7 flex flex-wrap gap-2.5">

@@ -524,49 +524,10 @@ export function Contact() {
                 />
               </div>
             </div>
-
-            {/* "Who you'll hear from" Trust Card */}
-            <div className="rounded-[24px] md:rounded-[28px] border border-borderNeutral bg-pureWhite p-6 shadow-card">
-              <p className="font-mono text-xs uppercase tracking-technical text-ink/70 mb-4">
-                — Who you&apos;ll hear from
-              </p>
-              <div className="flex items-start gap-4">
-                <ZoomFrame className="w-20 shrink-0 rounded-[16px] border border-ink bg-ink">
-                  <picture>
-                    <source type="image/avif" srcSet="/images/director-mohid-480.avif" />
-                    <source type="image/webp" srcSet="/images/director-mohid-480.webp" />
-                    <img
-                      src="/images/director-mohid-480.webp"
-                      alt="Mr. Mohid, Creative and Technical Director"
-                      width={480}
-                      height={600}
-                      loading="lazy"
-                      decoding="async"
-                      className="aspect-[4/5] w-full object-cover object-top"
-                    />
-                  </picture>
-                </ZoomFrame>
-                <div className="min-w-0">
-                  <p className="font-display text-base font-bold text-ink leading-tight">
-                    {SITE_CONFIG.directorName}
-                  </p>
-                  <p className="text-xs text-ink/70 mt-0.5">Creative &amp; Technical Director</p>
-                  <p className="mt-2.5 text-sm text-ink/80 leading-relaxed">
-                    Every enquiry gets a reply within 24 hours on WhatsApp or email.
-                  </p>
-                </div>
-              </div>
-              <div className="mt-4 pt-4 border-t border-borderNeutral space-y-1 text-xs text-ink/70">
-                <p className="font-medium text-ink">
-                  Gujranwala, Pakistan · Serving clients worldwide
-                </p>
-                <p>Your details stay private. No newsletters.</p>
-              </div>
-            </div>
           </aside>
 
-          {/* 2-STEP GUIDED BRIEF FORM (First on < lg mobile, Right on >= lg desktop) */}
-          <div className="order-1 lg:order-2 lg:col-span-7">
+          {/* 2-STEP GUIDED BRIEF FORM + BALANCED TRUST CARD (First on < lg mobile, Right on >= lg desktop) */}
+          <div className="order-1 lg:order-2 lg:col-span-7 space-y-6">
             <div className="rounded-[24px] md:rounded-[28px] border border-borderNeutral bg-pureWhite p-6 sm:p-8 lg:p-9 shadow-card">
               {/* Progress Indicator */}
               {submitStatus !== 'success' && (
@@ -1022,6 +983,48 @@ export function Contact() {
                   </p>
                 </form>
               )}
+            </div>
+
+            {/* "Who you'll hear from" Trust Card — balanced underneath the form on desktop */}
+            <div className="rounded-[24px] md:rounded-[28px] border border-borderNeutral bg-pureWhite p-6 shadow-card">
+              <p className="font-mono text-xs uppercase tracking-technical text-ink/70 mb-4">
+                — Who you&apos;ll hear from
+              </p>
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div className="flex items-center gap-4 min-w-0 flex-1">
+                  <ZoomFrame className="w-16 shrink-0 rounded-[14px] border border-ink bg-ink">
+                    <picture>
+                      <source type="image/avif" srcSet="/images/director-mohid-480.avif" />
+                      <source type="image/webp" srcSet="/images/director-mohid-480.webp" />
+                      <img
+                        src="/images/director-mohid-480.webp"
+                        alt="Mr. Mohid, Creative and Technical Director"
+                        width={480}
+                        height={600}
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[4/5] w-full object-cover object-top"
+                      />
+                    </picture>
+                  </ZoomFrame>
+                  <div className="min-w-0">
+                    <p className="font-display text-base font-bold text-ink leading-snug">
+                      {SITE_CONFIG.directorName}
+                    </p>
+                    <p className="text-xs text-ink/75 mt-0.5 leading-snug">
+                      Creative &amp; Technical Director
+                    </p>
+                    <p className="mt-1.5 text-sm text-ink/80 leading-relaxed">
+                      Every enquiry gets a reply within 24 hours on WhatsApp or email.
+                    </p>
+                  </div>
+                </div>
+                <div className="sm:border-l sm:border-borderNeutral sm:pl-5 text-xs text-ink/75 space-y-1 shrink-0">
+                  <p className="font-semibold text-ink">Gujranwala, Pakistan</p>
+                  <p>Serving clients worldwide</p>
+                  <p>Private · No newsletters</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

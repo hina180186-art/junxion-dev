@@ -7,7 +7,6 @@ import {
   MouseEvent as ReactMouseEvent,
 } from 'react';
 import {
-  AnimatePresence,
   motion,
   useMotionValue,
   useReducedMotion as useFramerReducedMotion,
@@ -429,7 +428,7 @@ export function ScrollProgressLine({
 }
 
 /**
- * Subtle short route fade transition respecting prefers-reduced-motion.
+ * Enter-only route fade transition (avoids AnimatePresence mode="wait" deadlock with React.lazy + Suspense).
  */
 export function RouteTransition({
   children,
@@ -441,21 +440,18 @@ export function RouteTransition({
   const reduced = useReducedMotion();
 
   if (reduced) {
-    return <>{children}</>;
+    return <div key={routeKey}>{children}</div>;
   }
 
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.div
-        key={routeKey}
-        initial={{ opacity: 0.92 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0.96 }}
-        transition={{ duration: 0.16, ease: JUNXION_EASE }}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
+    <motion.div
+      key={routeKey}
+      initial={{ opacity: 0.96 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.18, ease: JUNXION_EASE }}
+    >
+      {children}
+    </motion.div>
   );
 }
 

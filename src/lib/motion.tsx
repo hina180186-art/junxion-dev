@@ -263,23 +263,10 @@ export function MonotonicStepRail({
   if (orientation === 'horizontal') {
     return (
       <div className={`relative ${className}`}>
-        {/* Horizontal rail (desktop) */}
+        {/* Mobile vertical rail */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute left-5 right-5 top-5 hidden h-[2px] md:block ${
-            isDark ? 'bg-warmCanvas/20' : 'bg-borderNeutral'
-          }`}
-        >
-          <motion.div
-            style={{ scaleX: reducedMotion ? 1 : progress }}
-            className={`h-full w-full origin-left ${isDark ? 'bg-electricLime' : 'bg-ink'}`}
-          />
-        </div>
-
-        {/* Vertical rail (mobile) */}
-        <div
-          aria-hidden="true"
-          className={`pointer-events-none absolute bottom-10 left-[19px] top-5 w-[2px] md:hidden ${
+          className={`pointer-events-none absolute bottom-12 left-[19px] top-5 w-[2px] md:hidden ${
             isDark ? 'bg-warmCanvas/20' : 'bg-borderNeutral'
           }`}
         >
@@ -292,7 +279,7 @@ export function MonotonicStepRail({
         <ol className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-6">
           {steps.map((step, idx) => {
             const isComplete = reducedMotion || idx <= activeIndex;
-            const isCurrent = idx === activeIndex;
+            const isLast = idx === steps.length - 1;
             return (
               <li
                 key={step.num}
@@ -300,30 +287,56 @@ export function MonotonicStepRail({
                 data-complete={isComplete ? 'true' : 'false'}
                 className="relative pl-14 md:pl-0"
               >
-                <span
-                  aria-hidden="true"
-                  className={`absolute left-0 top-0 z-10 flex h-10 w-10 items-center justify-center rounded-full border-2 font-mono text-xs font-bold tabular-nums transition-colors duration-200 md:relative md:mb-5 ${
-                    isComplete
-                      ? isDark
-                        ? 'border-electricLime bg-electricLime text-ink'
-                        : 'border-ink bg-electricLime text-ink'
-                      : isDark
-                      ? 'border-warmCanvas/30 bg-ink text-warmCanvas/75'
-                      : 'border-borderNeutral bg-pureWhite text-ink/70'
-                  }`}
-                >
-                  {step.num}
-                </span>
+                {/* Circle row with connector precisely centered at top-1/2 (never slicing circle borders) */}
+                <div className="absolute left-0 top-0 md:relative md:mb-5 md:flex md:items-center">
+                  <span
+                    aria-hidden="true"
+                    className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 font-mono text-xs font-bold tabular-nums transition-colors duration-200 ${
+                      isComplete
+                        ? isDark
+                          ? 'border-electricLime bg-electricLime text-ink'
+                          : 'border-ink bg-electricLime text-ink'
+                        : isDark
+                        ? 'border-warmCanvas/30 bg-ink text-warmCanvas/75'
+                        : 'border-borderNeutral bg-pureWhite text-ink/70'
+                    }`}
+                  >
+                    {step.num}
+                  </span>
+                  {!isLast && (
+                    <div
+                      aria-hidden="true"
+                      className={`hidden md:block absolute left-10 right-[-24px] top-1/2 -translate-y-1/2 h-[2px] ${
+                        isDark ? 'bg-warmCanvas/20' : 'bg-borderNeutral'
+                      }`}
+                    >
+                      <motion.div
+                        initial={false}
+                        animate={{
+                          scaleX: reducedMotion
+                            ? 1
+                            : idx < activeIndex
+                            ? 1
+                            : 0,
+                        }}
+                        transition={{ duration: reducedMotion ? 0 : 0.25, ease: MOTION_EASE }}
+                        className={`h-full w-full origin-left ${
+                          isDark ? 'bg-electricLime' : 'bg-ink'
+                        }`}
+                      />
+                    </div>
+                  )}
+                </div>
                 <h3
                   className={`font-display text-lg font-bold tracking-tight transition-colors duration-200 ${
                     isDark ? 'text-pureWhite' : 'text-ink'
-                  } ${isCurrent && !reducedMotion ? 'opacity-100' : isComplete ? 'opacity-100' : 'opacity-75'}`}
+                  }`}
                 >
                   {step.title}
                 </h3>
                 <p
                   className={`mt-2 text-sm leading-relaxed transition-colors duration-200 ${
-                    isDark ? 'text-warmCanvas/80' : 'text-ink/70'
+                    isDark ? 'text-warmCanvas/80' : 'text-ink/75'
                   }`}
                 >
                   {step.description}
@@ -390,30 +403,16 @@ export function MonotonicStepRail({
                     }
                   : {})}
               >
-                <div className="flex items-baseline gap-3">
-                  <span
-                    className={`font-mono text-xs font-semibold uppercase tracking-technical tabular-nums ${
-                      isComplete
-                        ? isDark
-                          ? 'text-electricLime'
-                          : 'text-ink'
-                        : isDark
-                        ? 'text-warmCanvas/70'
-                        : 'text-ink/70'
-                    }`}
-                  >
-                    {step.num}
-                  </span>
-                  <h3
-                    className={`font-display text-xl font-bold tracking-tight transition-opacity duration-200 sm:text-2xl ${
-                      isDark ? 'text-pureWhite' : 'text-ink'
-                    } ${isCurrent || isComplete ? 'opacity-100' : 'opacity-75'}`}
-                  >
-                    {step.title}
-                  </h3>
-                </div>
+                {/* Single crisp number inside the circle ONLY (no duplicate 01 01 prefix) */}
+                <h3
+                  className={`font-display text-xl font-bold tracking-tight transition-opacity duration-200 sm:text-2xl ${
+                    isDark ? 'text-pureWhite' : 'text-ink'
+                  } ${isCurrent || isComplete ? 'opacity-100' : 'opacity-80'}`}
+                >
+                  {step.title}
+                </h3>
                 <p
-                  className={`mt-2 max-w-xl text-sm leading-relaxed transition-colors duration-200 sm:text-base ${
+                  className={`mt-1.5 max-w-xl text-sm leading-relaxed transition-colors duration-200 sm:text-base ${
                     isDark
                       ? isComplete
                         ? 'text-warmCanvas/90'
@@ -588,8 +587,8 @@ export function BentoTile({
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={REVEAL_VIEWPORT}
       transition={{
-        duration: reducedMotion ? 0 : MOTION_DURATION.micro,
-        delay: reducedMotion ? 0 : Math.min(index, 5) * 0.055,
+        duration: reducedMotion ? 0 : 0.36,
+        delay: reducedMotion ? 0 : Math.min(index, 5) * 0.03,
         ease: MOTION_EASE,
       }}
       whileHover={reducedMotion || !finePointer ? undefined : { scale: 1.012 }}

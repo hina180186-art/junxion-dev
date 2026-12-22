@@ -8,7 +8,6 @@ import {
   BentoTile,
   MOTION_EASE,
   REVEAL_VIEWPORT,
-  ScrubText,
   StickyStack,
   ZoomFrame,
   useReducedMotion,
@@ -116,10 +115,11 @@ export function Studio() {
             </h1>
 
             <div className="mt-8 max-w-3xl">
-              <ScrubText
-                text="JUNXION is a digital studio partnering with business owners to design and engineer websites, online stores, web apps, brand systems, and WhatsApp automation with direct accountability from kickoff to launch."
-                className="font-display text-xl sm:text-2xl leading-[1.45] font-medium text-ink tracking-tight"
-              />
+              <p className="font-display text-xl sm:text-2xl leading-[1.45] font-medium text-ink tracking-tight opacity-100">
+                JUNXION is a digital studio partnering with business owners to design and engineer
+                websites, online stores, web apps, brand systems, and WhatsApp automation with
+                direct accountability from kickoff to launch.
+              </p>
             </div>
           </div>
         </div>
@@ -153,6 +153,24 @@ export function Studio() {
                   borderless
                   ariaLabel="Direct execution flow from discovery through launch"
                 />
+              </div>
+
+              {/* Engineering & Craft Standards Bar */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                {[
+                  'Custom React & TypeScript',
+                  'Mobile-First Responsive QA',
+                  'Direct 24h Communication',
+                  '100% Client-Owned Code & Accounts',
+                ].map((standard) => (
+                  <div
+                    key={standard}
+                    className="flex items-center gap-2 rounded-[14px] border border-warmCanvas/15 bg-softGraphite/70 px-3.5 py-2.5 text-xs font-medium text-pureWhite"
+                  >
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-electricLime" aria-hidden="true" />
+                    <span>{standard}</span>
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -257,12 +275,12 @@ export function Studio() {
                       className="aspect-[4/5] w-full object-cover object-top"
                     />
                   </picture>
-                  <div className="flex items-center justify-between gap-3 border-t border-warmCanvas/15 bg-ink px-6 py-4">
+                  <div className="flex items-center justify-between gap-3 border-t border-warmCanvas/15 bg-ink px-6 pt-4 pb-5">
                     <div>
-                      <p className="font-display text-base font-bold text-pureWhite leading-tight">
+                      <p className="font-display text-base font-bold text-pureWhite leading-snug">
                         {SITE_CONFIG.directorName}
                       </p>
-                      <p className="text-xs text-warmCanvas/75 mt-0.5">
+                      <p className="text-xs text-warmCanvas/80 mt-0.5 leading-snug">
                         Creative &amp; Technical Director
                       </p>
                     </div>

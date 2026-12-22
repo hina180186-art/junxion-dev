@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useRef, useState } from 'react';
+﻿import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -22,13 +22,9 @@ import {
   BentoTile,
   LocalNav,
   MOTION_EASE,
-  MonotonicStepRail,
-  Pinned,
-  ScrollTrack,
   TILE_SPRING,
   ZoomFrame,
   useIsDesktop,
-  useMonotonicStepRail,
   useReducedMotion,
 } from '../lib/motion';
 import { trackEvent } from '../lib/analytics';
@@ -36,30 +32,29 @@ import { trackEvent } from '../lib/analytics';
 interface ServiceItem {
   id: string;
   title: string;
+  bestFor: string;
   desc: string;
   deliverables: string[];
   note?: string;
-  featured?: boolean;
 }
 
 const BUILD_SERVICES: ServiceItem[] = [
   {
     id: 'websites',
     title: 'Website Design & Development',
+    bestFor: 'Clinics, agencies & service businesses',
     desc: 'Custom-coded business sites and landing pages engineered for fast loading, clarity, and enquiries.',
-    featured: true,
     deliverables: [
       'Custom responsive design',
       'Clean React & TypeScript build',
       'Search-ready HTML, metadata & sitemap',
-      'Manageable content structure',
       'WhatsApp & validated enquiry flows',
-      'Launch and handover notes',
     ],
   },
   {
     id: 'ecommerce',
     title: 'E-commerce Stores',
+    bestFor: 'Retail brands & online shops',
     desc: 'Fast online storefronts with structured product catalogues and mobile checkout flows.',
     deliverables: [
       'Catalogue architecture & filters',
@@ -71,6 +66,7 @@ const BUILD_SERVICES: ServiceItem[] = [
   {
     id: 'apps',
     title: 'Apps & Web Platforms',
+    bestFor: 'Startups & operations teams',
     desc: 'Custom dashboards, client portals, and internal tools built around real workflows.',
     deliverables: [
       'User flows & wireframes',
@@ -82,6 +78,7 @@ const BUILD_SERVICES: ServiceItem[] = [
   {
     id: 'automation',
     title: 'Automation & WhatsApp Systems',
+    bestFor: 'High-enquiry local businesses',
     desc: 'Repetitive enquiry intake, notifications, and routing connected directly to WhatsApp.',
     deliverables: [
       'WhatsApp enquiry & booking flows',
@@ -96,8 +93,8 @@ const BRAND_SERVICES: ServiceItem[] = [
   {
     id: 'branding',
     title: 'Branding & Logo Systems',
+    bestFor: 'New launches & rebrands',
     desc: 'A wordmark and cohesive visual system ready for web, social profiles, and print.',
-    featured: true,
     deliverables: [
       'Logo suite & usage variants',
       'Colour and typography system',
@@ -108,6 +105,7 @@ const BRAND_SERVICES: ServiceItem[] = [
   {
     id: 'social-print',
     title: 'Social Media & Print Creatives',
+    bestFor: 'Campaigns & store promotions',
     desc: 'Posters, post designs, and story templates aligned to one identity, ready to publish.',
     note: 'Creative delivery only; no social account management.',
     deliverables: [
@@ -123,18 +121,19 @@ const GROW_SERVICES: ServiceItem[] = [
   {
     id: 'seo',
     title: 'Technical & On-Page SEO Foundations',
+    bestFor: 'Search visibility readiness',
     desc: 'Search-ready architecture, semantic HTML, metadata, structured data, and sitemap setup.',
-    featured: true,
     deliverables: [
       'Semantic HTML & heading hierarchy',
-      'Unique titles, meta descriptions & canonicals',
+      'Unique titles, descriptions & canonicals',
       'Structured JSON-LD schema setup',
-      'XML sitemap, robots & Core Web Vitals checks',
+      'XML sitemap & Core Web Vitals checks',
     ],
   },
   {
     id: 'ad-creatives',
     title: 'Ad Creatives for Meta & Google',
+    bestFor: 'Paid social & search tests',
     desc: 'Static and motion ad creatives with copy formatted for Meta and Google campaigns.',
     deliverables: [
       'Static & motion ad concepts',
@@ -146,6 +145,7 @@ const GROW_SERVICES: ServiceItem[] = [
   {
     id: 'ai-visuals',
     title: 'AI Product Visuals',
+    bestFor: 'E-commerce & catalogue launches',
     desc: 'Refined product scenes and lifestyle sets created without a traditional studio shoot.',
     deliverables: [
       'AI-generated product compositions',
@@ -298,7 +298,7 @@ const LOCAL_NAV_ITEMS = [
   { id: 'brand', label: 'Brand' },
   { id: 'grow', label: 'Grow' },
   { id: 'how-we-quote', label: 'How we quote' },
-  { id: 'typical-scope', label: 'Scope by business' },
+  { id: 'typical-scope', label: 'By business' },
 ] as const;
 
 const SERVICES_BREADCRUMB_SCHEMA = {
@@ -312,12 +312,14 @@ const SERVICES_BREADCRUMB_SCHEMA = {
 
 function ServiceCardContent({
   item,
+  pillarParam,
   index,
   isMobile,
   isOpen,
   onToggle,
 }: {
   item: ServiceItem;
+  pillarParam: 'build' | 'brand' | 'grow';
   index: number;
   isMobile: boolean;
   isOpen: boolean;
@@ -327,9 +329,13 @@ function ServiceCardContent({
     <BentoTile
       index={index}
       surface="paper"
-      className={`h-full flex flex-col justify-between ${item.featured ? 'md:col-span-2' : ''}`}
+      className="h-full flex flex-col justify-between gap-5"
     >
       <div>
+        <span className="inline-flex rounded-full border border-borderNeutral bg-warmCanvas px-3 py-1 font-mono text-xs text-ink/75 mb-3.5">
+          Best for: {item.bestFor}
+        </span>
+
         <h3 className="font-display text-xl sm:text-2xl font-bold text-ink tracking-tight">
           {item.title}
         </h3>
@@ -337,13 +343,8 @@ function ServiceCardContent({
           {item.desc}
         </p>
 
-        {/* Desktop always visible checklist */}
         {!isMobile ? (
-          <ul
-            className={`mt-6 pt-5 border-t border-borderNeutral grid gap-2.5 ${
-              item.featured ? 'sm:grid-cols-2' : 'grid-cols-1'
-            }`}
-          >
+          <ul className="mt-5 pt-5 border-t border-borderNeutral space-y-2.5">
             {item.deliverables.map((del) => (
               <li key={del} className="flex items-start gap-2.5 text-sm text-ink">
                 <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-ink bg-electricLime text-ink">
@@ -354,7 +355,6 @@ function ServiceCardContent({
             ))}
           </ul>
         ) : (
-          /* Mobile collapsible scope accordion so /services stays scannable */
           <div className="mt-4 pt-2 border-t border-borderNeutral">
             <AnimatedAccordion
               id={`service-scope-${item.id}`}
@@ -377,11 +377,20 @@ function ServiceCardContent({
         )}
       </div>
 
-      {item.note && (
-        <p className="mt-4 pt-3 border-t border-borderNeutral/80 text-xs text-ink/70 leading-relaxed">
-          {item.note}
-        </p>
-      )}
+      <div className="space-y-2 pt-3 border-t border-borderNeutral/80">
+        {item.note && <p className="text-xs text-ink/70 leading-relaxed">{item.note}</p>}
+        <Link
+          to={`/contact?service=${pillarParam}`}
+          className="group inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink"
+        >
+          <span>Scope this</span>
+          <ArrowRight
+            className="h-3.5 w-3.5 transition-transform group-hover:translate-x-[3px]"
+            strokeWidth={1.85}
+            aria-hidden="true"
+          />
+        </Link>
+      </div>
     </BentoTile>
   );
 }
@@ -418,7 +427,7 @@ function QuoteFormatPreview({ activeIndex }: { activeIndex: number }) {
                 <div className="flex items-center gap-2.5">
                   <span
                     className={`font-mono text-xs font-bold tabular-nums ${
-                      completed ? 'text-electricLime' : 'text-warmCanvas/60'
+                      completed ? 'text-electricLime' : 'text-warmCanvas/65'
                     }`}
                   >
                     {step.num}
@@ -434,7 +443,6 @@ function QuoteFormatPreview({ activeIndex }: { activeIndex: number }) {
                   }`}
                 />
               </div>
-              {/* Schematic non-numeric document bars */}
               <div className="mt-2.5 space-y-1.5" aria-hidden="true">
                 <div
                   className={`h-2 rounded-full ${
@@ -443,7 +451,7 @@ function QuoteFormatPreview({ activeIndex }: { activeIndex: number }) {
                 />
                 <div
                   className={`h-2 rounded-full ${
-                    active ? 'w-2/3 bg-electricLime/45' : 'w-1/2 bg-warmCanvas/10'
+                    active ? 'w-2/3 bg-electricLime/50' : 'w-1/2 bg-warmCanvas/10'
                   }`}
                 />
               </div>
@@ -452,151 +460,6 @@ function QuoteFormatPreview({ activeIndex }: { activeIndex: number }) {
         })}
       </div>
     </div>
-  );
-}
-
-function HowWeQuotePinnedStory({
-  activeQuoteIdx,
-  setActiveQuoteIdx,
-}: {
-  activeQuoteIdx: number;
-  setActiveQuoteIdx: (idx: number) => void;
-}) {
-  const isDesktop = useIsDesktop(1024);
-  const reducedMotion = useReducedMotion();
-  const mobileTrackRef = useRef<HTMLDivElement>(null);
-
-  const mobileRail = useMonotonicStepRail({
-    targetRef: mobileTrackRef,
-    stepCount: QUOTE_STEPS.length,
-    thresholds: [0.05, 0.3, 0.56, 0.8],
-    offset: ['start 85%', 'end 70%'],
-    reducedMotion,
-  });
-
-  if (!isDesktop) {
-    return (
-      <section
-        id="how-we-quote"
-        aria-labelledby="how-we-quote-heading"
-        className="scroll-mt-32 rounded-t-[28px] bg-ink text-pureWhite py-16 md:py-24"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="mb-10 max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-technical text-electricLime">
-              — How we quote
-            </p>
-            <h2
-              id="how-we-quote-heading"
-              className="font-section-h2 mt-3 text-pureWhite opacity-100"
-            >
-              A written quote before any work starts.
-            </h2>
-            <p className="mt-3 text-base text-warmCanvas/80 leading-relaxed">
-              Four clear sections confirmed in writing upfront — no rate cards, no hidden add-ons.
-            </p>
-          </div>
-
-          <div ref={mobileTrackRef} className="space-y-8">
-            <MonotonicStepRail
-              steps={QUOTE_STEPS}
-              activeIndex={mobileRail.activeIndex}
-              progress={mobileRail.progress}
-              tone="dark"
-              onSelectStep={(idx) => setActiveQuoteIdx(idx)}
-            />
-            <QuoteFormatPreview activeIndex={Math.max(0, mobileRail.activeIndex)} />
-          </div>
-        </div>
-      </section>
-    );
-  }
-
-  return (
-    <section
-      id="how-we-quote"
-      aria-labelledby="how-we-quote-heading"
-      className="scroll-mt-32 rounded-t-[32px] bg-ink text-pureWhite"
-    >
-      <ScrollTrack heightClass="lg:h-[220svh]">
-        {(trackProgress) => (
-          <PinnedQuoteInner
-            trackProgress={trackProgress}
-            activeQuoteIdx={activeQuoteIdx}
-            setActiveQuoteIdx={setActiveQuoteIdx}
-          />
-        )}
-      </ScrollTrack>
-    </section>
-  );
-}
-
-function PinnedQuoteInner({
-  trackProgress,
-  activeQuoteIdx,
-  setActiveQuoteIdx,
-}: {
-  trackProgress: ReturnType<typeof useMonotonicStepRail>['progress'];
-  activeQuoteIdx: number;
-  setActiveQuoteIdx: (idx: number) => void;
-}) {
-  const reducedMotion = useReducedMotion();
-  const rail = useMonotonicStepRail({
-    externalProgress: trackProgress,
-    stepCount: QUOTE_STEPS.length,
-    thresholds: [0.02, 0.28, 0.54, 0.78],
-    reducedMotion,
-  });
-
-  useEffect(() => {
-    if (rail.activeIndex >= 0 && rail.activeIndex !== activeQuoteIdx) {
-      setActiveQuoteIdx(rail.activeIndex);
-    }
-  }, [rail.activeIndex, activeQuoteIdx, setActiveQuoteIdx]);
-
-  const displayIdx = rail.activeIndex >= 0 ? rail.activeIndex : activeQuoteIdx;
-
-  return (
-    <Pinned topClass="lg:top-[122px] lg:h-[calc(100svh-122px)]">
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8 py-4">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center">
-          <div className="lg:col-span-6 space-y-8">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-technical text-electricLime">
-                — How we quote
-              </p>
-              <h2
-                id="how-we-quote-heading"
-                className="font-section-h2 mt-3 text-pureWhite opacity-100"
-              >
-                A written quote before any work starts.
-              </h2>
-            </div>
-
-            <MonotonicStepRail
-              steps={QUOTE_STEPS}
-              activeIndex={displayIdx}
-              progress={rail.progress}
-              tone="dark"
-              onSelectStep={(idx) => setActiveQuoteIdx(idx)}
-            />
-          </div>
-
-          <div className="lg:col-span-6 space-y-5">
-            <QuoteFormatPreview activeIndex={displayIdx} />
-            <div className="max-w-[340px] ml-auto">
-              <HairlineFigure
-                kind="quoting"
-                externalActive={displayIdx}
-                compact
-                borderless
-                ariaLabel="Interactive quoting layer schematic"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </Pinned>
   );
 }
 
@@ -648,7 +511,7 @@ export function Services() {
         jsonLd={SERVICES_BREADCRUMB_SCHEMA}
       />
 
-      {/* 1. HERO (Warm Canvas, Immediate Opacity 1 LCP) */}
+      {/* 1. HERO */}
       <section className="relative bg-architectural-grid py-20 md:py-28 border-b border-borderNeutral">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
@@ -710,7 +573,7 @@ export function Services() {
       {/* STICKY LOCAL SUB-NAV */}
       <LocalNav items={LOCAL_NAV_ITEMS} ariaLabel="Services navigation" />
 
-      {/* 2. PILLAR 1 — BUILD (Pure White Overlapping Sheet) */}
+      {/* 2. PILLAR 1 — BUILD (Balanced 2x2 Grid — Zero Orphan Hole!) */}
       <section
         id="build"
         className="scroll-mt-32 rounded-t-[28px] md:rounded-t-[32px] bg-pureWhite py-16 md:py-24"
@@ -742,11 +605,12 @@ export function Services() {
             </Link>
           </div>
 
-          <BentoGrid className="grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+          <BentoGrid className="grid-cols-1 md:grid-cols-2">
             {BUILD_SERVICES.map((item, idx) => (
               <ServiceCardContent
                 key={item.id}
                 item={item}
+                pillarParam="build"
                 index={idx}
                 isMobile={!isDesktop}
                 isOpen={Boolean(openMobileCards[item.id])}
@@ -757,7 +621,7 @@ export function Services() {
         </div>
       </section>
 
-      {/* 3. PILLAR 2 — BRAND (Warm Canvas Overlapping Sheet) */}
+      {/* 3. PILLAR 2 — BRAND (Balanced 2-Column Grid) */}
       <section
         id="brand"
         className="scroll-mt-32 rounded-t-[28px] md:rounded-t-[32px] bg-warmCanvas border-t border-borderNeutral py-16 md:py-24"
@@ -793,7 +657,8 @@ export function Services() {
             {BRAND_SERVICES.map((item, idx) => (
               <ServiceCardContent
                 key={item.id}
-                item={{ ...item, featured: false }}
+                item={item}
+                pillarParam="brand"
                 index={idx}
                 isMobile={!isDesktop}
                 isOpen={Boolean(openMobileCards[item.id])}
@@ -804,7 +669,7 @@ export function Services() {
         </div>
       </section>
 
-      {/* 4. PILLAR 3 — GROW (Pure White Overlapping Sheet) */}
+      {/* 4. PILLAR 3 — GROW (Balanced 3-Column Grid) */}
       <section
         id="grow"
         className="scroll-mt-32 rounded-t-[28px] md:rounded-t-[32px] bg-pureWhite border-t border-borderNeutral py-16 md:py-24"
@@ -840,7 +705,8 @@ export function Services() {
             {GROW_SERVICES.map((item, idx) => (
               <ServiceCardContent
                 key={item.id}
-                item={{ ...item, featured: false }}
+                item={item}
+                pillarParam="grow"
                 index={idx}
                 isMobile={!isDesktop}
                 isOpen={Boolean(openMobileCards[item.id])}
@@ -861,13 +727,92 @@ export function Services() {
         </div>
       </section>
 
-      {/* 5. PINNED "HOW WE QUOTE" STORY (#141512 Ink Sheet) */}
-      <HowWeQuotePinnedStory
-        activeQuoteIdx={activeQuoteIdx}
-        setActiveQuoteIdx={setActiveQuoteIdx}
-      />
+      {/* 5. ZERO-VOID INTERACTIVE "HOW WE QUOTE" SPLIT BAND (#141512 Ink Sheet) */}
+      <section
+        id="how-we-quote"
+        aria-labelledby="how-we-quote-heading"
+        className="scroll-mt-32 rounded-t-[28px] md:rounded-t-[32px] bg-ink text-pureWhite py-16 md:py-24 overflow-x-clip"
+      >
+        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            {/* Left Column: Unclipped Heading + Single-Number Interactive 01–04 Stages */}
+            <div className="lg:col-span-6 space-y-8">
+              <div>
+                <p className="font-mono text-xs uppercase tracking-technical text-electricLime">
+                  — How we quote
+                </p>
+                <h2
+                  id="how-we-quote-heading"
+                  className="font-section-h2 mt-3 text-pureWhite opacity-100"
+                >
+                  A written quote before any work starts.
+                </h2>
+                <p className="mt-3 text-base text-warmCanvas/80 leading-relaxed max-w-[54ch]">
+                  Select any stage to preview how every written proposal is structured upfront — no
+                  rate cards, no hidden add-ons.
+                </p>
+              </div>
 
-      {/* 6. "WHAT SHAPES YOUR QUOTE" (Open Editorial Hairline List — NO Cards) */}
+              <div className="space-y-3">
+                {QUOTE_STEPS.map((step, idx) => {
+                  const isActive = idx === activeQuoteIdx;
+                  const isComplete = idx <= activeQuoteIdx;
+                  return (
+                    <button
+                      key={step.num}
+                      type="button"
+                      aria-pressed={isActive}
+                      onMouseEnter={() => setActiveQuoteIdx(idx)}
+                      onFocus={() => setActiveQuoteIdx(idx)}
+                      onClick={() => setActiveQuoteIdx(idx)}
+                      className={`w-full rounded-[20px] border p-5 text-left flex items-start gap-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime ${
+                        isActive
+                          ? 'border-electricLime bg-softGraphite'
+                          : 'border-warmCanvas/15 bg-softGraphite/45 hover:border-warmCanvas/35'
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 font-mono text-xs font-bold tabular-nums transition-colors ${
+                          isComplete
+                            ? 'border-electricLime bg-electricLime text-ink'
+                            : 'border-warmCanvas/30 bg-ink text-warmCanvas/80'
+                        }`}
+                      >
+                        {step.num}
+                      </span>
+                      <div>
+                        <h3 className="font-display text-lg font-bold text-pureWhite">
+                          {step.title}
+                        </h3>
+                        <p className="mt-1 text-sm text-warmCanvas/80 leading-relaxed">
+                          {step.description}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Right Column: Cleanly Contained Format Preview + Quoting Schematic */}
+            <div className="lg:col-span-6 space-y-5 lg:sticky lg:top-32">
+              <QuoteFormatPreview activeIndex={activeQuoteIdx} />
+              <div className="max-w-[320px] ml-auto hidden sm:block">
+                <HairlineFigure
+                  kind="quoting"
+                  externalActive={activeQuoteIdx}
+                  compact
+                  borderless
+                  ariaLabel="Interactive quoting layer schematic"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. "WHAT SHAPES YOUR QUOTE" (Open Editorial Hairline List) */}
       <section
         aria-labelledby="quote-drivers-heading"
         className="rounded-t-[28px] md:rounded-t-[32px] bg-pureWhite py-16 md:py-24 border-b border-borderNeutral"
@@ -903,7 +848,7 @@ export function Services() {
         </div>
       </section>
 
-      {/* 7. "TYPICAL SCOPE BY BUSINESS" (Warm Canvas — ?industry= Deep Link Ready) */}
+      {/* 7. "TYPICAL SCOPE BY BUSINESS" (?industry= Deep Link Ready) */}
       <section
         id="typical-scope"
         aria-labelledby="typical-scope-heading"
@@ -929,7 +874,6 @@ export function Services() {
             </span>
           </div>
 
-          {/* Desktop 6-Tab Selector with layoutId active indicator (>= lg) */}
           <div className="hidden lg:grid lg:grid-cols-12 gap-6 items-start">
             <div
               role="tablist"
@@ -1039,7 +983,6 @@ export function Services() {
             </div>
           </div>
 
-          {/* Mobile Accessible Accordion (< lg) */}
           <div className="lg:hidden rounded-[24px] border border-borderNeutral bg-pureWhite px-5 py-2 shadow-card">
             {TYPICAL_SCOPES.map((item) => {
               const Icon = item.icon;
@@ -1077,7 +1020,6 @@ export function Services() {
         </div>
       </section>
 
-      {/* 8. SHARED FINAL CTA BAND */}
       <FinalCtaBand id="services-final-cta" />
     </div>
   );

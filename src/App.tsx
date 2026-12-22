@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect } from 'react';
+import { Component, type ErrorInfo, type ReactNode, Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { initAnalytics } from './lib/analytics';
@@ -20,12 +20,96 @@ const NotFound = lazy(() =>
   import('./pages/PlaceholderPages').then((m) => ({ default: m.NotFound }))
 );
 
+const CHUNK_RELOAD_KEY = 'junxion_chunk_reload';
+
+class RouteErrorBoundary extends Component<
+  { children: ReactNode },
+  { hasError: boolean; isChunkError: boolean }
+> {
+  constructor(props: { children: ReactNode }) {
+    super(props);
+    this.state = { hasError: false, isChunkError: false };
+  }
+
+  static getDerivedStateFromError(error: Error) {
+    const msg = error?.message || '';
+    const isChunkError =
+      /Loading chunk|Failed to fetch dynamically imported module|Importing a module script failed/i.test(
+        msg
+      );
+    return { hasError: true, isChunkError };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    const msg = error?.message || '';
+    const isChunk =
+      /Loading chunk|Failed to fetch dynamically imported module|Importing a module script failed/i.test(
+        msg
+      );
+    if (isChunk && typeof window !== 'undefined') {
+      try {
+        if (!window.sessionStorage.getItem(CHUNK_RELOAD_KEY)) {
+          window.sessionStorage.setItem(CHUNK_RELOAD_KEY, '1');
+          window.location.reload();
+          return;
+        }
+      } catch {
+        // Ignore storage errors
+      }
+    }
+    void info;
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-[60vh] bg-warmCanvas text-ink flex items-center justify-center px-5 py-20">
+          <div className="max-w-md rounded-[24px] border border-borderNeutral bg-pureWhite p-8 text-center shadow-card space-y-4">
+            <h1 className="font-display text-2xl font-bold text-ink">
+              Unable to load this page
+            </h1>
+            <p className="text-sm text-ink/75 leading-relaxed">
+              {this.state.isChunkError
+                ? 'A newer version of the site is live. Refresh to continue.'
+                : 'Something went wrong while switching pages. Please reload or return home.'}
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => window.location.reload()}
+                className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-ink bg-electricLime px-6 py-2.5 text-sm font-semibold text-ink hover:bg-ink hover:text-pureWhite transition-colors"
+              >
+                Reload page
+              </button>
+              <a
+                href="/"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-borderNeutral bg-pureWhite px-6 py-2.5 text-sm font-semibold text-ink hover:border-ink transition-colors"
+              >
+                Go home
+              </a>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
+}
+
 function ScrollToHash() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    // Clear chunk reload guard once a route mounts cleanly
+    try {
+      window.sessionStorage.removeItem(CHUNK_RELOAD_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+
     if (!hash) {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
       return;
     }
 
@@ -40,7 +124,7 @@ function ScrollToHash() {
         return;
       }
       attempts += 1;
-      if (attempts < 24) {
+      if (attempts < 30) {
         rafId = requestAnimationFrame(tryScroll);
       }
     };
@@ -53,17 +137,29 @@ function ScrollToHash() {
 }
 
 function RouteFallback() {
-  return <div className="min-h-[110vh] bg-[#F4F1E9]" aria-hidden="true" />;
+  return (
+    <div
+      className="min-h-[110vh] bg-warmCanvas px-5 sm:px-6 lg:px-8 py-20"
+      aria-busy="true"
+      aria-label="Loading page"
+    >
+      <div className="mx-auto max-w-7xl space-y-5">
+        <div className="h-4 w-28 rounded-full bg-borderNeutral/60" />
+        <div className="h-12 w-3/4 max-w-xl rounded-[14px] bg-borderNeutral/50" />
+        <div className="h-5 w-2/3 max-w-lg rounded-full bg-borderNeutral/40" />
+      </div>
+    </div>
+  );
 }
 
 function AppShell() {
   const location = useLocation();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F1E9] text-[#141512] overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-warmCanvas text-ink overflow-x-clip">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#D7F36A] focus:text-[#141512] focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-electricLime focus:text-ink focus:font-semibold"
       >
         Skip to content
       </a>
@@ -71,23 +167,25 @@ function AppShell() {
       <Navbar />
 
       <main id="main-content" className="flex-1">
-        <Suspense fallback={<RouteFallback />}>
-          <RouteTransition routeKey={location.pathname}>
-            <Routes location={location}>
-              <Route path="/" element={<Home />} />
-              <Route path="/work" element={<Portfolio />} />
-              <Route path="/work/:slug" element={<Navigate to="/work" replace />} />
-              <Route path="/services" element={<Services />} />
-              <Route path="/studio" element={<Studio />} />
-              <Route path="/about" element={<Navigate to="/studio" replace />} />
-              <Route path="/portfolio" element={<Navigate to="/work" replace />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/privacy" element={<Privacy />} />
-              <Route path="/terms" element={<Terms />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </RouteTransition>
-        </Suspense>
+        <RouteErrorBoundary key={location.pathname}>
+          <Suspense fallback={<RouteFallback />}>
+            <RouteTransition routeKey={location.pathname}>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/work" element={<Portfolio />} />
+                <Route path="/work/:slug" element={<Navigate to="/work" replace />} />
+                <Route path="/services" element={<Services />} />
+                <Route path="/studio" element={<Studio />} />
+                <Route path="/about" element={<Navigate to="/studio" replace />} />
+                <Route path="/portfolio" element={<Navigate to="/work" replace />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/privacy" element={<Privacy />} />
+                <Route path="/terms" element={<Terms />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </RouteTransition>
+          </Suspense>
+        </RouteErrorBoundary>
       </main>
 
       <Footer />
