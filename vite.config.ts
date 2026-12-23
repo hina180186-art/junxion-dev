@@ -17,7 +17,8 @@ export default defineConfig({
             !dep.includes('vendor-3d') &&
             !dep.includes('Scene3D') &&
             !dep.includes('DeviceStack3D') &&
-            !dep.includes('HeroDeviceShowcase3D')
+            !dep.includes('HeroDeviceShowcase3D') &&
+            !dep.includes('HeroPropeller3D')
         );
       },
     },

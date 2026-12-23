@@ -5,7 +5,7 @@ import { DEFAULT_SEO_DESCRIPTION, SeoHead } from '../components/SeoHead';
 export function Privacy() {
   const emailAddress = SITE_CONFIG.email.trim();
   const whatsappUrl = getWhatsappUrl(
-    `Hi Mohid, I have a privacy enquiry regarding ${SITE_CONFIG.studioName}.`
+    `Hi JUNXION, I have a privacy enquiry regarding ${SITE_CONFIG.studioName}.`
   );
   const hasContactChannel = Boolean(emailAddress || whatsappUrl);
 

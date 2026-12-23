@@ -172,12 +172,12 @@ function AppShell() {
             <RouteTransition routeKey={location.pathname}>
               <Routes>
                 <Route path="/" element={<Home />} />
+                <Route path="/portfolio" element={<Portfolio />} />
                 <Route path="/work" element={<Portfolio />} />
-                <Route path="/work/:slug" element={<Navigate to="/work" replace />} />
+                <Route path="/work/:slug" element={<Navigate to="/portfolio" replace />} />
                 <Route path="/services" element={<Services />} />
                 <Route path="/studio" element={<Studio />} />
                 <Route path="/about" element={<Navigate to="/studio" replace />} />
-                <Route path="/portfolio" element={<Navigate to="/work" replace />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/terms" element={<Terms />} />
