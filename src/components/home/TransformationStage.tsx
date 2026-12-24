@@ -1,20 +1,20 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  AlertTriangle,
   ArrowLeftRight,
+  ArrowRight,
   Calendar,
-  Check,
   CheckCircle2,
   Gauge,
+  Loader2,
   MessageCircle,
   Minus,
   MousePointerClick,
   Plus,
-  Send,
   ShieldCheck,
   ShoppingBag,
   Smartphone,
-  Sparkles,
 } from 'lucide-react';
 import { JUNXION_EASE, useReducedMotion } from '../MotionPrimitives';
 
@@ -33,6 +33,105 @@ const SPEED_STANDARDS = [
   { metric: '100', label: 'SEO Score', detail: 'Semantic HTML & JSON-LD' },
   { metric: '<0.05', label: 'Near-Zero CLS', detail: 'Metric-matched fonts & slots' },
 ] as const;
+
+/** Crisp bespoke luxury wristwatch product illustration (zero stock images, zero external loads) */
+function LuxuryWatchVisual() {
+  return (
+    <svg
+      viewBox="0 0 260 280"
+      fill="none"
+      aria-hidden="true"
+      className="h-full w-full max-w-[230px] drop-shadow-[0_24px_34px_rgba(0,0,0,0.85)]"
+    >
+      <defs>
+        <linearGradient id="strapGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#141512" />
+          <stop offset="28%" stopColor="#2A2C27" />
+          <stop offset="72%" stopColor="#1C1D19" />
+          <stop offset="100%" stopColor="#0E0F0C" />
+        </linearGradient>
+        <linearGradient id="bezelGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#EAECE6" />
+          <stop offset="28%" stopColor="#5B5F55" />
+          <stop offset="56%" stopColor="#D7F36A" stopOpacity="0.65" />
+          <stop offset="82%" stopColor="#2F322B" />
+          <stop offset="100%" stopColor="#B8BCB2" />
+        </linearGradient>
+        <radialGradient id="dialGrad" cx="38%" cy="32%" r="72%">
+          <stop offset="0%" stopColor="#2D3028" />
+          <stop offset="65%" stopColor="#131411" />
+          <stop offset="100%" stopColor="#0A0B09" />
+        </radialGradient>
+        <radialGradient id="rimGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#D7F36A" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="#D7F36A" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+
+      {/* Ambient lime rim glow behind watch */}
+      <circle cx="130" cy="140" r="110" fill="url(#rimGlow)" />
+
+      {/* Top & bottom leather straps */}
+      <rect x="92" y="14" width="76" height="68" rx="12" fill="url(#strapGrad)" stroke="#393C34" strokeWidth="1" />
+      <rect x="92" y="198" width="76" height="68" rx="12" fill="url(#strapGrad)" stroke="#393C34" strokeWidth="1" />
+      {/* Subtle stitching */}
+      <line x1="100" y1="26" x2="100" y2="70" stroke="#5A5E54" strokeDasharray="3 4" strokeWidth="1" />
+      <line x1="160" y1="26" x2="160" y2="70" stroke="#5A5E54" strokeDasharray="3 4" strokeWidth="1" />
+      <line x1="100" y1="210" x2="100" y2="254" stroke="#5A5E54" strokeDasharray="3 4" strokeWidth="1" />
+      <line x1="160" y1="210" x2="160" y2="254" stroke="#5A5E54" strokeDasharray="3 4" strokeWidth="1" />
+
+      {/* Crown */}
+      <rect x="206" y="130" width="12" height="20" rx="4" fill="url(#bezelGrad)" />
+
+      {/* Watch outer metallic case & bezel */}
+      <circle cx="130" cy="140" r="80" fill="#181915" stroke="url(#bezelGrad)" strokeWidth="8" />
+      <circle cx="130" cy="140" r="71" fill="url(#dialGrad)" stroke="rgba(255,255,255,0.14)" strokeWidth="1.2" />
+
+      {/* Hour indices */}
+      {Array.from({ length: 12 }).map((_, i) => {
+        const angle = (i * 30 * Math.PI) / 180;
+        const r1 = i % 3 === 0 ? 52 : 56;
+        const r2 = 63;
+        return (
+          <line
+            key={i}
+            x1={130 + Math.sin(angle) * r1}
+            y1={140 - Math.cos(angle) * r1}
+            x2={130 + Math.sin(angle) * r2}
+            y2={140 - Math.cos(angle) * r2}
+            stroke={i === 0 ? '#D7F36A' : '#E5E7E0'}
+            strokeWidth={i % 3 === 0 ? 2.4 : 1.3}
+            strokeLinecap="round"
+          />
+        );
+      })}
+
+      {/* Dial branding */}
+      <text x="130" y="112" textAnchor="middle" fill="#A9A99F" fontSize="8" fontFamily="monospace" letterSpacing="2">
+        CHRONO
+      </text>
+
+      {/* Sub-dial */}
+      <circle cx="130" cy="168" r="14" stroke="rgba(255,255,255,0.18)" strokeWidth="1" fill="rgba(255,255,255,0.02)" />
+      <line x1="130" y1="168" x2="136" y2="160" stroke="#D7F36A" strokeWidth="1.3" strokeLinecap="round" />
+
+      {/* Hands (10:10 luxury pose) */}
+      <line x1="130" y1="140" x2="96" y2="120" stroke="#F4F1E9" strokeWidth="4" strokeLinecap="round" />
+      <line x1="130" y1="140" x2="168" y2="108" stroke="#F4F1E9" strokeWidth="2.8" strokeLinecap="round" />
+      <line x1="130" y1="140" x2="130" y2="82" stroke="#D7F36A" strokeWidth="1.4" strokeLinecap="round" />
+      <circle cx="130" cy="140" r="4.5" fill="#D7F36A" stroke="#141512" strokeWidth="1.5" />
+
+      {/* Subtle glass reflection arc */}
+      <path
+        d="M 78 110 A 62 62 0 0 1 168 88"
+        stroke="rgba(255,255,255,0.22)"
+        strokeWidth="3"
+        strokeLinecap="round"
+        fill="none"
+      />
+    </svg>
+  );
+}
 
 function BeforeAfterSlider() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -87,159 +186,232 @@ function BeforeAfterSlider() {
         if ((e.target as HTMLElement).closest('button')) return;
         updateFromClientX(e.clientX);
       }}
-      className="relative aspect-[4/3] w-full overflow-hidden rounded-[24px] border border-borderNeutral bg-ink shadow-[0_26px_64px_-22px_rgba(20,21,18,0.28)] select-none sm:aspect-[16/10] sm:rounded-[32px]"
+      className="relative aspect-[4/3] w-full overflow-hidden rounded-[22px] border border-borderNeutral bg-ink shadow-[0_26px_64px_-22px_rgba(20,21,18,0.3)] select-none sm:aspect-[16/9] sm:rounded-[30px]"
     >
-      {/* RIGHT LAYER (Full base): AFTER — High-Converting Dark & Lime JUNXION Build */}
+      {/* RIGHT BASE LAYER — AFTER: JUNXION LUXURY DARK STOREFRONT */}
       <div className="absolute inset-0 bg-ink text-pureWhite">
+        {/* Ambient lighting */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-electricLime/20 blur-3xl"
+          className="pointer-events-none absolute -right-12 top-1/4 h-72 w-72 rounded-full bg-electricLime/18 blur-[80px]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-1/3 h-48 w-72 rounded-full bg-electricLime/10 blur-3xl"
+          className="pointer-events-none absolute bottom-0 right-1/3 h-40 w-80 rounded-full bg-electricLime/10 blur-3xl"
         />
 
-        {/* Top bar */}
-        <div className="relative flex items-center justify-between border-b border-white/10 px-4 py-3 sm:px-6 sm:py-3.5">
-          <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-electricLime" />
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-pureWhite/85">
-              Modern Storefront
+        {/* Sleek dark top navigation */}
+        <div className="relative flex items-center justify-between border-b border-white/10 px-4 py-2.5 sm:px-6 sm:py-3">
+          <div className="flex items-center gap-5">
+            <span className="font-display text-xs font-bold tracking-[0.08em] text-pureWhite sm:text-sm">
+              JUNXION<span className="text-electricLime">.</span>
             </span>
+            <div className="hidden items-center gap-4 text-[11px] text-pureWhite/60 md:flex">
+              <span>Home</span>
+              <span className="border-b border-electricLime pb-0.5 text-pureWhite">Products</span>
+              <span>Pricing</span>
+              <span>Stores</span>
+              <span>Contact</span>
+            </div>
           </div>
-          <span className="rounded-full border border-electricLime/45 bg-electricLime/15 px-2.5 py-0.5 font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-electricLime">
-            After · JUNXION Build
+          <span className="rounded-md bg-electricLime px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-ink shadow-[0_0_20px_rgba(215,243,106,0.45)] sm:px-3 sm:text-[11px]">
+            After: JUNXION Build
           </span>
         </div>
 
-        {/* Rich multi-business storefront + mobile cart + WhatsApp card */}
-        <div className="relative grid h-[calc(100%-48px)] grid-cols-12 gap-3 p-4 sm:gap-5 sm:p-6">
-          <div className="col-span-12 flex flex-col justify-between sm:col-span-7">
-            <div className="space-y-2.5 sm:space-y-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-electricLime">
-                <Sparkles className="h-3 w-3" aria-hidden="true" />
-                Clear Offer Above The Fold
+        {/* Luxury Watch Hero Body */}
+        <div className="relative grid h-[calc(100%-46px)] grid-cols-12 items-center gap-2 p-4 sm:gap-4 sm:px-8 sm:py-5">
+          {/* Left Typography + CTA */}
+          <div className="col-span-7 flex flex-col justify-center space-y-2 sm:col-span-6 sm:space-y-3">
+            <p className="font-display text-lg font-bold uppercase leading-[0.98] tracking-[-0.03em] text-pureWhite sm:text-3xl lg:text-4xl">
+              Timeless
+              <span className="block">Precision</span>
+            </p>
+            <p className="font-serif text-xs italic text-pureWhite/70 sm:text-base">
+              The Chrono Atelier — Engineered for daily wear.
+            </p>
+            <div className="pt-1">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-electricLime px-3 py-1.5 text-[10px] font-bold text-ink shadow-[0_0_24px_rgba(215,243,106,0.45)] sm:px-4 sm:py-2 sm:text-xs">
+                <span>Order Now — Fast Delivery</span>
+                <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" strokeWidth={2.4} aria-hidden="true" />
               </span>
-              <p className="font-display text-xl font-bold leading-[1.06] tracking-tight text-pureWhite sm:text-3xl lg:text-4xl">
-                Order, book, or chat in{' '}
-                <span className="font-serif font-normal italic text-electricLime">one tap.</span>
-              </p>
-              <p className="hidden max-w-sm text-xs leading-relaxed text-pureWhite/70 sm:block sm:text-sm">
-                Built for speed, crisp product hierarchy, and instant WhatsApp confirmation on every phone.
-              </p>
-            </div>
-
-            {/* Storefront mini cards */}
-            <div className="mt-3 grid grid-cols-2 gap-2.5 sm:mt-4 sm:gap-3">
-              <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-3 backdrop-blur-md">
-                <div className="h-10 rounded-xl bg-gradient-to-br from-electricLime/30 to-white/[0.04] sm:h-16" />
-                <div className="mt-2 flex items-center justify-between gap-2">
-                  <span className="h-2.5 w-16 rounded-full bg-pureWhite/80" />
-                  <span className="rounded-full bg-electricLime px-2 py-0.5 font-mono text-[10px] font-bold text-ink">
-                    Add
-                  </span>
-                </div>
-              </div>
-              <div className="rounded-2xl border border-electricLime/30 bg-white/[0.06] p-3 backdrop-blur-md">
-                <div className="h-10 rounded-xl bg-gradient-to-br from-white/15 to-electricLime/20 sm:h-16" />
-                <div className="mt-2 flex items-center justify-between gap-2">
-                  <span className="h-2.5 w-14 rounded-full bg-pureWhite/80" />
-                  <span className="rounded-full bg-electricLime px-2 py-0.5 font-mono text-[10px] font-bold text-ink">
-                    Book
-                  </span>
-                </div>
-              </div>
             </div>
           </div>
 
-          {/* Right column floating mobile cart + WhatsApp confirmation */}
-          <div className="hidden flex-col justify-between gap-3 sm:col-span-5 sm:flex">
-            <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur-xl shadow-floating">
-              <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-pureWhite">
+          {/* Right Watch Showcase + Quick Cart + WhatsApp Toast */}
+          <div className="relative col-span-5 flex h-full items-center justify-center sm:col-span-6">
+            <div className="flex h-[88%] max-h-[270px] w-full items-center justify-center">
+              <LuxuryWatchVisual />
+            </div>
+
+            {/* Quick Cart glass card */}
+            <div className="absolute bottom-9 right-0 hidden w-56 rounded-xl border border-white/15 bg-ink/80 p-3 backdrop-blur-xl shadow-floating md:block">
+              <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-pureWhite">
+                <span className="inline-flex items-center gap-1.5">
                   <ShoppingBag className="h-3.5 w-3.5 text-electricLime" aria-hidden="true" />
-                  Quick Cart
+                  Quick Cart · 2 Items
                 </span>
-                <span className="font-mono text-[11px] text-electricLime tabular-nums">2 items</span>
+                <span className="font-mono text-electricLime tabular-nums">Rs. 14,500</span>
               </div>
-              <div className="mt-3 space-y-2">
-                <div className="flex items-center justify-between rounded-xl bg-white/[0.05] px-3 py-2 text-xs text-pureWhite/85">
-                  <span>Signature Package</span>
-                  <Check className="h-3.5 w-3.5 text-electricLime" aria-hidden="true" />
-                </div>
-                <div className="flex items-center justify-between rounded-xl bg-electricLime px-3 py-2 text-xs font-bold text-ink">
-                  <span>Confirm on WhatsApp</span>
-                  <Send className="h-3.5 w-3.5" aria-hidden="true" />
-                </div>
+              <div className="mt-2 flex items-center justify-center gap-1.5 rounded-full border border-electricLime/35 bg-electricLime/15 py-1 text-[10px] font-semibold text-electricLime">
+                <span className="h-1.5 w-1.5 rounded-full bg-electricLime" aria-hidden="true" />
+                <span>Checkout on WhatsApp</span>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-electricLime/45 bg-ink/85 p-3.5 backdrop-blur-xl shadow-[0_0_28px_-8px_rgba(215,243,106,0.35)]">
-              <div className="flex items-start gap-2.5">
-                <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-electricLime text-ink">
-                  <MessageCircle className="h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-xs font-bold text-pureWhite">New Order &amp; Enquiry</p>
-                  <p className="mt-0.5 text-[11px] text-pureWhite/70 leading-snug">
-                    Instant WhatsApp summary routed straight to your phone.
-                  </p>
-                </div>
+            {/* Floating WhatsApp Confirmation Toast */}
+            <div className="absolute -bottom-1 right-0 left-auto hidden items-center gap-2.5 rounded-xl border border-electricLime/40 bg-[#1B2017]/92 px-3 py-2 backdrop-blur-xl shadow-[0_12px_30px_-8px_rgba(0,0,0,0.75)] sm:flex md:w-72">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#25D366] text-white">
+                <MessageCircle className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-[10px] font-bold text-pureWhite sm:text-[11px]">
+                  Order Confirmed via WhatsApp
+                </p>
+                <p className="truncate text-[10px] text-electricLime/90">
+                  Instant Automated Reply
+                </p>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* LEFT CLIPPED LAYER: BEFORE — Outdated Cluttered Generic Site */}
+      {/* LEFT CLIPPED LAYER — BEFORE: CLUTTERED 2012 LIGHT-GREY STORE */}
       <div
-        className="absolute inset-0 bg-[#DFDDD6] text-[#4E4C46]"
+        className="absolute inset-0 bg-[#E8E7E3] text-[#3F3E3A]"
         style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}
       >
-        <div className="flex items-center justify-between border-b border-[#BDB9AF] bg-[#D0CDC5] px-4 py-3 sm:px-6 sm:py-3.5">
-          <div className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#9D998F]" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#55524B]">
-              Generic Page
+        {/* Classic 2012 Browser / Store Topbar */}
+        <div className="flex items-center justify-between border-b border-[#B9B7B0] bg-[#D6D4CD] px-4 py-2.5 sm:px-6 sm:py-3">
+          <div className="flex items-center gap-2.5">
+            <span className="rounded bg-[#2E2D29] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-pureWhite sm:text-[11px]">
+              Before: Outdated Site
+            </span>
+            <span className="hidden text-[11px] font-semibold text-[#4B4A45] sm:inline">
+              Classic Goods &amp; Apparel
             </span>
           </div>
-          <span className="rounded border border-[#A6A298] bg-[#ECEAE4] px-2.5 py-0.5 font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.1em] text-[#3F3D37]">
-            Before · Outdated Site
+          <span className="hidden font-mono text-[10px] text-[#66645D] sm:inline">
+            Best Prices Since 2012
           </span>
         </div>
 
-        <div className="grid h-[calc(100%-48px)] grid-cols-12 gap-3 p-4 sm:gap-4 sm:p-6">
-          <div className="col-span-12 space-y-2.5 sm:col-span-8">
-            <div className="inline-block border border-[#B0ACA2] bg-[#ECEAE4] px-2 py-0.5 text-[10px] font-mono uppercase">
-              Slow Cluttered Layout
+        {/* Cluttered 2012 grey menu bar */}
+        <div className="hidden items-center gap-3 border-b border-[#C5C3BC] bg-[#CBC9C2] px-6 py-1 text-[10px] text-[#4C4B46] sm:flex">
+          <span>Home</span>
+          <span>Products</span>
+          <span>Support</span>
+          <span>Shopping</span>
+          <span>Catalog</span>
+          <span>Contact</span>
+          <span>Orders</span>
+          <span>Help</span>
+        </div>
+
+        <div className="grid h-[calc(100%-64px)] grid-cols-12 gap-2.5 p-3 sm:gap-3 sm:p-4">
+          {/* Cramped Left Category Sidebar */}
+          <div className="col-span-3 hidden flex-col justify-between border border-[#C3C1BA] bg-[#DFDDD7] p-2 sm:flex">
+            <div className="space-y-1">
+              <p className="border-b border-[#C3C1BA] pb-1 text-[10px] font-bold text-[#3D3C38]">
+                Categories
+              </p>
+              {['Men', 'Women', 'Watches', 'Shoes', 'Bags', 'Accessories', 'Offers'].map((cat) => (
+                <p key={cat} className="truncate text-[10px] text-[#5F5D57] underline">
+                  {cat}
+                </p>
+              ))}
             </div>
-            <div className="h-6 w-4/5 rounded bg-[#B8B4AA] sm:h-9" />
-            <div className="h-3.5 w-3/5 rounded bg-[#C4C0B7]" />
-            <div className="h-2.5 w-full rounded bg-[#CCC8C0]" />
-            <div className="h-2.5 w-5/6 rounded bg-[#CCC8C0]" />
-            <div className="mt-3 grid grid-cols-3 gap-2 pt-2">
-              <div className="h-14 rounded border border-[#BDB9AF] bg-[#D3D0C8] sm:h-24" />
-              <div className="h-14 rounded border border-[#BDB9AF] bg-[#D3D0C8] sm:h-24" />
-              <div className="h-14 rounded border border-[#BDB9AF] bg-[#D3D0C8] sm:h-24" />
+            <div className="mt-2 flex items-start gap-1 border border-[#C9A23F] bg-[#F5EDD2] p-1.5 text-[9px] font-semibold text-[#5C4911]">
+              <AlertTriangle className="h-3 w-3 shrink-0 mt-0.5" aria-hidden="true" />
+              <span>Not optimized for mobile</span>
             </div>
-            <p className="pt-1 font-mono text-[11px] text-[#5E5B54]">
-              Unclear button · Tiny mobile text · No instant WhatsApp reply
-            </p>
           </div>
-          <div className="hidden flex-col gap-2.5 sm:col-span-4 sm:flex">
-            <div className="h-20 rounded border border-dashed border-[#A6A298] bg-[#E8E6E0] p-3 text-[11px] text-[#66625B]">
-              Wall of text with no clear offer
+
+          {/* Cluttered Center Listing + Loading Spinner Box */}
+          <div className="col-span-12 space-y-2 sm:col-span-6">
+            <p className="border-b border-[#BDBBB4] pb-1 font-sans text-[11px] font-bold uppercase text-[#3A3935] sm:text-xs">
+              Welcome to our website — Best prices since 2012
+            </p>
+            <p className="hidden text-[10px] leading-tight text-[#62605A] md:block">
+              Browse our catalog of items below. To place an order, call our shop number or fill out the inquiry box on the right side.
+            </p>
+
+            {/* Product rows with loading spinner overlay */}
+            <div className="relative space-y-1.5">
+              {[
+                { name: 'Classic Watch Item A', price: 'Rs. 14,500' },
+                { name: 'Leather Strap Model B', price: 'Rs. 9,800' },
+              ].map((row) => (
+                <div
+                  key={row.name}
+                  className="flex items-center justify-between gap-2 border border-[#C4C2BB] bg-[#F2F1EE] p-2"
+                >
+                  <div className="flex items-center gap-2">
+                    <div className="h-9 w-9 border border-[#BDBBB4] bg-[#D6D4CD]" />
+                    <div>
+                      <p className="text-[10px] font-bold text-[#3D3C38]">{row.name}</p>
+                      <p className="text-[9px] text-[#66645D]">{row.price}</p>
+                    </div>
+                  </div>
+                  <span className="border border-[#9F9D96] bg-[#DCDAD4] px-2 py-0.5 text-[9px] text-[#3F3E3A]">
+                    Click here to buy
+                  </span>
+                </div>
+              ))}
+
+              {/* Slow Loading Spinner Box */}
+              <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded border border-[#BDBBB4] bg-white/95 px-3 py-2 shadow-sm">
+                <Loader2 className="h-4 w-4 animate-spin text-[#6D6B64]" aria-hidden="true" />
+                <span className="mt-1 font-mono text-[9px] font-semibold text-[#4B4A45]">
+                  Loading image... 4.2s
+                </span>
+              </div>
             </div>
-            <div className="h-20 rounded border border-dashed border-[#A6A298] bg-[#E8E6E0] p-3 text-[11px] text-[#66625B]">
-              Confusing checkout &amp; dead links
+
+            {/* Ugly grey table */}
+            <div className="hidden border border-[#BDBBB4] bg-[#F4F3F0] text-[9px] sm:block">
+              <div className="grid grid-cols-4 border-b border-[#BDBBB4] bg-[#DAD8D1] px-2 py-1 font-bold">
+                <span>Product</span>
+                <span>Qty</span>
+                <span>Status</span>
+                <span>Price</span>
+              </div>
+              <div className="grid grid-cols-4 border-b border-[#D2D0C9] px-2 py-1">
+                <span>Item 01</span>
+                <span>1</span>
+                <span>Call us</span>
+                <span>Rs. 14,500</span>
+              </div>
+              <div className="grid grid-cols-4 px-2 py-1">
+                <span>Item 02</span>
+                <span>2</span>
+                <span>Wait</span>
+                <span>Rs. 9,800</span>
+              </div>
             </div>
-            <div className="h-9 w-28 rounded bg-[#9E9B92]" />
+          </div>
+
+          {/* Right Cluttered Form Widgets */}
+          <div className="hidden flex-col gap-2 border border-[#C3C1BA] bg-[#DFDDD7] p-2 sm:col-span-3 sm:flex">
+            <div className="space-y-1">
+              <p className="text-[9px] font-bold">Search Items</p>
+              <div className="h-5 border border-[#AAA8A1] bg-white" />
+            </div>
+            <div className="space-y-1">
+              <p className="text-[9px] font-bold">Country Filter</p>
+              <div className="h-5 border border-[#AAA8A1] bg-white px-1 text-[9px] leading-5 text-[#6A6862]">
+                Select...
+              </div>
+            </div>
+            <div className="mt-auto border border-[#BDBBB4] bg-[#ECEAE4] p-1.5 text-[9px] text-[#66645D]">
+              Slow page · Confusing steps · Zero WhatsApp automation
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Vertical Glowing Electric-Lime Divider Line + Touch-Friendly 44px Handle */}
+      {/* Glowing Vertical Electric-Lime Divider + 44px Drag Handle */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 z-20 w-[2px] -translate-x-1/2 bg-electricLime shadow-[0_0_16px_rgba(215,243,106,0.95)]"
@@ -258,7 +430,7 @@ function BeforeAfterSlider() {
         onPointerCancel={handlePointerUp}
         onKeyDown={handleKeyDown}
         style={{ left: `${split}%`, touchAction: 'none' }}
-        className="absolute top-1/2 z-30 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full border-2 border-ink bg-electricLime text-ink shadow-[0_0_24px_rgba(215,243,106,0.75)] transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pureWhite focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+        className="absolute top-1/2 z-30 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center rounded-full border-2 border-ink bg-electricLime text-ink shadow-[0_0_26px_rgba(215,243,106,0.8)] transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pureWhite focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
       >
         <ArrowLeftRight className="h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
       </button>
@@ -273,12 +445,11 @@ function LiveInteractiveDemo() {
   const [replyStep, setReplyStep] = useState(0);
   const reducedMotion = useReducedMotion();
 
-  const unitPrice = 4500;
+  const unitPrice = 7250;
   const total = qty * unitPrice;
 
   return (
-    <div className="overflow-hidden rounded-[24px] border border-borderNeutral bg-ink p-4 text-pureWhite shadow-[0_26px_64px_-22px_rgba(20,21,18,0.28)] sm:rounded-[32px] sm:p-7">
-      {/* Sub-tabs */}
+    <div className="overflow-hidden rounded-[22px] border border-borderNeutral bg-ink p-4 text-pureWhite shadow-[0_26px_64px_-22px_rgba(20,21,18,0.28)] sm:rounded-[30px] sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Interactive demo modes">
           {[
@@ -311,7 +482,6 @@ function LiveInteractiveDemo() {
         </span>
       </div>
 
-      {/* Live Demo Stage */}
       <div className="mt-5 min-h-[260px] rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-xl sm:p-6">
         <AnimatePresence mode="wait">
           {demoTab === 'cart' && (
@@ -328,7 +498,7 @@ function LiveInteractiveDemo() {
                   Shopify &amp; E-Commerce Flow
                 </p>
                 <h3 className="font-display text-xl font-bold text-pureWhite sm:text-2xl">
-                  Classic Cotton Hoodie — Charcoal
+                  Chrono Atelier Classic — Obsidian
                 </h3>
                 <p className="text-sm text-pureWhite/70">
                   Customers pick quantity and confirm their order straight into WhatsApp or checkout without confusion.
@@ -483,7 +653,7 @@ function LiveInteractiveDemo() {
 
 function VerifiedSpeedPanel() {
   return (
-    <div className="overflow-hidden rounded-[24px] border border-borderNeutral bg-ink p-5 text-pureWhite shadow-[0_26px_64px_-22px_rgba(20,21,18,0.28)] sm:rounded-[32px] sm:p-8">
+    <div className="overflow-hidden rounded-[22px] border border-borderNeutral bg-ink p-5 text-pureWhite shadow-[0_26px_64px_-22px_rgba(20,21,18,0.28)] sm:rounded-[30px] sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-electricLime">
@@ -554,7 +724,7 @@ export function TransformationStage() {
           </p>
         </div>
 
-        {/* 3 Glassmorphic Mode Tabs with layoutId pill */}
+        {/* 3 Glassmorphic Mode Tabs */}
         <div className="mt-8 flex justify-center">
           <div
             role="tablist"
