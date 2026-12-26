@@ -4,17 +4,14 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
-  Bot,
   ChevronDown,
   Code2,
   Globe,
-  LayoutGrid,
   Menu,
   Palette,
   Search,
   ShoppingBag,
   Sparkles,
-  Store,
   X,
   type LucideIcon,
 } from 'lucide-react';
@@ -30,84 +27,60 @@ interface MegaItem {
   desc: string;
   to: string;
   icon: LucideIcon;
+  badge?: string;
+  highlight?: boolean;
 }
 
-interface MegaColumn {
-  heading: string;
-  items: MegaItem[];
-}
-
-const MEGA_COLUMNS: MegaColumn[] = [
+const CORE_SERVICES: MegaItem[] = [
   {
-    heading: 'Websites & Stores',
-    items: [
-      {
-        label: 'Custom-Coded Websites',
-        desc: 'React & TypeScript builds',
-        to: '/services#build',
-        icon: Code2,
-      },
-      {
-        label: 'Shopify Stores',
-        desc: 'High-converting online shops',
-        to: '/services#build',
-        icon: ShoppingBag,
-      },
-      {
-        label: 'WordPress Websites',
-        desc: 'Easy-to-edit business sites',
-        to: '/services#build',
-        icon: Globe,
-      },
-    ],
+    label: 'Custom-Coded Websites',
+    desc: 'Fast React & TypeScript sites built from scratch.',
+    to: '/services#build',
+    icon: Code2,
+    badge: 'TOP',
+    highlight: true,
   },
   {
-    heading: 'Apps & Automation',
-    items: [
-      {
-        label: 'Web Apps & Dashboards',
-        desc: 'Custom portals & internal tools',
-        to: '/services#build',
-        icon: LayoutGrid,
-      },
-      {
-        label: 'AI WhatsApp Bots',
-        desc: '24/7 instant replies & booking',
-        to: '/services#build',
-        icon: Bot,
-      },
-      {
-        label: 'E-Commerce Systems',
-        desc: 'Catalogs, checkout & tracking',
-        to: '/services#build',
-        icon: Store,
-      },
-    ],
+    label: 'SEO & Google Growth',
+    desc: 'Rank higher and attract steady organic customers.',
+    to: '/services#grow',
+    icon: Search,
+    badge: 'GROWTH',
+    highlight: true,
   },
   {
-    heading: 'Brand & Growth',
-    items: [
-      {
-        label: 'Branding & Logo Design',
-        desc: 'Identity systems & visual kits',
-        to: '/services#brand',
-        icon: Palette,
-      },
-      {
-        label: 'SEO Foundations',
-        desc: 'Google-ready code & structure',
-        to: '/services#grow',
-        icon: Search,
-      },
-      {
-        label: 'AI & UGC Ad Creatives',
-        desc: 'Scroll-stopping ad production',
-        to: '/services#grow',
-        icon: Sparkles,
-      },
-    ],
+    label: 'WordPress Websites',
+    desc: 'Easy-to-manage business sites you can edit anytime.',
+    to: '/services#build',
+    icon: Globe,
+  },
+  {
+    label: 'Shopify Stores',
+    desc: 'Mobile-first online shops designed to convert orders.',
+    to: '/services#build',
+    icon: ShoppingBag,
   },
 ];
+
+const CREATIVE_SERVICES: MegaItem[] = [
+  {
+    label: 'AI UGC Ads',
+    desc: 'Scroll-stopping video ad creatives for social campaigns.',
+    to: '/services#grow',
+    icon: Sparkles,
+  },
+  {
+    label: 'Logo Design',
+    desc: 'Sharp, memorable brand mark ready for web & print.',
+    to: '/services#brand',
+    icon: Palette,
+  },
+];
+
+const MEGA_COLUMNS = [
+  { heading: 'Core Focus · Websites & SEO', items: CORE_SERVICES },
+  { heading: 'Creative & Ads', items: CREATIVE_SERVICES },
+] as const;
 
 const SIMPLE_LINKS = [
   { label: 'Portfolio', path: '/portfolio', aliases: ['/portfolio', '/work'] },
@@ -317,48 +290,102 @@ export function Navbar() {
                     exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.98 }}
                     transition={{ duration: reducedMotion ? 0 : 0.2, ease: JUNXION_EASE }}
                     style={{ backgroundColor: 'rgba(20, 21, 18, 0.96)' }}
-                    className="absolute left-1/2 top-full z-[60] mt-4 w-[760px] -translate-x-1/2 overflow-hidden rounded-[26px] border border-white/15 text-pureWhite shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)] backdrop-blur-2xl"
+                    className="fixed inset-x-0 top-[68px] z-[60] mx-auto w-[820px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-[26px] border border-white/15 bg-[#141611]/95 text-pureWhite shadow-[0_36px_96px_-20px_rgba(0,0,0,0.88),0_0_50px_-24px_rgba(215,243,106,0.25)] backdrop-blur-2xl"
                   >
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute -top-20 right-0 h-44 w-64 rounded-full bg-electricLime/[0.12] blur-3xl"
                     />
-                    <div className="relative grid grid-cols-3 gap-5 p-6">
-                      {MEGA_COLUMNS.map((col) => (
-                        <div key={col.heading} className="space-y-2.5">
-                          <p className="px-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-electricLime/90">
-                            {col.heading}
+                    <div className="relative grid grid-cols-12">
+                      {/* Primary Focus: Website Development & SEO */}
+                      <div className="col-span-8 border-r border-white/10 p-6">
+                        <div className="mb-4 flex items-center justify-between gap-2">
+                          <p className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-electricLime">
+                            Core Focus · Websites &amp; SEO
                           </p>
-                          <ul className="space-y-1">
-                            {col.items.map(({ label, desc, to, icon: Icon }) => (
-                              <li key={label}>
-                                <Link
-                                  to={to}
-                                  onClick={() => setMegaOpen(false)}
-                                  className="group flex items-start gap-2.5 rounded-2xl border border-transparent px-2.5 py-2.5 transition-colors hover:border-white/10 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
-                                >
-                                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-electricLime transition-colors group-hover:border-electricLime/50 group-hover:bg-electricLime group-hover:text-ink">
-                                    <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                                  </span>
-                                  <span className="min-w-0">
-                                    <span className="block text-sm font-semibold leading-snug text-pureWhite group-hover:text-electricLime">
-                                      {label}
-                                    </span>
-                                    <span className="mt-0.5 block text-xs text-pureWhite/65">
-                                      {desc}
-                                    </span>
-                                  </span>
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
+                          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-pureWhite/45">
+                            4 Primary Services
+                          </span>
                         </div>
-                      ))}
+                        <div className="grid grid-cols-2 gap-3">
+                          {CORE_SERVICES.map(({ label, desc, to, icon: Icon, badge, highlight }) => (
+                            <Link
+                              key={label}
+                              to={to}
+                              onClick={() => setMegaOpen(false)}
+                              className={`group flex items-start gap-3 rounded-2xl border p-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime ${
+                                highlight
+                                  ? 'border-electricLime/40 bg-gradient-to-br from-electricLime/[0.11] to-white/[0.03] hover:border-electricLime/75'
+                                  : 'border-white/10 bg-white/[0.03] hover:border-white/25 hover:bg-white/[0.06]'
+                              }`}
+                            >
+                              <span
+                                className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-colors ${
+                                  highlight
+                                    ? 'border-electricLime bg-electricLime text-ink'
+                                    : 'border-electricLime/30 bg-electricLime/10 text-electricLime group-hover:bg-electricLime group-hover:text-ink'
+                                }`}
+                              >
+                                <Icon className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                              </span>
+                              <span className="min-w-0">
+                                <span className="flex flex-wrap items-center gap-1.5 text-[13.5px] font-bold leading-snug text-pureWhite group-hover:text-electricLime">
+                                  <span>{label}</span>
+                                  {badge && (
+                                    <span className="rounded-full bg-electricLime px-1.5 py-0.5 font-mono text-[8.5px] font-bold tracking-[0.06em] text-ink">
+                                      {badge}
+                                    </span>
+                                  )}
+                                </span>
+                                <span className="mt-1 block text-xs leading-snug text-pureWhite/62">
+                                  {desc}
+                                </span>
+                              </span>
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Secondary: Creative & Ads */}
+                      <div className="col-span-4 flex flex-col justify-between bg-white/[0.02] p-6">
+                        <div>
+                          <p className="mb-4 font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-pureWhite/65">
+                            Creative &amp; Ads
+                          </p>
+                          <div className="space-y-3">
+                            {CREATIVE_SERVICES.map(({ label, desc, to, icon: Icon }) => (
+                              <Link
+                                key={label}
+                                to={to}
+                                onClick={() => setMegaOpen(false)}
+                                className="group flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 transition-colors hover:border-electricLime/45 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
+                              >
+                                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-electricLime/30 bg-electricLime/10 text-electricLime transition-colors group-hover:bg-electricLime group-hover:text-ink">
+                                  <Icon className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                                </span>
+                                <span className="min-w-0">
+                                  <span className="block text-[13.5px] font-bold leading-snug text-pureWhite group-hover:text-electricLime">
+                                    {label}
+                                  </span>
+                                  <span className="mt-1 block text-xs leading-snug text-pureWhite/62">
+                                    {desc}
+                                  </span>
+                                </span>
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="mt-4 rounded-2xl border border-dashed border-electricLime/35 bg-electricLime/[0.05] p-3 text-[11.5px] leading-snug text-pureWhite/72">
+                          <span className="font-semibold text-electricLime">Why only 6?</span>{' '}
+                          Clear focus means faster launches, stronger craft, and zero fluff.
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="relative flex items-center justify-between gap-4 border-t border-white/10 bg-white/[0.03] px-6 py-3.5">
-                      <p className="text-xs sm:text-sm text-pureWhite/80">
-                        Not sure which platform fits your budget?
+                    <div className="relative flex items-center justify-between gap-4 border-t border-white/10 bg-black/25 px-6 py-3.5">
+                      <p className="text-xs sm:text-[13px] text-pureWhite/78">
+                        Not sure whether you need Custom Code, WordPress, Shopify, or SEO first?
                       </p>
                       <div className="flex items-center gap-4 shrink-0">
                         <Link
@@ -517,7 +544,7 @@ export function Navbar() {
                   <ArrowUpRight className="h-5 w-5 text-electricLime" strokeWidth={1.75} />
                 </NavLink>
 
-                {/* Expandable Services Accordion (all 9 services) */}
+                {/* Expandable Services Accordion (streamlined 6 services) */}
                 <div className="rounded-2xl border border-white/10 bg-white/[0.04]">
                   <button
                     type="button"
