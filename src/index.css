@@ -193,6 +193,19 @@
   );
 }
 
+@keyframes junxion-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-stamp {
+  animation: junxion-spin-slow 18s linear infinite;
+}
+
 .btn-shine-sweep {
   position: relative;
   overflow: hidden;
@@ -259,7 +272,8 @@
   .animate-junxion-marquee,
   .animate-work-ticker,
   .animate-lime-marquee,
-  .animate-cta-ribbon {
+  .animate-cta-ribbon,
+  .animate-spin-stamp {
     animation: none;
   }
 

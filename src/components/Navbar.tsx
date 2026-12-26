@@ -121,7 +121,7 @@ const SIMPLE_LINKS = [
  */
 function NavbarWordmark({
   darkSurface,
-  className = 'h-[15px] min-[400px]:h-[17px] sm:h-[21px] w-auto',
+  className = 'h-[14px] min-[400px]:h-[16px] sm:h-[17px] w-auto',
 }: {
   darkSurface: boolean;
   className?: string;
@@ -235,12 +235,8 @@ export function Navbar() {
   );
 
   const headerPillClasses = darkSurface
-    ? scrolled
-      ? 'bg-ink/85 border-white/15 shadow-[0_18px_46px_-18px_rgba(0,0,0,0.72)]'
-      : 'bg-ink/65 border-white/10 shadow-[0_12px_36px_-18px_rgba(0,0,0,0.45)]'
-    : scrolled
-    ? 'bg-warmCanvas/92 border-borderNeutral shadow-[0_12px_32px_-16px_rgba(20,21,18,0.18)]'
-    : 'bg-warmCanvas/82 border-borderNeutral/80 shadow-[0_8px_24px_-16px_rgba(20,21,18,0.12)]';
+    ? 'bg-[#141512]/80 border-b border-white/[0.07] border-t-transparent border-x-transparent shadow-[0_12px_36px_-18px_rgba(0,0,0,0.55)]'
+    : 'bg-warmCanvas/90 border-b border-borderNeutral border-t-transparent border-x-transparent shadow-[0_10px_28px_-16px_rgba(20,21,18,0.14)]';
 
   const linkClass = (active: boolean) =>
     darkSurface
@@ -255,14 +251,12 @@ export function Navbar() {
     <>
       <ScrollProgress />
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-[padding] duration-300 ${
-          scrolled ? 'px-3 pt-2.5 sm:px-5 sm:pt-3' : 'px-3 pt-3 sm:px-6 sm:pt-4'
+        className={`fixed top-0 left-0 right-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-200 backdrop-blur-xl border ${headerPillClasses} ${
+          scrolled ? 'py-0' : 'py-0'
         }`}
       >
         <div
-          className={`mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-4 rounded-full border backdrop-blur-xl transition-[height,padding,background-color,border-color,box-shadow] duration-300 ${headerPillClasses} ${
-            scrolled ? 'h-[60px] px-4 sm:px-5' : 'h-[68px] lg:h-[80px] px-4 sm:px-6'
-          }`}
+          className="mx-auto flex h-[60px] max-w-7xl items-center justify-between gap-2 px-4 py-2.5 sm:gap-4 sm:px-6 lg:px-8"
         >
           {/* Logo */}
           <Link
@@ -416,12 +410,12 @@ export function Navbar() {
               tone="lime"
               size="sm"
               onClick={() => trackEvent('cta_start_project', { location: 'navbar_desktop' })}
-              className={scrolled ? 'px-4 py-2' : 'px-5 py-2.5'}
+              className="!min-h-[38px] px-4 py-2 text-xs font-semibold"
             >
-              <span>Start a Project</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                strokeWidth={2}
+              <span>Get Free Quote</span>
+              <ArrowUpRight
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                strokeWidth={2.2}
                 aria-hidden="true"
               />
             </ElasticLink>
@@ -432,9 +426,10 @@ export function Navbar() {
             <Link
               to="/contact"
               onClick={() => trackEvent('cta_start_project', { location: 'navbar_mobile_pill' })}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-electricLime px-3 sm:px-3.5 text-[11px] sm:text-xs font-semibold text-ink whitespace-nowrap border border-electricLime/80 hover:bg-pureWhite transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-full bg-electricLime px-3 sm:px-3.5 text-[11px] sm:text-xs font-semibold text-ink whitespace-nowrap border border-electricLime/80 hover:bg-pureWhite transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
             >
-              Start a Project
+              <span>Get Free Quote</span>
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" strokeWidth={2.2} aria-hidden="true" />
             </Link>
             <button
               type="button"
@@ -453,11 +448,11 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Spacer for non-home routes so fixed floating glass navbar never overlaps top headings */}
+      {/* Spacer for non-home routes so fixed compact 60px navbar never overlaps top headings */}
       {location.pathname !== '/' && (
         <div
           aria-hidden="true"
-          className={`h-[88px] lg:h-[104px] shrink-0 ${darkSurface ? 'bg-ink' : 'bg-warmCanvas'}`}
+          className={`h-[60px] shrink-0 ${darkSurface ? 'bg-ink' : 'bg-warmCanvas'}`}
         />
       )}
 
@@ -631,8 +626,8 @@ export function Navbar() {
                 }}
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-electricLime px-6 py-3 text-base font-semibold text-ink hover:bg-pureWhite transition-colors"
               >
-                <span>Start a Project</span>
-                <ArrowRight className="h-4 w-4" strokeWidth={2} />
+                <span>Get Free Quote</span>
+                <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
               </Link>
               {whatsappHref && (
                 <a

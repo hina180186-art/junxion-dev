@@ -13,22 +13,20 @@ const FOOTER_LINK_CLASS =
 
 const NAVIGATION_LINKS = [
   { label: 'Home', href: '/' },
-  ...(isWorkVisible ? [{ label: 'Work', href: '/work' }] : []),
+  ...(isWorkVisible ? [{ label: 'Portfolio', href: '/portfolio' }] : []),
   { label: 'Services', href: '/services' },
   { label: 'Studio', href: '/studio' },
   { label: 'Contact', href: '/contact' },
 ];
 
 const CAPABILITY_LINKS = [
-  { label: 'Website Design & Development', href: '/services#build' },
-  { label: 'E-commerce Stores', href: '/services#build' },
-  { label: 'Apps & Web Platforms', href: '/services#build' },
+  { label: 'Custom Coded Websites', href: '/services#build' },
+  { label: 'WordPress Websites', href: '/services#build' },
+  { label: 'Shopify Stores', href: '/services#build' },
+  { label: 'AI UGC Video Ads', href: '/services#grow' },
+  { label: 'Branding, Logo & Social Posts', href: '/services#brand' },
   { label: 'Automation & WhatsApp Systems', href: '/services#build' },
-  { label: 'Branding & Logo Systems', href: '/services#brand' },
-  { label: 'Social Media & Print Creatives', href: '/services#brand' },
   { label: 'Technical & On-Page SEO', href: '/services#grow' },
-  { label: 'Ad Creatives for Meta & Google', href: '/services#grow' },
-  { label: 'AI Product Visuals', href: '/services#grow' },
 ];
 
 export function Footer() {
@@ -209,29 +207,47 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Signature Full-Width Monumental Wordmark (cleanly unclipped across desktop & mobile) */}
+      {/* Signature Full-Width Monumental Wordmark with Electric Lime trailing dot */}
       <div
         aria-hidden="true"
         className="pointer-events-none mx-auto mt-10 w-full max-w-7xl select-none px-5 pt-2 sm:mt-14 sm:px-8"
       >
         <div className="border-t border-warmCanvas/15 pt-8 sm:pt-10 overflow-hidden">
-          <motion.img
-            src="/images/junxion-logo.png"
-            alt=""
-            width={691}
-            height={102}
-            loading="lazy"
-            decoding="async"
+          <motion.div
             initial={
               reducedMotion
                 ? false
-                : { clipPath: 'inset(100% 0% 0% 0%)', opacity: 0.04 }
+                : { clipPath: 'inset(100% 0% 0% 0%)', opacity: 0.25 }
             }
-            whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 0.1 }}
+            whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
             viewport={REVEAL_VIEWPORT}
             transition={{ duration: reducedMotion ? 0 : 0.85, ease: MOTION_EASE }}
-            className="mx-auto block w-full max-w-6xl object-contain opacity-10 brightness-0 invert"
-          />
+            className="relative mx-auto w-full max-w-6xl"
+          >
+            <img
+              src="/images/junxion-logo.png"
+              alt=""
+              width={691}
+              height={102}
+              loading="lazy"
+              decoding="async"
+              className="block w-full object-contain opacity-[0.14] brightness-0 invert"
+            />
+            <span
+              className="pointer-events-none absolute inset-0 bg-electricLime opacity-90"
+              style={{
+                WebkitMaskImage: "url('/images/junxion-logo.png')",
+                maskImage: "url('/images/junxion-logo.png')",
+                WebkitMaskSize: 'contain',
+                maskSize: 'contain',
+                WebkitMaskRepeat: 'no-repeat',
+                maskRepeat: 'no-repeat',
+                WebkitMaskPosition: 'center',
+                maskPosition: 'center',
+                clipPath: 'inset(64% 0% 0% 94.5%)',
+              }}
+            />
+          </motion.div>
         </div>
       </div>
     </footer>

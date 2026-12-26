@@ -1,18 +1,15 @@
 ﻿import { useMemo } from 'react';
 import { SeoHead, DEFAULT_SEO_TITLE, DEFAULT_SEO_DESCRIPTION } from '../components/SeoHead';
-import { HeroPropellerSection } from '../components/home/HeroPropellerSection';
-import { LimeMarqueeStrip } from '../components/home/LimeMarqueeStrip';
-import { TransformationStage } from '../components/home/TransformationStage';
-import { AutomationFlowSection } from '../components/home/AutomationFlowSection';
-import { PuzzlePortfolioSection } from '../components/home/PuzzlePortfolioSection';
-import { ServiceSwitcherSection } from '../components/home/ServiceSwitcherSection';
-import { LeadershipPromisesSection } from '../components/home/LeadershipPromisesSection';
-import { buildHomeFaqSchema, HomeFaqSection } from '../components/home/HomeFaqSection';
-import { ConversionHubSection } from '../components/home/ConversionHubSection';
-import { WorkWithUsRibbon } from '../components/home/WorkWithUsRibbon';
+import { RefHeroSection } from '../components/home/RefHeroSection';
+import { RefHowItWorksSection } from '../components/home/RefHowItWorksSection';
+import { RefServicesBento } from '../components/home/RefServicesBento';
+import { RefPortfolioSection } from '../components/home/RefPortfolioSection';
+import { RefAboutSection } from '../components/home/RefAboutSection';
+import { buildRefFaqSchema, RefFaqSection } from '../components/home/RefFaqSection';
+import { RefQuoteHubSection } from '../components/home/RefQuoteHubSection';
 
 export function Home() {
-  const faqJsonLd = useMemo(() => buildHomeFaqSchema(), []);
+  const faqJsonLd = useMemo(() => buildRefFaqSchema(), []);
 
   return (
     <div className="bg-ink text-ink overflow-x-clip">
@@ -23,35 +20,26 @@ export function Home() {
         jsonLd={faqJsonLd}
       />
 
-      {/* 1. Hyper-Realistic 3D Liquid-Glass Propeller Hero + Glass Proof Dock */}
-      <HeroPropellerSection />
+      {/* 1. Hero — Above the Fold + Crossed Tilted Electric-Lime Ribbon */}
+      <RefHeroSection />
 
-      {/* 2. Athletic Glassmorphism Electric-Lime Marquee Strip */}
-      <LimeMarqueeStrip />
+      {/* 2. How Customers Reach You (Sticky Phone + 4 Vertical Rail Steps) */}
+      <RefHowItWorksSection />
 
-      {/* 3. Multi-Business Transformation Stage (Before/After Slider + Live Demo + Speed) */}
-      <TransformationStage />
+      {/* 3. Services — Exact 5-Card 3D Bento Grid (Warm Cream Band) */}
+      <RefServicesBento />
 
-      {/* 4. 4-Node Scroll-Driven Energy Flow Automation Engine */}
-      <AutomationFlowSection />
+      {/* 4. Portfolio — Exactly 3 Sleek "Coming soon" Cards */}
+      <RefPortfolioSection />
 
-      {/* 5. 5-Card Interlocking Puzzle Portfolio Showcase (All Coming Soon) */}
-      <PuzzlePortfolioSection />
+      {/* 5. About & Promises (Real Director Portrait + 3-Col Strip) */}
+      <RefAboutSection />
 
-      {/* 6. Option B Interactive Glassmorphic Service Switcher */}
-      <ServiceSwitcherSection />
+      {/* 6. FAQ (Asymmetric Sticky Split + Warm Cream Active Row) */}
+      <RefFaqSection />
 
-      {/* 7. Dedicated Leadership & Written Promises Band */}
-      <LeadershipPromisesSection />
-
-      {/* 8. Dedicated Glassmorphic Animated FAQs (synced with FAQPage JSON-LD) */}
-      <HomeFaqSection />
-
-      {/* 9. 30-Second Glassmorphic Conversion Hub (WhatsApp + Quote Form) */}
-      <ConversionHubSection />
-
-      {/* 10. Work With Us Infinite Carousel Ribbon (directly above untouched Footer) */}
-      <WorkWithUsRibbon />
+      {/* 7. Final Contact & Quote Hub (Electric Lime Band) */}
+      <RefQuoteHubSection />
     </div>
   );
 }
