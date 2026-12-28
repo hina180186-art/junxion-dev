@@ -1,307 +1,180 @@
-﻿import { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+﻿import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   ArrowRight,
-  Building2,
+  ArrowUpRight,
   Check,
-  Dumbbell,
-  Info,
-  Rocket,
+  Code2,
+  Globe,
+  MessageCircle,
+  Palette,
+  Search,
   ShoppingBag,
-  Stethoscope,
-  Utensils,
-  type LucideIcon,
+  Sparkles,
+  X,
 } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
-import { FinalCtaBand } from '../components/home/FinalCtaBand';
-import { HairlineFigure } from '../components/ui/HairlineFigure';
+import { JUNXION_EASE, useReducedMotion } from '../components/MotionPrimitives';
 import {
-  AnimatedAccordion,
-  BentoGrid,
-  BentoTile,
-  LocalNav,
-  MOTION_EASE,
-  TILE_SPRING,
-  ZoomFrame,
-  useIsDesktop,
-  useReducedMotion,
-} from '../lib/motion';
+  COORDINATES_LABEL,
+  ServiceCrosshairs,
+  ServiceFaqSection,
+  ServiceLimeCtaBand,
+  ServiceTimelineSection,
+} from '../components/services/ServicePageParts';
+import { getWhatsappUrl } from '../config/site';
 import { trackEvent } from '../lib/analytics';
 
-interface ServiceItem {
-  id: string;
+interface HubServiceCard {
+  num: string;
+  badge: string;
   title: string;
-  bestFor: string;
-  desc: string;
-  deliverables: string[];
-  note?: string;
+  description: string;
+  to: string;
+  image?: string;
+  isSeoVisual?: boolean;
+  icon: typeof Code2;
 }
 
-const BUILD_SERVICES: ServiceItem[] = [
-  {
-    id: 'websites',
-    title: 'Website Design & Development',
-    bestFor: 'Clinics, agencies & service businesses',
-    desc: 'Custom-coded business sites and landing pages engineered for fast loading, clarity, and enquiries.',
-    deliverables: [
-      'Custom responsive design',
-      'Clean React & TypeScript build',
-      'Search-ready HTML, metadata & sitemap',
-      'WhatsApp & validated enquiry flows',
-    ],
-  },
-  {
-    id: 'ecommerce',
-    title: 'E-commerce Stores',
-    bestFor: 'Retail brands & online shops',
-    desc: 'Fast online storefronts with structured product catalogues and mobile checkout flows.',
-    deliverables: [
-      'Catalogue architecture & filters',
-      'Responsive product & cart layouts',
-      'Checkout & payment integration setup',
-      'Mobile speed verification',
-    ],
-  },
-  {
-    id: 'apps',
-    title: 'Apps & Web Platforms',
-    bestFor: 'Startups & operations teams',
-    desc: 'Custom dashboards, client portals, and internal tools built around real workflows.',
-    deliverables: [
-      'User flows & wireframes',
-      'Interface design system',
-      'Front-end and back-end build',
-      'Database, login & deployment',
-    ],
-  },
-  {
-    id: 'automation',
-    title: 'Automation & WhatsApp Systems',
-    bestFor: 'High-enquiry local businesses',
-    desc: 'Repetitive enquiry intake, notifications, and routing connected directly to WhatsApp.',
-    deliverables: [
-      'WhatsApp enquiry & booking flows',
-      'Lead capture & instant alerts',
-      'Sheet / CRM integrations',
-      'AI-assisted structured replies',
-    ],
-  },
-];
-
-const BRAND_SERVICES: ServiceItem[] = [
-  {
-    id: 'branding',
-    title: 'Branding & Logo Systems',
-    bestFor: 'New launches & rebrands',
-    desc: 'A wordmark and cohesive visual system ready for web, social profiles, and print.',
-    deliverables: [
-      'Logo suite & usage variants',
-      'Colour and typography system',
-      'Brand guidelines (PDF)',
-      'Social profile & stationery kit',
-    ],
-  },
-  {
-    id: 'social-print',
-    title: 'Social Media & Print Creatives',
-    bestFor: 'Campaigns & store promotions',
-    desc: 'Posters, post designs, and story templates aligned to one identity, ready to publish.',
-    note: 'Creative delivery only; no social account management.',
-    deliverables: [
-      'Visual direction & grids',
-      'Posters & print-ready exports',
-      'Post and story templates',
-      'Campaign creative packs',
-    ],
-  },
-];
-
-const GROW_SERVICES: ServiceItem[] = [
-  {
-    id: 'seo',
-    title: 'Technical & On-Page SEO Foundations',
-    bestFor: 'Search visibility readiness',
-    desc: 'Search-ready architecture, semantic HTML, metadata, structured data, and sitemap setup.',
-    deliverables: [
-      'Semantic HTML & heading hierarchy',
-      'Unique titles, descriptions & canonicals',
-      'Structured JSON-LD schema setup',
-      'XML sitemap & Core Web Vitals checks',
-    ],
-  },
-  {
-    id: 'ad-creatives',
-    title: 'Ad Creatives for Meta & Google',
-    bestFor: 'Paid social & search tests',
-    desc: 'Static and motion ad creatives with copy formatted for Meta and Google campaigns.',
-    deliverables: [
-      'Static & motion ad concepts',
-      'Headlines & primary ad copy',
-      'Structured testing variations',
-      'Platform-ready aspect ratios',
-    ],
-  },
-  {
-    id: 'ai-visuals',
-    title: 'AI Product Visuals',
-    bestFor: 'E-commerce & catalogue launches',
-    desc: 'Refined product scenes and lifestyle sets created without a traditional studio shoot.',
-    deliverables: [
-      'AI-generated product compositions',
-      'Clean lifestyle backdrops',
-      'Retouched final high-res exports',
-      'Ad-ready aspect formats',
-    ],
-  },
-];
-
-const QUOTE_STEPS = [
+const HUB_SERVICES: HubServiceCard[] = [
   {
     num: '01',
-    title: 'Scope',
-    description: 'Every page, feature, and integration is agreed in writing before work starts.',
+    badge: 'Fastest',
+    title: 'Custom-Coded Websites',
+    description:
+      'Fast, tailored React & TypeScript sites built from scratch for speed, clarity, and Google visibility.',
+    to: '/services/custom-websites',
+    image: '/images/3d/service-custom-code.png',
+    icon: Code2,
   },
   {
     num: '02',
-    title: 'Timeline',
-    description: 'Milestone checkpoints and delivery windows scheduled upfront before kickoff.',
+    badge: 'Easy Edit',
+    title: 'WordPress Websites',
+    description:
+      'Clean, easy-to-manage business websites you can update anytime without touching code.',
+    to: '/services/wordpress-websites',
+    image: '/images/3d/service-wordpress.png',
+    icon: Globe,
   },
   {
     num: '03',
-    title: 'Price',
-    description: 'One written fixed quote locked for the agreed scope — zero surprise add-ons.',
-  },
-  {
-    num: '04',
-    title: 'Handover',
-    description: 'Source code, design files, domains, and hosting accounts handed over in your name.',
-  },
-] as const;
-
-const QUOTE_DRIVERS = [
-  {
-    num: '01',
-    title: 'Number of pages and features',
-    detail: 'Page count, custom user flows, e-commerce catalogue size, or dashboard tools required.',
-  },
-  {
-    num: '02',
-    title: 'Integrations',
-    detail: 'WhatsApp enquiry routing, store payments, booking flows, or sheet and CRM connections.',
-  },
-  {
-    num: '03',
-    title: 'Content and brand readiness',
-    detail: 'Whether identity files, visuals, and copy are ready or included within the project scope.',
-  },
-  {
-    num: '04',
-    title: 'Timeline',
-    detail: 'Target launch window and checkpoint cadence agreed before kickoff.',
-  },
-] as const;
-
-interface TypicalScopeItem {
-  id: string;
-  label: string;
-  heading: string;
-  summary: string;
-  pillarHint: string;
-  inclusions: [string, string, string];
-  icon: LucideIcon;
-}
-
-const TYPICAL_SCOPES: TypicalScopeItem[] = [
-  {
-    id: 'clinics',
-    label: 'Clinics',
-    heading: 'Clinics & Healthcare',
-    summary: 'Patient booking flows, clear service pages, and search-ready local foundations built for trust.',
-    pillarHint: 'BUILD + BRAND',
-    inclusions: [
-      'Structured treatment and specialist overview pages',
-      'Online booking and patient enquiry intake flows',
-      'Search-ready HTML with WhatsApp appointment routing',
-    ],
-    icon: Stethoscope,
-  },
-  {
-    id: 'gyms',
-    label: 'Gyms',
-    heading: 'Gyms & Fitness Studios',
-    summary: 'Membership conversion pages, schedule displays, and instant WhatsApp trial capture.',
-    pillarHint: 'BUILD + GROW',
-    inclusions: [
-      'Clear membership and coaching programme pages',
-      'Mobile-friendly class schedule displays',
-      'Direct WhatsApp trial lead capture',
-    ],
-    icon: Dumbbell,
-  },
-  {
-    id: 'restaurants',
-    label: 'Restaurants',
-    heading: 'Restaurants & Hospitality',
-    summary: 'Mobile digital menus and direct table enquiry journeys paired with launch visuals.',
-    pillarHint: 'BUILD + BRAND',
-    inclusions: [
-      'Fast mobile digital menu presentation',
-      'Direct reservation or WhatsApp booking flow',
-      'Brand posters, social packs, and campaign visuals',
-    ],
-    icon: Utensils,
-  },
-  {
-    id: 'shops',
-    label: 'Shops',
-    heading: 'Shops & Retail',
-    summary: 'Fast online storefronts, visual ad creatives, and clean mobile checkout flows.',
-    pillarHint: 'BUILD + GROW',
-    inclusions: [
-      'Storefront catalogue setup and product navigation',
-      'Custom responsive checkout and store configuration',
-      'Ad creatives for Meta & Google and AI product visuals',
-    ],
+    badge: 'E-Commerce',
+    title: 'Shopify Stores',
+    description:
+      'High-converting online storefronts built for mobile checkout, COD orders, and WhatsApp alerts.',
+    to: '/services/shopify-stores',
+    image: '/images/3d/service-shopify.png',
     icon: ShoppingBag,
   },
   {
-    id: 'real-estate',
-    label: 'Real Estate',
-    heading: 'Real Estate & Property',
-    summary: 'Property showcases paired with viewing request forms and automated WhatsApp routing.',
-    pillarHint: 'BUILD + BRAND',
-    inclusions: [
-      'Dedicated property showcase and project pages',
-      'Buyer enquiry and scheduled viewing intake',
-      'Automated WhatsApp notifications and lead capture',
-    ],
-    icon: Building2,
+    num: '04',
+    badge: 'Search',
+    title: 'SEO & Google Growth',
+    description:
+      'Local Maps visibility, clean technical SEO, and intent-led pages that bring organic buyers.',
+    to: '/services/seo-google-growth',
+    isSeoVisual: true,
+    icon: Search,
   },
   {
-    id: 'startups',
-    label: 'Startups',
-    heading: 'Startups & Platforms',
-    summary: 'Focused launch sites, custom client portals, and web platforms engineered cleanly.',
-    pillarHint: 'BUILD + BRAND',
-    inclusions: [
-      'Custom launch website and brand identity kit',
-      'User flows, wireframes, and product interface design',
-      'Front-end and back-end build with database and login',
-    ],
-    icon: Rocket,
+    num: '05',
+    badge: 'Video',
+    title: 'AI UGC Video Ads',
+    description:
+      'Scroll-stopping short-form video ads crafted for TikTok, Instagram Reels, and Meta campaigns.',
+    to: '/services/ai-ugc-ads',
+    image: '/images/3d/service-ai-ugc.png',
+    icon: Sparkles,
+  },
+  {
+    num: '06',
+    badge: 'Identity',
+    title: 'Branding & Logo Design',
+    description:
+      'Distinctive logos, complete brand systems, and social post kits ready for web and print.',
+    to: '/services/branding-logo',
+    image: '/images/3d/service-branding.png',
+    icon: Palette,
   },
 ];
 
-const LOCAL_NAV_ITEMS = [
-  { id: 'build', label: 'Build' },
-  { id: 'brand', label: 'Brand' },
-  { id: 'grow', label: 'Grow' },
-  { id: 'how-we-quote', label: 'How we quote' },
-  { id: 'typical-scope', label: 'By business' },
-] as const;
+const COMPARISON_ROWS = [
+  {
+    metric: 'Speed',
+    custom: { ok: true, text: 'Fastest possible' },
+    wordpress: { ok: true, text: 'Good (clean blocks)' },
+    shopify: { ok: true, text: 'Very fast hosted' },
+  },
+  {
+    metric: 'Editability',
+    custom: { ok: false, text: 'Updates via studio' },
+    wordpress: { ok: true, text: 'Edit pages easily' },
+    shopify: { ok: true, text: 'Easy product admin' },
+  },
+  {
+    metric: 'Setup Cost',
+    custom: { ok: true, text: 'Custom quoted' },
+    wordpress: { ok: true, text: 'Balanced budget' },
+    shopify: { ok: true, text: 'Store + plan fee' },
+  },
+  {
+    metric: 'Maintenance',
+    custom: { ok: true, text: 'Near zero upkeep' },
+    wordpress: { ok: true, text: 'Routine updates' },
+    shopify: { ok: true, text: 'Platform managed' },
+  },
+  {
+    metric: 'Best For',
+    custom: { ok: true, text: 'Flagship & custom apps' },
+    wordpress: { ok: true, text: 'Blogs & service sites' },
+    shopify: { ok: true, text: 'Online product stores' },
+  },
+];
 
-const SERVICES_BREADCRUMB_SCHEMA = {
+const DELIVERY_STEPS = [
+  {
+    num: '01',
+    title: 'Fixed written quote',
+    description: 'Clear scope, deliverables, and fixed price locked in writing before we start.',
+  },
+  {
+    num: '02',
+    title: 'Visual preview',
+    description: 'Mobile and desktop design direction approved together before full build.',
+  },
+  {
+    num: '03',
+    title: 'Mobile-first build',
+    description: 'Clean, responsive development tested thoroughly across phone and desktop.',
+  },
+  {
+    num: '04',
+    title: 'WhatsApp & handover',
+    description: 'WhatsApp flows connected plus full code, domain, and login ownership.',
+  },
+];
+
+const HUB_FAQS = [
+  {
+    q: 'How long does a website take?',
+    a: 'Most business websites and landing pages take 1–3 weeks depending on pages and content readiness. Custom apps and larger Shopify catalogs are scheduled clearly in your written quote.',
+  },
+  {
+    q: 'Do I really own 100% of the code?',
+    a: 'Yes. Upon final delivery, your domain, hosting, source code, and store accounts are transferred cleanly into your name with zero lock-in.',
+  },
+  {
+    q: 'Can you combine Shopify with SEO?',
+    a: 'Absolutely. We routinely pair Shopify stores or custom websites with technical SEO, product metadata, and Google Search Console setup so buyers can discover you organically.',
+  },
+  {
+    q: 'What are the payment terms?',
+    a: 'Every project starts with a fixed written quote and a straightforward milestone schedule agreed upfront before design begins — zero hidden retainers.',
+  },
+];
+
+const SERVICES_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
@@ -310,717 +183,318 @@ const SERVICES_BREADCRUMB_SCHEMA = {
   ],
 };
 
-function ServiceCardContent({
-  item,
-  pillarParam,
-  index,
-  isMobile,
-  isOpen,
-  onToggle,
-}: {
-  item: ServiceItem;
-  pillarParam: 'build' | 'brand' | 'grow';
-  index: number;
-  isMobile: boolean;
-  isOpen: boolean;
-  onToggle: () => void;
-}) {
+function IsometricServiceHubGraphic() {
+  const tiles = [
+    { icon: Code2, active: false },
+    { icon: Globe, active: false },
+    { icon: ShoppingBag, active: false },
+    { icon: Search, active: true },
+    { icon: Sparkles, active: false },
+    { icon: Palette, active: false },
+  ];
+
   return (
-    <BentoTile
-      index={index}
-      surface="paper"
-      className="h-full flex flex-col justify-between gap-5"
-    >
-      <div>
-        <span className="inline-flex rounded-full border border-borderNeutral bg-warmCanvas px-3 py-1 font-mono text-xs text-ink/75 mb-3.5">
-          Best for: {item.bestFor}
-        </span>
-
-        <h3 className="font-display text-xl sm:text-2xl font-bold text-ink tracking-tight">
-          {item.title}
-        </h3>
-        <p className="mt-2.5 text-sm sm:text-base text-ink/75 leading-relaxed max-w-[60ch]">
-          {item.desc}
-        </p>
-
-        {!isMobile ? (
-          <ul className="mt-5 pt-5 border-t border-borderNeutral space-y-2.5">
-            {item.deliverables.map((del) => (
-              <li key={del} className="flex items-start gap-2.5 text-sm text-ink">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-ink bg-electricLime text-ink">
-                  <Check className="h-3 w-3" strokeWidth={2.2} aria-hidden="true" />
-                </span>
-                <span>{del}</span>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div className="mt-4 pt-2 border-t border-borderNeutral">
-            <AnimatedAccordion
-              id={`service-scope-${item.id}`}
-              title={isOpen ? 'Hide scope details' : 'View scope details'}
-              isOpen={isOpen}
-              onToggle={onToggle}
-            >
-              <ul className="space-y-2.5">
-                {item.deliverables.map((del) => (
-                  <li key={del} className="flex items-start gap-2.5 text-sm text-ink">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-ink bg-electricLime text-ink">
-                      <Check className="h-3 w-3" strokeWidth={2.2} aria-hidden="true" />
-                    </span>
-                    <span>{del}</span>
-                  </li>
-                ))}
-              </ul>
-            </AnimatedAccordion>
+    <div className="relative mx-auto flex h-[300px] w-full max-w-[440px] items-center justify-center sm:h-[360px]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute h-[280px] w-[280px] rounded-full bg-electricLime/[0.16] blur-[90px]"
+      />
+      <div
+        className="grid grid-cols-3 gap-3 sm:gap-4"
+        style={{ transform: 'perspective(900px) rotateX(48deg) rotateZ(-36deg)' }}
+      >
+        {tiles.map(({ icon: Icon, active }, i) => (
+          <div
+            key={i}
+            className={`flex h-20 w-20 items-center justify-center rounded-2xl border backdrop-blur-xl transition-transform duration-300 sm:h-24 sm:w-24 ${
+              active
+                ? 'border-electricLime bg-electricLime/25 text-electricLime shadow-[0_0_40px_rgba(215,243,106,0.45)]'
+                : 'border-white/15 bg-white/[0.06] text-pureWhite/80 shadow-[0_20px_40px_rgba(0,0,0,0.5)]'
+            }`}
+          >
+            <Icon className="h-8 w-8 sm:h-9 sm:w-9" strokeWidth={1.6} aria-hidden="true" />
           </div>
-        )}
-      </div>
-
-      <div className="space-y-2 pt-3 border-t border-borderNeutral/80">
-        {item.note && <p className="text-xs text-ink/70 leading-relaxed">{item.note}</p>}
-        <Link
-          to={`/contact?service=${pillarParam}`}
-          className="group inline-flex min-h-[40px] items-center gap-1.5 text-sm font-semibold text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink"
-        >
-          <span>Scope this</span>
-          <ArrowRight
-            className="h-3.5 w-3.5 transition-transform group-hover:translate-x-[3px]"
-            strokeWidth={1.85}
-            aria-hidden="true"
-          />
-        </Link>
-      </div>
-    </BentoTile>
-  );
-}
-
-function QuoteFormatPreview({ activeIndex }: { activeIndex: number }) {
-  const safeIdx = Math.max(0, Math.min(QUOTE_STEPS.length - 1, activeIndex));
-  return (
-    <div className="rounded-[24px] border border-warmCanvas/15 bg-softGraphite p-5 sm:p-6 space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-warmCanvas/15 pb-3.5">
-        <span className="font-mono text-xs uppercase tracking-technical text-warmCanvas/80">
-          Written Proposal Format
-        </span>
-        <span className="rounded-full border border-warmCanvas/20 bg-ink px-3 py-1 font-mono text-xs uppercase tracking-technical text-electricLime">
-          Format preview · Not a real quote
-        </span>
-      </div>
-
-      <div className="space-y-2.5">
-        {QUOTE_STEPS.map((step, idx) => {
-          const active = idx === safeIdx;
-          const completed = idx <= safeIdx;
-          return (
-            <div
-              key={step.num}
-              className={`rounded-[16px] border px-4 py-3.5 transition-colors duration-200 ${
-                active
-                  ? 'border-electricLime bg-ink'
-                  : completed
-                  ? 'border-warmCanvas/25 bg-ink/60'
-                  : 'border-warmCanvas/10 bg-ink/30'
-              }`}
-            >
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className={`font-mono text-xs font-bold tabular-nums ${
-                      completed ? 'text-electricLime' : 'text-warmCanvas/65'
-                    }`}
-                  >
-                    {step.num}
-                  </span>
-                  <span className="font-display text-sm font-bold text-pureWhite">
-                    {step.title}
-                  </span>
-                </div>
-                <span
-                  aria-hidden="true"
-                  className={`h-2 w-2 rounded-full ${
-                    active ? 'bg-electricLime' : completed ? 'bg-warmCanvas/60' : 'bg-warmCanvas/20'
-                  }`}
-                />
-              </div>
-              <div className="mt-2.5 space-y-1.5" aria-hidden="true">
-                <div
-                  className={`h-2 rounded-full ${
-                    active ? 'w-5/6 bg-warmCanvas/35' : 'w-3/4 bg-warmCanvas/15'
-                  }`}
-                />
-                <div
-                  className={`h-2 rounded-full ${
-                    active ? 'w-2/3 bg-electricLime/50' : 'w-1/2 bg-warmCanvas/10'
-                  }`}
-                />
-              </div>
-            </div>
-          );
-        })}
+        ))}
       </div>
     </div>
   );
 }
 
 export function Services() {
-  const [searchParams] = useSearchParams();
-  const isDesktop = useIsDesktop(768);
   const reducedMotion = useReducedMotion();
-
-  const initialIndustry = useMemo(() => {
-    const param = (searchParams.get('industry') ?? '').trim().toLowerCase();
-    return TYPICAL_SCOPES.some((item) => item.id === param) ? param : TYPICAL_SCOPES[0].id;
-  }, [searchParams]);
-
-  const [activeBusinessId, setActiveBusinessId] = useState<string>(initialIndustry);
-  const [activeQuoteIdx, setActiveQuoteIdx] = useState<number>(0);
-  const [openMobileCards, setOpenMobileCards] = useState<Record<string, boolean>>({
-    websites: true,
-    branding: true,
-    seo: true,
-  });
-
-  useEffect(() => {
-    const param = (searchParams.get('industry') ?? '').trim().toLowerCase();
-    if (TYPICAL_SCOPES.some((item) => item.id === param)) {
-      setActiveBusinessId(param);
-    }
-  }, [searchParams]);
-
-  const selectedScope =
-    TYPICAL_SCOPES.find((item) => item.id === activeBusinessId) ?? TYPICAL_SCOPES[0];
-  const SelectedScopeIcon = selectedScope.icon;
-
-  const toggleMobileCard = (id: string) => {
-    setOpenMobileCards((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
-
-  const scrollToQuote = () => {
-    const el = document.getElementById('how-we-quote');
-    if (el) {
-      el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
-    }
-  };
+  const whatsappHref =
+    getWhatsappUrl('Hi JUNXION, I would like to discuss your services and get a quote.') ??
+    '/contact';
 
   return (
-    <div className="bg-warmCanvas text-ink">
+    <>
       <SeoHead
-        title="Services | Websites, Branding & SEO — JUNXION Studio"
-        description="Explore BUILD, BRAND, and GROW services at JUNXION Studio: custom websites, online stores, apps, branding, SEO foundations, and ad creatives."
-        jsonLd={SERVICES_BREADCRUMB_SCHEMA}
+        title="Services | JUNXION Digital Studio"
+        description="Explore our 6 focused services: custom-coded websites, WordPress, Shopify stores, SEO & Google growth, AI UGC ads, and logo design."
+        canonicalPath="/services"
+        jsonLd={SERVICES_SCHEMA}
       />
 
-      {/* 1. HERO */}
-      <section className="relative bg-architectural-grid py-20 md:py-28 border-b border-borderNeutral">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
-            <div className="lg:col-span-7">
-              <p className="font-mono text-xs uppercase tracking-technical text-ink/70 font-medium">
-                — Services
-              </p>
+      <main className="min-h-screen overflow-x-clip bg-ink text-pureWhite">
+        {/* 1. HERO */}
+        <section className="relative overflow-hidden bg-ink pb-14 pt-10 text-pureWhite sm:pb-20 sm:pt-14">
+          <div
+            aria-hidden="true"
+            className="bg-architectural-grid-dark pointer-events-none absolute inset-0 opacity-50"
+          />
+          <ServiceCrosshairs />
+          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-8 flex justify-end">
+              <span className="hidden font-mono text-[11px] tracking-[0.16em] text-pureWhite/40 sm:inline">
+                {COORDINATES_LABEL}
+              </span>
+            </div>
 
-              <h1 className="font-display-hero mt-4 text-ink">
-                <span className="whitespace-nowrap">Build it.</span>{' '}
-                <span className="whitespace-nowrap">Brand it.</span>{' '}
-                <span className="font-serif italic font-normal text-ink underline decoration-electricLime decoration-4 underline-offset-4 whitespace-nowrap">
-                  Grow it.
-                </span>
-              </h1>
-
-              <p className="font-body-fluid mt-6 text-ink/75">
-                Every engagement is custom-scoped in writing after a brief discovery conversation.
-                Three clear pillars, one accountable lead.
-              </p>
-
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Link
-                  to="/contact"
-                  onClick={() => trackEvent('cta_start_project', { location: 'services_hero' })}
-                  className="btn-shine-sweep group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-ink bg-electricLime px-7 py-3 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-pureWhite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-warmCanvas"
-                >
-                  <span>Request a quote</span>
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-[3px]"
-                    strokeWidth={1.8}
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+              <motion.div
+                initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: reducedMotion ? 0 : 0.45, ease: JUNXION_EASE }}
+                className="lg:col-span-6"
+              >
+                <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 backdrop-blur-xl">
+                  <span
                     aria-hidden="true"
+                    className="h-2 w-2 rounded-full bg-electricLime shadow-[0_0_10px_rgba(215,243,106,0.9)]"
                   />
-                </Link>
+                  <span className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-pureWhite/90">
+                    Our Services · Clear Scope · Zero Fluff
+                  </span>
+                </div>
 
-                <button
-                  type="button"
-                  onClick={scrollToQuote}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-borderNeutral bg-pureWhite px-7 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-warmCanvas"
+                <h1
+                  className="mt-5 font-display font-bold tracking-[-0.038em] text-pureWhite"
+                  style={{ fontSize: 'clamp(2.45rem, 5.2vw, 4.5rem)', lineHeight: 1.02 }}
                 >
-                  <span>How we quote</span>
-                </button>
+                  6 focus areas built to{' '}
+                  <span className="font-serif font-normal italic text-electricLime">
+                    bring you customers.
+                  </span>
+                </h1>
+
+                <p className="mt-5 max-w-xl text-base leading-relaxed text-pureWhite/74 sm:text-lg">
+                  From custom-coded websites and Shopify stores to SEO and video ads — every
+                  service is scoped clearly upfront with direct WhatsApp support.
+                </p>
+
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent('cta_whatsapp', { location: 'services_hub_hero' })}
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-electricLime px-6 py-3 text-sm font-bold text-ink shadow-[0_0_28px_rgba(215,243,106,0.28)] transition-colors hover:bg-pureWhite"
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <span>Talk on WhatsApp</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                  <Link
+                    to="/contact"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-6 py-3 text-sm font-semibold text-pureWhite transition-colors hover:border-electricLime hover:text-electricLime"
+                  >
+                    <span>Scope a project</span>
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+
+                <div className="mt-8 grid grid-cols-3 gap-4 border-t border-white/12 pt-6 sm:max-w-md">
+                  {[
+                    { value: '100%', label: 'Code ownership' },
+                    { value: 'Fixed', label: 'Written quotes' },
+                    { value: '24h', label: 'Direct reply' },
+                  ].map((item) => (
+                    <div key={item.label}>
+                      <p className="font-display text-xl font-bold text-pureWhite sm:text-2xl">
+                        {item.value}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-pureWhite/55">{item.label}</p>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+
+              <div className="lg:col-span-6">
+                <IsometricServiceHubGraphic />
               </div>
             </div>
-
-            <div className="lg:col-span-5">
-              <ZoomFrame className="rounded-[24px] md:rounded-[28px] border border-ink bg-ink p-4 sm:p-5 shadow-floating">
-                <HairlineFigure
-                  kind="pillars"
-                  borderless
-                  ariaLabel="Three service pillar layers: Build, Brand, and Grow"
-                />
-              </ZoomFrame>
-            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* STICKY LOCAL SUB-NAV */}
-      <LocalNav items={LOCAL_NAV_ITEMS} ariaLabel="Services navigation" />
-
-      {/* 2. PILLAR 1 — BUILD (Balanced 2x2 Grid — Zero Orphan Hole!) */}
-      <section
-        id="build"
-        className="scroll-mt-32 rounded-t-[28px] md:rounded-t-[32px] bg-pureWhite py-16 md:py-24"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 md:mb-12">
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-technical text-ink/70">
-                — Build
-              </p>
-              <h2 className="font-section-h2 mt-3 text-ink">
-                Websites, stores, apps and automation.
-              </h2>
-              <p className="mt-3 text-base text-ink/75 max-w-[60ch]">
-                Custom-coded products engineered to turn visits into enquiries, bookings, and sales.
-              </p>
-            </div>
-
-            <Link
-              to="/contact?service=build"
-              className="group inline-flex min-h-[48px] shrink-0 self-start md:self-auto items-center gap-2 rounded-full border border-ink bg-electricLime px-7 py-3 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-pureWhite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
-            >
-              <span>Request a Build quote</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-[3px]"
-                strokeWidth={1.8}
-                aria-hidden="true"
-              />
-            </Link>
-          </div>
-
-          <BentoGrid className="grid-cols-1 md:grid-cols-2">
-            {BUILD_SERVICES.map((item, idx) => (
-              <ServiceCardContent
-                key={item.id}
-                item={item}
-                pillarParam="build"
-                index={idx}
-                isMobile={!isDesktop}
-                isOpen={Boolean(openMobileCards[item.id])}
-                onToggle={() => toggleMobileCard(item.id)}
-              />
-            ))}
-          </BentoGrid>
-        </div>
-      </section>
-
-      {/* 3. PILLAR 2 — BRAND (Balanced 2-Column Grid) */}
-      <section
-        id="brand"
-        className="scroll-mt-32 rounded-t-[28px] md:rounded-t-[32px] bg-warmCanvas border-t border-borderNeutral py-16 md:py-24"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 md:mb-12">
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-technical text-ink/70">
-                — Brand
-              </p>
-              <h2 className="font-section-h2 mt-3 text-ink">
-                Identity systems people remember.
-              </h2>
-              <p className="mt-3 text-base text-ink/75 max-w-[60ch]">
-                Unified logos, visual guidelines, posters, and social design kits delivered ready to publish.
-              </p>
-            </div>
-
-            <Link
-              to="/contact?service=brand"
-              className="group inline-flex min-h-[48px] shrink-0 self-start md:self-auto items-center gap-2 rounded-full border border-ink bg-ink px-7 py-3 text-sm font-semibold text-pureWhite transition-colors hover:bg-electricLime hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
-            >
-              <span>Request a Brand quote</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-[3px]"
-                strokeWidth={1.8}
-                aria-hidden="true"
-              />
-            </Link>
-          </div>
-
-          <BentoGrid className="grid-cols-1 md:grid-cols-2">
-            {BRAND_SERVICES.map((item, idx) => (
-              <ServiceCardContent
-                key={item.id}
-                item={item}
-                pillarParam="brand"
-                index={idx}
-                isMobile={!isDesktop}
-                isOpen={Boolean(openMobileCards[item.id])}
-                onToggle={() => toggleMobileCard(item.id)}
-              />
-            ))}
-          </BentoGrid>
-        </div>
-      </section>
-
-      {/* 4. PILLAR 3 — GROW (Balanced 3-Column Grid) */}
-      <section
-        id="grow"
-        className="scroll-mt-32 rounded-t-[28px] md:rounded-t-[32px] bg-pureWhite border-t border-borderNeutral py-16 md:py-24"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 md:mb-12">
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-technical text-ink/70">
-                — Grow
-              </p>
-              <h2 className="font-section-h2 mt-3 text-ink">
-                SEO foundations and ad creatives.
-              </h2>
-              <p className="mt-3 text-base text-ink/75 max-w-[60ch]">
-                Search-ready technical foundations, ad creatives for Meta &amp; Google, and AI product visuals.
-              </p>
-            </div>
-
-            <Link
-              to="/contact?service=grow"
-              className="group inline-flex min-h-[48px] shrink-0 self-start md:self-auto items-center gap-2 rounded-full border border-ink bg-ink px-7 py-3 text-sm font-semibold text-pureWhite transition-colors hover:bg-electricLime hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
-            >
-              <span>Request a Grow quote</span>
-              <ArrowRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-[3px]"
-                strokeWidth={1.8}
-                aria-hidden="true"
-              />
-            </Link>
-          </div>
-
-          <BentoGrid className="grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-            {GROW_SERVICES.map((item, idx) => (
-              <ServiceCardContent
-                key={item.id}
-                item={item}
-                pillarParam="grow"
-                index={idx}
-                isMobile={!isDesktop}
-                isOpen={Boolean(openMobileCards[item.id])}
-                onToggle={() => toggleMobileCard(item.id)}
-              />
-            ))}
-          </BentoGrid>
-
-          <div className="mt-6 rounded-[20px] border border-borderNeutral bg-warmCanvas/70 px-5 py-4 flex items-start gap-3">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-ink bg-electricLime text-ink mt-0.5">
-              <Info className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-            </span>
-            <p className="text-sm text-ink leading-relaxed">
-              GROW covers creative, visual production, and search-ready technical foundations — not
-              ongoing ad account management or media buying.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. ZERO-VOID INTERACTIVE "HOW WE QUOTE" SPLIT BAND (#141512 Ink Sheet) */}
-      <section
-        id="how-we-quote"
-        aria-labelledby="how-we-quote-heading"
-        className="scroll-mt-32 rounded-t-[28px] md:rounded-t-[32px] bg-ink text-pureWhite py-16 md:py-24 overflow-x-clip"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Left Column: Unclipped Heading + Single-Number Interactive 01–04 Stages */}
-            <div className="lg:col-span-6 space-y-8">
+        {/* 2. 6 SERVICES BENTO GRID */}
+        <section className="relative border-t border-white/[0.07] bg-ink py-16 sm:py-20 lg:py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="font-mono text-xs uppercase tracking-technical text-electricLime">
-                  — How we quote
+                <p className="font-mono text-xs uppercase tracking-[0.16em] text-electricLime">
+                  — What we build
                 </p>
                 <h2
-                  id="how-we-quote-heading"
-                  className="font-section-h2 mt-3 text-pureWhite opacity-100"
+                  className="mt-2 font-display font-bold tracking-[-0.03em] text-pureWhite"
+                  style={{ fontSize: 'clamp(1.9rem, 3.8vw, 3rem)', lineHeight: 1.08 }}
                 >
-                  A written quote before any work starts.
+                  6 Services Bento Grid
                 </h2>
-                <p className="mt-3 text-base text-warmCanvas/80 leading-relaxed max-w-[54ch]">
-                  Select any stage to preview how every written proposal is structured upfront — no
-                  rate cards, no hidden add-ons.
-                </p>
               </div>
-
-              <div className="space-y-3">
-                {QUOTE_STEPS.map((step, idx) => {
-                  const isActive = idx === activeQuoteIdx;
-                  const isComplete = idx <= activeQuoteIdx;
-                  return (
-                    <button
-                      key={step.num}
-                      type="button"
-                      aria-pressed={isActive}
-                      onMouseEnter={() => setActiveQuoteIdx(idx)}
-                      onFocus={() => setActiveQuoteIdx(idx)}
-                      onClick={() => setActiveQuoteIdx(idx)}
-                      className={`w-full rounded-[20px] border p-5 text-left flex items-start gap-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime ${
-                        isActive
-                          ? 'border-electricLime bg-softGraphite'
-                          : 'border-warmCanvas/15 bg-softGraphite/45 hover:border-warmCanvas/35'
-                      }`}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 font-mono text-xs font-bold tabular-nums transition-colors ${
-                          isComplete
-                            ? 'border-electricLime bg-electricLime text-ink'
-                            : 'border-warmCanvas/30 bg-ink text-warmCanvas/80'
-                        }`}
-                      >
-                        {step.num}
-                      </span>
-                      <div>
-                        <h3 className="font-display text-lg font-bold text-pureWhite">
-                          {step.title}
-                        </h3>
-                        <p className="mt-1 text-sm text-warmCanvas/80 leading-relaxed">
-                          {step.description}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+              <span className="hidden font-mono text-[11px] tracking-[0.16em] text-pureWhite/40 sm:inline">
+                {COORDINATES_LABEL}
+              </span>
             </div>
 
-            {/* Right Column: Cleanly Contained Format Preview + Quoting Schematic */}
-            <div className="lg:col-span-6 space-y-5 lg:sticky lg:top-32">
-              <QuoteFormatPreview activeIndex={activeQuoteIdx} />
-              <div className="max-w-[320px] ml-auto hidden sm:block">
-                <HairlineFigure
-                  kind="quoting"
-                  externalActive={activeQuoteIdx}
-                  compact
-                  borderless
-                  ariaLabel="Interactive quoting layer schematic"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 6. "WHAT SHAPES YOUR QUOTE" (Open Editorial Hairline List) */}
-      <section
-        aria-labelledby="quote-drivers-heading"
-        className="rounded-t-[28px] md:rounded-t-[32px] bg-pureWhite py-16 md:py-24 border-b border-borderNeutral"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-10 md:mb-12">
-            <p className="font-mono text-xs uppercase tracking-technical text-ink/70">
-              — Quote drivers
-            </p>
-            <h2 id="quote-drivers-heading" className="font-section-h2 mt-3 text-ink">
-              What shapes your quote.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-2">
-            {QUOTE_DRIVERS.map((driver) => (
-              <div
-                key={driver.num}
-                className="border-t border-borderNeutral py-6 flex items-start gap-5"
-              >
-                <span className="font-mono text-xs font-semibold tracking-technical text-ink/70 tabular-nums pt-1">
-                  {driver.num}
-                </span>
-                <div>
-                  <h3 className="font-display text-lg font-bold text-ink">{driver.title}</h3>
-                  <p className="mt-1.5 text-sm sm:text-base text-ink/75 leading-relaxed">
-                    {driver.detail}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. "TYPICAL SCOPE BY BUSINESS" (?industry= Deep Link Ready) */}
-      <section
-        id="typical-scope"
-        aria-labelledby="typical-scope-heading"
-        className="scroll-mt-32 bg-warmCanvas py-16 md:py-24"
-      >
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 md:mb-12">
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-technical text-ink/70">
-                — Typical scope
-              </p>
-              <h2 id="typical-scope-heading" className="font-section-h2 mt-3 text-ink">
-                Typical scope by business.
-              </h2>
-              <p className="mt-3 text-base text-ink/75 max-w-[60ch]">
-                Every build is custom-scoped around your goals. Select an industry to see common
-                starting points.
-              </p>
-            </div>
-
-            <span className="inline-flex items-center self-start md:self-auto px-3.5 py-1.5 rounded-full border border-borderNeutral bg-pureWhite font-mono text-xs uppercase tracking-technical text-ink/70">
-              Sample scope · Customized per project
-            </span>
-          </div>
-
-          <div className="hidden lg:grid lg:grid-cols-12 gap-6 items-start">
-            <div
-              role="tablist"
-              aria-label="Select business type for typical scope"
-              className="lg:col-span-5 space-y-2"
-            >
-              {TYPICAL_SCOPES.map((item) => {
-                const active = item.id === selectedScope.id;
-                const Icon = item.icon;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    role="tab"
-                    id={`scope-tab-${item.id}`}
-                    aria-selected={active}
-                    aria-controls={`scope-panel-${item.id}`}
-                    onClick={() => setActiveBusinessId(item.id)}
-                    className={`relative w-full flex items-center justify-between gap-3 min-h-[54px] px-5 py-3.5 rounded-[18px] text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink ${
-                      active
-                        ? 'text-pureWhite'
-                        : 'border border-borderNeutral bg-pureWhite text-ink hover:border-ink/40'
-                    }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="services-scope-tab-bg"
-                        transition={reducedMotion ? { duration: 0 } : TILE_SPRING}
-                        className="absolute inset-0 -z-0 rounded-[18px] bg-ink"
-                      />
-                    )}
-                    <span className="relative z-10 flex items-center gap-3">
-                      <Icon
-                        className={`h-4 w-4 shrink-0 ${active ? 'text-electricLime' : 'text-ink/70'}`}
-                        strokeWidth={1.7}
-                        aria-hidden="true"
-                      />
-                      <span className="font-display text-base font-bold">{item.label}</span>
-                    </span>
-                    <span
-                      className={`relative z-10 font-mono text-xs uppercase tracking-technical ${
-                        active ? 'text-electricLime' : 'text-ink/70'
-                      }`}
-                    >
-                      {item.pillarHint}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="lg:col-span-7">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={selectedScope.id}
-                  role="tabpanel"
-                  id={`scope-panel-${selectedScope.id}`}
-                  aria-labelledby={`scope-tab-${selectedScope.id}`}
-                  initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={reducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
-                  transition={{ duration: reducedMotion ? 0 : 0.22, ease: MOTION_EASE }}
-                  className="rounded-[28px] bg-pureWhite border border-borderNeutral p-8 space-y-6 shadow-card"
+            <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+              {HUB_SERVICES.map(({ num, badge, title, description, to, image, isSeoVisual, icon: Icon }) => (
+                <Link
+                  key={num}
+                  to={to}
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-[26px] border border-white/12 bg-white/[0.035] p-6 backdrop-blur-xl transition-[border-color,box-shadow,transform] duration-300 ease-out hover:-translate-y-1 hover:border-electricLime/65 hover:shadow-[0_0_38px_-10px_rgba(215,243,106,0.25)] sm:flex-row sm:items-center sm:gap-6 sm:p-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
                 >
-                  <div className="flex items-center gap-3 border-b border-borderNeutral pb-5">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-[12px] border border-ink bg-electricLime text-ink">
-                      <SelectedScopeIcon className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
-                    </span>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-electricLime/0 blur-3xl transition-colors duration-300 group-hover:bg-electricLime/20"
+                  />
+
+                  <div className="relative z-10 flex flex-1 flex-col justify-between">
                     <div>
-                      <p className="font-mono text-xs uppercase tracking-technical text-ink/70">
-                        {selectedScope.pillarHint}
-                      </p>
-                      <h3 className="font-display text-2xl font-bold text-ink">
-                        {selectedScope.heading}
-                      </h3>
-                    </div>
-                  </div>
-
-                  <p className="text-base text-ink/75 leading-relaxed">{selectedScope.summary}</p>
-
-                  <ul className="space-y-3">
-                    {selectedScope.inclusions.map((inc) => (
-                      <li key={inc} className="flex items-start gap-3 text-[15px] text-ink">
-                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-ink bg-electricLime text-ink">
-                          <Check className="h-3 w-3" strokeWidth={2.2} aria-hidden="true" />
+                      <div className="flex items-center gap-3">
+                        <span className="font-mono text-xs text-pureWhite/50">{num}</span>
+                        <span className="rounded-full border border-electricLime/35 bg-electricLime/10 px-2.5 py-0.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.1em] text-electricLime">
+                          {badge}
                         </span>
-                        <span>{inc}</span>
-                      </li>
-                    ))}
-                  </ul>
+                      </div>
+                      <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-pureWhite group-hover:text-electricLime">
+                        {title}
+                      </h3>
+                      <p className="mt-2 max-w-sm text-sm leading-relaxed text-pureWhite/66">
+                        {description}
+                      </p>
+                    </div>
 
-                  <div className="pt-4 border-t border-borderNeutral">
-                    <Link
-                      to={`/contact?industry=${selectedScope.id}`}
-                      className="group inline-flex min-h-[48px] items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-pureWhite transition-colors hover:bg-electricLime hover:text-ink"
-                    >
-                      <span>Scope a {selectedScope.label.toLowerCase()} project</span>
-                      <ArrowRight
-                        className="h-4 w-4 transition-transform group-hover:translate-x-[3px]"
-                        strokeWidth={1.8}
-                        aria-hidden="true"
-                      />
-                    </Link>
+                    <span className="mt-6 inline-flex w-fit items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs font-bold text-pureWhite transition-colors group-hover:border-electricLime group-hover:bg-electricLime group-hover:text-ink">
+                      <span>Explore Service</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
                   </div>
-                </motion.div>
-              </AnimatePresence>
+
+                  <div className="relative z-10 mt-6 flex h-32 w-32 shrink-0 items-center justify-center self-end sm:mt-0 sm:h-36 sm:w-36 sm:self-center">
+                    {image ? (
+                      <img
+                        src={image}
+                        alt=""
+                        loading="lazy"
+                        className="h-full w-full object-contain drop-shadow-[0_14px_26px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-105"
+                      />
+                    ) : isSeoVisual ? (
+                      <div className="flex h-28 w-28 items-center justify-center rounded-3xl border border-electricLime/45 bg-gradient-to-br from-electricLime/25 via-[#1C2117] to-black shadow-[0_0_32px_rgba(215,243,106,0.28)] transition-transform duration-300 group-hover:scale-105">
+                        <Icon className="h-12 w-12 text-electricLime" strokeWidth={1.7} aria-hidden="true" />
+                      </div>
+                    ) : null}
+                  </div>
+                </Link>
+              ))}
             </div>
           </div>
+        </section>
 
-          <div className="lg:hidden rounded-[24px] border border-borderNeutral bg-pureWhite px-5 py-2 shadow-card">
-            {TYPICAL_SCOPES.map((item) => {
-              const Icon = item.icon;
-              return (
-                <AnimatedAccordion
-                  key={item.id}
-                  id={`mobile-scope-${item.id}`}
-                  title={item.heading}
-                  meta={<Icon className="h-4 w-4 shrink-0 text-ink/70" strokeWidth={1.7} aria-hidden="true" />}
-                  isOpen={activeBusinessId === item.id}
-                  onToggle={() => setActiveBusinessId(activeBusinessId === item.id ? '' : item.id)}
-                >
-                  <p className="text-sm text-ink/75 leading-relaxed mb-3">{item.summary}</p>
-                  <ul className="space-y-2.5 mb-4">
-                    {item.inclusions.map((inc) => (
-                      <li key={inc} className="flex items-start gap-2.5 text-sm text-ink">
-                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-ink bg-electricLime text-ink">
-                          <Check className="h-3 w-3" strokeWidth={2.2} aria-hidden="true" />
-                        </span>
-                        <span>{inc}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    to={`/contact?industry=${item.id}`}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ink px-5 py-2 text-xs font-semibold text-pureWhite"
-                  >
-                    <span>Scope a {item.label.toLowerCase()} project</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </Link>
-                </AnimatedAccordion>
-              );
-            })}
+        {/* 3. PLATFORM COMPARISON MATRIX (WARM CREAM) */}
+        <section className="relative bg-warmCanvas py-16 text-ink sm:py-20 lg:py-24">
+          <div
+            aria-hidden="true"
+            className="bg-architectural-grid-light pointer-events-none absolute inset-0 opacity-45"
+          />
+          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-ink/55">
+              — Comparison
+            </p>
+            <h2
+              className="mt-2 font-display font-bold tracking-[-0.03em] text-ink"
+              style={{ fontSize: 'clamp(1.9rem, 3.8vw, 3rem)', lineHeight: 1.08 }}
+            >
+              Which platform fits your business?
+            </h2>
+
+            <div className="mt-10 overflow-x-auto rounded-[28px] border border-white/10 bg-ink text-pureWhite shadow-[0_32px_70px_-28px_rgba(20,21,18,0.45)]">
+              <table className="w-full min-w-[660px] text-left">
+                <thead>
+                  <tr className="border-b border-white/12">
+                    <th className="px-6 py-5 font-mono text-[11px] uppercase tracking-[0.14em] text-pureWhite/45">
+                      Factor
+                    </th>
+                    <th className="px-6 py-5">
+                      <span className="font-display text-base font-bold text-pureWhite">
+                        &lt;/&gt; Custom Code
+                      </span>
+                      <span className="ml-2 rounded-full bg-electricLime px-2 py-0.5 font-mono text-[9px] font-bold text-ink">
+                        FASTEST
+                      </span>
+                    </th>
+                    <th className="px-6 py-5 font-display text-base font-bold text-pureWhite">
+                      WordPress
+                    </th>
+                    <th className="px-6 py-5 font-display text-base font-bold text-pureWhite">
+                      Shopify
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/[0.08] text-sm">
+                  {COMPARISON_ROWS.map((row) => (
+                    <tr key={row.metric}>
+                      <td className="px-6 py-4 font-semibold text-pureWhite/90">{row.metric}</td>
+                      {[row.custom, row.wordpress, row.shopify].map((cell, idx) => (
+                        <td key={idx} className="px-6 py-4 text-pureWhite/76">
+                          <span className="inline-flex items-center gap-2">
+                            {cell.ok ? (
+                              <Check
+                                className="h-4 w-4 shrink-0 text-electricLime"
+                                strokeWidth={2.4}
+                                aria-hidden="true"
+                              />
+                            ) : (
+                              <X
+                                className="h-4 w-4 shrink-0 text-pureWhite/35"
+                                strokeWidth={2}
+                                aria-hidden="true"
+                              />
+                            )}
+                            <span>{cell.text}</span>
+                          </span>
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <FinalCtaBand id="services-final-cta" />
-    </div>
+        {/* 4. HOW WE DELIVER */}
+        <ServiceTimelineSection
+          eyebrow="How we work"
+          heading="How We Deliver"
+          subtext="One clear path from message to launched website or store."
+          steps={DELIVERY_STEPS}
+        />
+
+        {/* 5. FAQ */}
+        <ServiceFaqSection
+          heading="FAQ"
+          subtext="Short answers about pricing, platforms, ownership, and timelines."
+          items={HUB_FAQS}
+        />
+
+        {/* 6. LIME CTA BAND */}
+        <ServiceLimeCtaBand
+          heading="Ready to build something"
+          italicWord="customers trust?"
+          subtext="Tell us what you need in 30 seconds. We reply within 24 hours with a clear fixed price and honest recommendation — in writing."
+          whatsappMessage="Hi JUNXION, I'd like help picking the right service for my business."
+        />
+      </main>
+    </>
   );
 }

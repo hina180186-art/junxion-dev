@@ -35,7 +35,7 @@ const CORE_SERVICES: MegaItem[] = [
   {
     label: 'Custom-Coded Websites',
     desc: 'Fast React & TypeScript sites built from scratch.',
-    to: '/services#build',
+    to: '/services/custom-websites',
     icon: Code2,
     badge: 'TOP',
     highlight: true,
@@ -43,7 +43,7 @@ const CORE_SERVICES: MegaItem[] = [
   {
     label: 'SEO & Google Growth',
     desc: 'Rank higher and attract steady organic customers.',
-    to: '/services#grow',
+    to: '/services/seo-google-growth',
     icon: Search,
     badge: 'GROWTH',
     highlight: true,
@@ -51,13 +51,13 @@ const CORE_SERVICES: MegaItem[] = [
   {
     label: 'WordPress Websites',
     desc: 'Easy-to-manage business sites you can edit anytime.',
-    to: '/services#build',
+    to: '/services/wordpress-websites',
     icon: Globe,
   },
   {
     label: 'Shopify Stores',
     desc: 'Mobile-first online shops designed to convert orders.',
-    to: '/services#build',
+    to: '/services/shopify-stores',
     icon: ShoppingBag,
   },
 ];
@@ -66,13 +66,13 @@ const CREATIVE_SERVICES: MegaItem[] = [
   {
     label: 'AI UGC Ads',
     desc: 'Scroll-stopping video ad creatives for social campaigns.',
-    to: '/services#grow',
+    to: '/services/ai-ugc-ads',
     icon: Sparkles,
   },
   {
     label: 'Logo Design',
     desc: 'Sharp, memorable brand mark ready for web & print.',
-    to: '/services#brand',
+    to: '/services/branding-logo',
     icon: Palette,
   },
 ];
@@ -140,7 +140,9 @@ export function Navbar() {
     location.pathname === '/' ||
     location.pathname === '/portfolio' ||
     location.pathname === '/work' ||
-    location.pathname.startsWith('/work/');
+    location.pathname.startsWith('/work/') ||
+    location.pathname === '/services' ||
+    location.pathname.startsWith('/services/');
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);

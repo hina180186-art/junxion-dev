@@ -12,6 +12,24 @@ const Portfolio = lazy(() =>
   import('./pages/Portfolio').then((m) => ({ default: m.Portfolio }))
 );
 const Services = lazy(() => import('./pages/Services').then((m) => ({ default: m.Services })));
+const CustomWebsites = lazy(() =>
+  import('./pages/services/CustomWebsites').then((m) => ({ default: m.CustomWebsites }))
+);
+const WordpressWebsites = lazy(() =>
+  import('./pages/services/WordpressWebsites').then((m) => ({ default: m.WordpressWebsites }))
+);
+const ShopifyStores = lazy(() =>
+  import('./pages/services/ShopifyStores').then((m) => ({ default: m.ShopifyStores }))
+);
+const SeoGoogleGrowth = lazy(() =>
+  import('./pages/services/SeoGoogleGrowth').then((m) => ({ default: m.SeoGoogleGrowth }))
+);
+const AiUgcAds = lazy(() =>
+  import('./pages/services/AiUgcAds').then((m) => ({ default: m.AiUgcAds }))
+);
+const BrandingLogo = lazy(() =>
+  import('./pages/services/BrandingLogo').then((m) => ({ default: m.BrandingLogo }))
+);
 const Studio = lazy(() => import('./pages/Studio').then((m) => ({ default: m.Studio })));
 const Contact = lazy(() => import('./pages/Contact').then((m) => ({ default: m.Contact })));
 const Privacy = lazy(() => import('./pages/Privacy').then((m) => ({ default: m.Privacy })));
@@ -176,6 +194,12 @@ function AppShell() {
                 <Route path="/work" element={<Portfolio />} />
                 <Route path="/work/:slug" element={<Navigate to="/portfolio" replace />} />
                 <Route path="/services" element={<Services />} />
+                <Route path="/services/custom-websites" element={<CustomWebsites />} />
+                <Route path="/services/wordpress-websites" element={<WordpressWebsites />} />
+                <Route path="/services/shopify-stores" element={<ShopifyStores />} />
+                <Route path="/services/seo-google-growth" element={<SeoGoogleGrowth />} />
+                <Route path="/services/ai-ugc-ads" element={<AiUgcAds />} />
+                <Route path="/services/branding-logo" element={<BrandingLogo />} />
                 <Route path="/studio" element={<Studio />} />
                 <Route path="/about" element={<Navigate to="/studio" replace />} />
                 <Route path="/contact" element={<Contact />} />
