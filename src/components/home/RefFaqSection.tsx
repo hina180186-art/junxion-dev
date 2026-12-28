@@ -5,40 +5,25 @@ import { useReducedMotion } from '../MotionPrimitives';
 import { getWhatsappUrl } from '../../config/site';
 import { trackEvent } from '../../lib/analytics';
 
-export interface RefFaqItem {
-  question: string;
-  answer: string;
-}
-
-export const REF_FAQS: RefFaqItem[] = [
+export const REF_FAQS = [
   {
     question: 'How much does a website or Shopify store cost?',
     answer:
-      'Every project is custom-quoted in writing based on the pages, features, and platform you choose. Share what you need on WhatsApp or in the quote card below and we will reply with a clear fixed price.',
+      'Every project is custom-quoted in writing based on pages, features, and platform. Share what you need below or on WhatsApp and receive a clear fixed quote within 24 hours.',
   },
   {
     question: 'Should I choose Custom Code, WordPress, or Shopify?',
     answer:
-      'Shopify is ideal for online stores managing products, cart, and orders. WordPress fits businesses that want easy day-to-day text and image edits. Custom Code is best when speed, custom design, or WhatsApp flows matter most. We guide you honestly before you spend.',
-  },
-  {
-    question: 'How do payments and pricing work?',
-    answer:
-      'You receive a written scope and fixed price before work begins — no surprise charges. We accept PKR and USD depending on where your business operates.',
-  },
-  {
-    question: 'Will my website work well on phones and show up on Google?',
-    answer:
-      'Yes. Every website is built mobile-first, checked across phone, tablet, and desktop screens, and structured with clean HTML, metadata, and sitemap setup ready for Google.',
+      'Custom Code is fastest for flagship business sites and apps. WordPress suits easy editing. Shopify fits e-commerce stores selling physical products with COD and card checkout.',
   },
   {
     question: 'Do I own the website, domain, and accounts?',
     answer:
-      'Yes — 100%. When we launch, the website code, domain, hosting, and store logins stay in your name with simple handover notes.',
+      'Yes — 100%. All source code, domains, hosting, and store logins belong solely to your business from handover day with zero lock-in retainers.',
   },
-];
+] as const;
 
-export function buildRefFaqSchema(): Record<string, unknown> {
+export function buildRefFaqSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -64,67 +49,34 @@ export function RefFaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative scroll-mt-24 overflow-x-clip bg-pureWhite py-16 text-ink sm:py-20 lg:py-28"
+      className="relative scroll-mt-24 overflow-x-clip bg-pureWhite py-12 text-ink sm:py-16 lg:py-20"
     >
-      {/* Subtle architectural crosshairs */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute left-8 top-10 hidden font-mono text-sm text-ink/20 lg:block"
-      >
-        +
-      </span>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-10 right-8 hidden font-mono text-sm text-ink/20 lg:block"
-      >
-        +
-      </span>
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute right-8 top-10 hidden font-mono text-sm text-ink/20 lg:block"
-      >
-        +
-      </span>
-
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: reducedMotion ? 0 : 0.62, ease: [0.16, 1, 0.3, 1] }}
-          className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-14"
-        >
-          {/* LEFT: Sticky Heading + Ask on WhatsApp button */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-ink/65">
-              — FAQ
-            </p>
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
+          <div className="lg:col-span-5">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-ink/65">— FAQ</p>
             <h2
               id="faq-heading"
-              className="mt-3 font-display font-bold tracking-[-0.03em] text-ink"
-              style={{ fontSize: 'clamp(1.95rem, 4vw, 3.25rem)', lineHeight: 1.08 }}
+              className="mt-2 font-display font-bold tracking-[-0.03em] text-ink"
+              style={{ fontSize: 'clamp(1.85rem, 3.6vw, 2.85rem)', lineHeight: 1.08 }}
             >
               Straight answers before we start.
             </h2>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink/70 sm:text-base">
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink/70">
               No jargon, no hidden fees. Still unsure? Message us directly.
             </p>
-
-            <div className="mt-6">
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackEvent('cta_whatsapp', { location: 'faq_sidebar' })}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-pureWhite transition-colors hover:bg-electricLime hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2"
-              >
-                <span>Ask on WhatsApp</span>
-                <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
-              </a>
-            </div>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackEvent('cta_whatsapp', { location: 'faq_sidebar' })}
+              className="mt-5 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-ink px-6 py-2.5 text-sm font-semibold text-pureWhite transition-colors hover:bg-softGraphite"
+            >
+              <span>Ask on WhatsApp</span>
+              <ArrowUpRight className="h-4 w-4 text-electricLime" strokeWidth={2.2} aria-hidden="true" />
+            </a>
           </div>
 
-          {/* RIGHT: 5 Plain-English Accordion Rows */}
           <div className="space-y-3 lg:col-span-7">
             {REF_FAQS.map((item, idx) => {
               const isOpen = openIndex === idx;
@@ -132,10 +84,8 @@ export function RefFaqSection() {
               return (
                 <div
                   key={item.question}
-                  className={`overflow-hidden rounded-[20px] border transition-[background-color,border-color,box-shadow] duration-300 ${
-                    isOpen
-                      ? 'border-electricLime bg-warmCanvas shadow-[0_12px_32px_-16px_rgba(20,21,18,0.12)]'
-                      : 'border-borderNeutral bg-pureWhite hover:border-ink/35'
+                  className={`overflow-hidden rounded-[18px] border transition-colors ${
+                    isOpen ? 'border-ink/35 bg-warmCanvas' : 'border-borderNeutral bg-pureWhite'
                   }`}
                 >
                   <button
@@ -143,28 +93,19 @@ export function RefFaqSection() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex((prev) => (prev === idx ? null : idx))}
-                    className="flex min-h-[60px] w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6 sm:py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ink"
+                    className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left"
                   >
-                    <span className="flex items-center gap-3.5 min-w-0">
-                      <span className="font-mono text-xs font-bold tracking-[0.12em] text-ink/45 tabular-nums shrink-0">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <span className="font-display text-base font-bold leading-snug tracking-tight text-ink sm:text-lg">
-                        {item.question}
-                      </span>
+                    <span className="font-display text-base font-bold leading-snug text-ink">
+                      {item.question}
                     </span>
                     <span
-                      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-[background-color,color,border-color] duration-200 ${
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border ${
                         isOpen
                           ? 'border-ink bg-ink text-electricLime'
                           : 'border-borderNeutral bg-warmCanvas text-ink'
                       }`}
                     >
-                      {isOpen ? (
-                        <Minus className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
-                      ) : (
-                        <Plus className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
-                      )}
+                      {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
                     </span>
                   </button>
 
@@ -175,14 +116,10 @@ export function RefFaqSection() {
                         initial={reducedMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={reducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
-                        transition={
-                          reducedMotion
-                            ? { duration: 0 }
-                            : { type: 'spring', stiffness: 320, damping: 32 }
-                        }
+                        transition={{ duration: reducedMotion ? 0 : 0.22 }}
                         className="overflow-hidden"
                       >
-                        <p className="px-5 pb-5 text-sm leading-relaxed text-ink/78 sm:px-6 sm:pb-6 sm:text-base">
+                        <p className="px-5 pb-4 text-sm leading-relaxed text-ink/78">
                           {item.answer}
                         </p>
                       </motion.div>
@@ -192,7 +129,7 @@ export function RefFaqSection() {
               );
             })}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

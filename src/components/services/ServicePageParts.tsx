@@ -116,7 +116,7 @@ export function ServiceHeroShell({
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
           <Link
             to="/services"
-            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-pureWhite/65 transition-colors hover:text-electricLime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
+            className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-pureWhite/65 transition-colors hover:text-electricLime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>All Services</span>
@@ -244,7 +244,7 @@ export function ServiceSubNichesSection({
   items: ServiceSubNiche[];
 }) {
   return (
-    <section className="relative overflow-hidden border-t border-white/[0.07] bg-ink py-16 text-pureWhite sm:py-20 lg:py-24">
+    <section className="relative overflow-hidden border-t border-white/[0.07] bg-ink py-10 text-pureWhite sm:py-14 lg:py-16">
       <div
         aria-hidden="true"
         className="bg-architectural-grid-dark pointer-events-none absolute inset-0 opacity-40"
@@ -311,7 +311,7 @@ export function ServiceFeaturesCreamSection({
   columns?: 2 | 4;
 }) {
   return (
-    <section className="relative bg-warmCanvas py-16 text-ink sm:py-20 lg:py-24">
+    <section className="relative bg-warmCanvas py-10 text-ink sm:py-14 lg:py-16">
       <div
         aria-hidden="true"
         className="bg-architectural-grid-light pointer-events-none absolute inset-0 opacity-45"
@@ -373,7 +373,7 @@ export function ServiceTimelineSection({
   steps: ServiceStep[];
 }) {
   return (
-    <section className="relative overflow-hidden bg-ink py-16 text-pureWhite sm:py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-ink py-10 text-pureWhite sm:py-14 lg:py-16">
       <div
         aria-hidden="true"
         className="bg-architectural-grid-dark pointer-events-none absolute inset-0 opacity-40"
@@ -443,7 +443,7 @@ export function ServiceFaqSection({
   const [openIdx, setOpenIdx] = useState(0);
 
   return (
-    <section className="relative bg-warmCanvas py-16 text-ink sm:py-20">
+    <section className="relative bg-warmCanvas py-10 text-ink sm:py-14">
       <div
         aria-hidden="true"
         className="bg-architectural-grid-light pointer-events-none absolute inset-0 opacity-45"

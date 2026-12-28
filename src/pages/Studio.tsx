@@ -66,29 +66,13 @@ const HOW_WE_WORK = [
   },
 ] as const;
 
-const PROMISES = [
-  {
-    title: 'Direct Line',
-    desc: 'Talk directly to Mohid and the team—never an outsourced manager.',
-  },
-  {
-    title: 'Zero Outsourcing',
-    desc: 'Every pixel, keyword, and line of code is produced right here in our studio.',
-  },
-  {
-    title: '100% Ownership',
-    desc: 'You own every file, domain, and account from day one.',
-  },
-] as const;
-
-const TECH_STACK = [
-  'React & TypeScript',
-  'Tailwind CSS',
-  'WordPress',
-  'Shopify',
-  'Google Search & Maps',
-  'Cloudflare',
-  'WhatsApp Business',
+const TECH_OUTCOMES = [
+  { tool: 'React & TypeScript', benefit: 'Fast 4G load' },
+  { tool: 'WordPress', benefit: 'Easy content editing' },
+  { tool: 'Shopify', benefit: 'COD & card checkout' },
+  { tool: 'Google Search & Maps', benefit: 'Local buyer discovery' },
+  { tool: 'Cloudflare', benefit: 'Global CDN uptime' },
+  { tool: 'WhatsApp Business', benefit: 'Direct chat inquiries' },
 ] as const;
 
 const STUDIO_BREADCRUMB_SCHEMA = {
@@ -297,9 +281,13 @@ export function Studio() {
                     height={1304}
                     loading="lazy"
                     decoding="async"
-                    className="aspect-[4/5] h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02] md:aspect-auto md:min-h-[380px] lg:max-h-[440px]"
+                    className="aspect-[4/5] h-full w-full origin-[28%_14%] scale-[1.52] object-cover object-[28%_12%] transition-transform duration-700 ease-out group-hover:scale-[1.55] md:aspect-auto md:min-h-[380px] lg:max-h-[440px]"
                   />
                 </picture>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent from-48% via-ink/75 via-72% to-ink"
+                />
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink/80 via-ink/25 to-transparent"
@@ -426,47 +414,23 @@ export function Studio() {
         </div>
       </section>
 
-      {/* 4. PROMISES & TOOLS (Pure White #FFFFFF) */}
-      <section className="border-t border-borderNeutral bg-pureWhite py-16 text-ink sm:py-20">
+      {/* 4. BUSINESS-OUTCOME TOOLKIT (Pure White #FFFFFF — duplicate promise strip removed) */}
+      <section className="border-t border-borderNeutral bg-pureWhite py-12 text-ink sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 divide-y divide-borderNeutral md:grid-cols-3 md:divide-x md:divide-y-0">
-            {PROMISES.map((item, idx) => (
-              <motion.div
-                key={item.title}
-                initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{
-                  duration: reducedMotion ? 0 : 0.45,
-                  delay: reducedMotion ? 0 : idx * 0.06,
-                  ease: JUNXION_EASE,
-                }}
-                className={`py-6 md:py-2 ${
-                  idx === 0 ? 'md:pr-8' : idx === 1 ? 'md:px-8' : 'md:pl-8'
-                }`}
+          <p className="text-center font-mono text-[11px] uppercase tracking-[0.16em] text-ink/60">
+            — Built for business outcomes
+          </p>
+          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {TECH_OUTCOMES.map((item) => (
+              <div
+                key={item.tool}
+                className="flex items-center justify-between gap-3 rounded-2xl border border-borderNeutral bg-warmCanvas/45 px-4 py-3.5"
               >
-                <h3 className="font-display text-lg font-bold text-ink sm:text-xl">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink/70">{item.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-2.5 border-t border-borderNeutral pt-10">
-            {TECH_STACK.map((tech, idx) => (
-              <motion.span
-                key={tech}
-                initial={reducedMotion ? false : { opacity: 0, y: 8 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{
-                  duration: reducedMotion ? 0 : 0.35,
-                  delay: reducedMotion ? 0 : idx * 0.035,
-                  ease: JUNXION_EASE,
-                }}
-                className="inline-flex items-center rounded-full bg-ink px-4 py-2 font-mono text-[11px] font-medium text-pureWhite"
-              >
-                {tech}
-              </motion.span>
+                <span className="font-display text-sm font-bold text-ink">{item.tool}</span>
+                <span className="rounded-full bg-ink px-3 py-1 font-mono text-[10px] font-medium text-electricLime">
+                  {item.benefit}
+                </span>
+              </div>
             ))}
           </div>
         </div>

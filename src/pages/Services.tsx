@@ -44,7 +44,7 @@ const HUB_SERVICES: HubServiceCard[] = [
     description:
       'Fast, tailored React & TypeScript sites built from scratch for speed, clarity, and Google visibility.',
     to: '/services/custom-websites',
-    image: '/images/3d/service-custom-code.png',
+    image: '/images/3d/service-custom-code.webp',
     icon: Code2,
   },
   {
@@ -54,7 +54,7 @@ const HUB_SERVICES: HubServiceCard[] = [
     description:
       'Clean, easy-to-manage business websites you can update anytime without touching code.',
     to: '/services/wordpress-websites',
-    image: '/images/3d/service-wordpress.png',
+    image: '/images/3d/service-wordpress.webp',
     icon: Globe,
   },
   {
@@ -64,7 +64,7 @@ const HUB_SERVICES: HubServiceCard[] = [
     description:
       'High-converting online storefronts built for mobile checkout, COD orders, and WhatsApp alerts.',
     to: '/services/shopify-stores',
-    image: '/images/3d/service-shopify.png',
+    image: '/images/3d/service-shopify.webp',
     icon: ShoppingBag,
   },
   {
@@ -84,7 +84,7 @@ const HUB_SERVICES: HubServiceCard[] = [
     description:
       'Scroll-stopping short-form video ads crafted for TikTok, Instagram Reels, and Meta campaigns.',
     to: '/services/ai-ugc-ads',
-    image: '/images/3d/service-ai-ugc.png',
+    image: '/images/3d/service-ai-ugc.webp',
     icon: Sparkles,
   },
   {
@@ -94,7 +94,7 @@ const HUB_SERVICES: HubServiceCard[] = [
     description:
       'Distinctive logos, complete brand systems, and social post kits ready for web and print.',
     to: '/services/branding-logo',
-    image: '/images/3d/service-branding.png',
+    image: '/images/3d/service-branding.webp',
     icon: Palette,
   },
 ];
@@ -108,7 +108,7 @@ const COMPARISON_ROWS = [
   },
   {
     metric: 'Editability',
-    custom: { ok: false, text: 'Updates via studio' },
+    custom: { ok: true, text: 'Easy content editing included' },
     wordpress: { ok: true, text: 'Edit pages easily' },
     shopify: { ok: true, text: 'Easy product admin' },
   },
@@ -344,7 +344,7 @@ export function Services() {
                 <div className="mt-8 grid grid-cols-3 gap-4 border-t border-white/12 pt-6 sm:max-w-md">
                   {[
                     { value: '100%', label: 'Code ownership' },
-                    { value: 'Fixed', label: 'Written quotes' },
+                    { value: '5–21d', label: 'Typical timeline' },
                     { value: '24h', label: 'Direct reply' },
                   ].map((item) => (
                     <div key={item.label}>

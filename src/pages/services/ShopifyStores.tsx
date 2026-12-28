@@ -103,7 +103,7 @@ function ShopifyStage() {
   return (
     <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-[28px] border border-white/12 bg-gradient-to-b from-[#171914] to-[#0B0C09] p-8 sm:p-12">
       <img
-        src="/images/3d/service-shopify.png"
+        src="/images/3d/service-shopify.webp"
         alt="3D shopping bag asset for Shopify stores"
         loading="lazy"
         className="h-40 w-40 object-contain drop-shadow-[0_24px_48px_rgba(0,0,0,0.85)] sm:h-52 sm:w-52"

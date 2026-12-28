@@ -35,38 +35,6 @@ const PROMISE_PILLS = [
   { label: '100% Ownership', icon: ShieldCheck },
 ] as const;
 
-function OpenForProjectsStamp() {
-  return (
-    <div
-      aria-hidden="true"
-      className="relative flex h-[78px] w-[78px] items-center justify-center rounded-full bg-electricLime text-ink shadow-[0_12px_32px_-6px_rgba(215,243,106,0.5)] sm:h-[88px] sm:w-[88px]"
-    >
-      <svg viewBox="0 0 100 100" className="animate-spin-stamp h-full w-full p-1">
-        <defs>
-          <path
-            id="openStampPath"
-            d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
-          />
-        </defs>
-        <text
-          fill="#141512"
-          fontSize="8.2"
-          fontWeight="700"
-          letterSpacing="0.8"
-          fontFamily="monospace"
-        >
-          <textPath href="#openStampPath" startOffset="0%" textLength="222" lengthAdjust="spacing">
-            OPEN FOR PROJECTS • OPEN FOR PROJECTS •
-          </textPath>
-        </text>
-      </svg>
-      <span className="absolute flex h-8 w-8 items-center justify-center rounded-full border border-ink/20 bg-pureWhite/45">
-        <ArrowUpRight className="h-4 w-4 text-ink" strokeWidth={2.4} />
-      </span>
-    </div>
-  );
-}
-
 export function RefHeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
@@ -199,17 +167,7 @@ export function RefHeroSection() {
               className="pointer-events-none absolute h-[360px] w-[360px] rounded-full border border-electricLime/25 shadow-[0_0_40px_rgba(215,243,106,0.12)] sm:h-[430px] sm:w-[430px]"
             />
 
-            {/* Rotating circular stamp positioned cleanly clear of phone top-right corner */}
-            <div className="absolute -right-5 -top-3 z-30 sm:-right-11 sm:-top-3 lg:-right-14 lg:-top-4">
-              <OpenForProjectsStamp />
-            </div>
-
-            {/* Subtle Example pill pinned top-left outside phone bezel */}
-            <span className="absolute -left-6 top-3 z-30 rounded-full border border-white/15 bg-ink/85 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-pureWhite/80 backdrop-blur-md sm:-left-12">
-              Example
-            </span>
-
-            {/* Outer wrapper drives scroll parallax (-40px -> +40px); inner wrapper drives infinite float */}
+            {/* Outer wrapper drives scroll parallax (0 -> 48px); inner wrapper drives infinite float */}
             <motion.div
               style={reducedMotion ? undefined : { y: phoneY, rotate: phoneRotate }}
               className="relative z-20"

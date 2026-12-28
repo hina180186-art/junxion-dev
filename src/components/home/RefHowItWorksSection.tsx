@@ -308,7 +308,7 @@ export function RefHowItWorksSection() {
       id="how-it-works"
       ref={sectionRef}
       aria-labelledby="how-it-works-heading"
-      className="relative scroll-mt-24 overflow-x-clip bg-ink py-16 text-pureWhite sm:py-20 lg:py-28"
+      className="relative scroll-mt-24 overflow-x-clip bg-ink py-12 text-pureWhite sm:py-16 lg:py-24"
     >
       <div
         aria-hidden="true"
@@ -324,9 +324,6 @@ export function RefHowItWorksSection() {
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-electricLime">
             — How It Works
           </p>
-          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-pureWhite/40">
-            32°09&apos;N · 74°11&apos;E
-          </span>
         </div>
 
         <h2
@@ -436,10 +433,10 @@ export function RefHowItWorksSection() {
           <div className="relative lg:col-span-7">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-8 left-[19px] top-8 w-[2px] bg-white/12 sm:left-[23px]"
+              className="pointer-events-none absolute bottom-8 left-[19px] top-8 hidden w-[2px] bg-white/12 sm:left-[23px] lg:block"
             />
 
-            <ol className="space-y-4 sm:space-y-5">
+            <ol className="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory lg:block lg:space-y-4 lg:overflow-visible lg:pb-0">
               {STEPS.map((step, idx) => {
                 const Icon = step.icon;
                 const isActive = idx === activeStep;
@@ -447,20 +444,20 @@ export function RefHowItWorksSection() {
                 return (
                   <motion.li
                     key={step.num}
-                    initial={reducedMotion ? false : { opacity: 0, y: 42, scale: 0.95 }}
-                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                    viewport={{ once: true, amount: 0.15 }}
+                    initial={reducedMotion ? false : { opacity: 0.96, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 'some' }}
                     transition={{
-                      duration: reducedMotion ? 0 : 0.62,
-                      delay: reducedMotion ? 0 : idx * 0.09,
+                      duration: reducedMotion ? 0 : 0.4,
+                      delay: reducedMotion ? 0 : idx * 0.05,
                       ease: JUNXION_EASE,
                     }}
-                    className="relative pl-12 sm:pl-16"
+                    className="relative w-[82%] shrink-0 snap-start lg:w-auto lg:pl-16"
                   >
                     {/* Circle node: solid #D7F36A ONLY on active step */}
                     <span
                       aria-hidden="true"
-                      className={`absolute left-0 top-6 flex h-10 w-10 items-center justify-center rounded-full border-2 font-mono text-xs font-bold tabular-nums transition-colors duration-300 sm:h-12 sm:w-12 ${
+                      className={`absolute left-0 top-6 hidden h-12 w-12 items-center justify-center rounded-full border-2 font-mono text-xs font-bold tabular-nums transition-colors duration-300 lg:flex ${
                         isActive
                           ? 'border-electricLime bg-electricLime text-ink shadow-[0_0_20px_rgba(215,243,106,0.75)]'
                           : 'border-white/20 bg-ink text-pureWhite/55'

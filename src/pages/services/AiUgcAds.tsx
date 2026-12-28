@@ -1,6 +1,4 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Clock, Heart, MessageCircle, Repeat, Share2, Users, Volume2, VolumeX } from 'lucide-react';
+import { Clock, MessageCircle, Repeat, Users } from 'lucide-react';
 import { buildServiceJsonLd, SeoHead } from '../../components/SeoHead';
 import {
   ServiceFaqSection,
@@ -26,112 +24,84 @@ const SCHEMA = {
   ],
 };
 
-// Lightweight royalty-free Mixkit 360p MP4 (0.68 MB, HTTP 200 verified)
-const DEMO_VIDEO_URL = 'https://assets.mixkit.co/videos/23327/23327-360.mp4';
-
 function VideoAdsHeroVisual() {
-  const [muted, setMuted] = useState(true);
+  const scenes = [
+    {
+      time: '0–3s',
+      label: 'Pattern-Break Hook',
+      detail: 'Bold problem caption + fast visual motion that stops thumb scrolling.',
+      accent: true,
+    },
+    {
+      time: '3–12s',
+      label: 'Proof & Demo',
+      detail: 'Close-up product benefit, real use case, and trust badges synced to voiceover.',
+      accent: false,
+    },
+    {
+      time: '12–20s',
+      label: 'Direct WhatsApp CTA',
+      detail: 'Clear offer + one-tap prompt sending buyers directly to your chat or store.',
+      accent: true,
+    },
+  ];
 
   return (
-    <div className="relative mx-auto flex max-w-[420px] items-center justify-center py-6">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute h-[340px] w-[340px] rounded-full bg-electricLime/20 blur-[105px]"
-      />
-
-      {/* Floating Tall 3D Titanium Phone with real fast muted looping video */}
-      <motion.div
-        animate={{ y: [0, -12, 0] }}
-        transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-        style={{ transform: 'perspective(1200px) rotateY(-8deg) rotate(2deg)' }}
-        className="relative h-[512px] w-[250px] rounded-[44px] bg-gradient-to-b from-zinc-400 via-zinc-700 to-zinc-600 p-[2px] shadow-[20px_36px_76px_rgba(0,0,0,0.88),inset_0_1px_1px_rgba(255,255,255,0.35)]"
-      >
-        {/* Physical side buttons */}
-        <span aria-hidden="true" className="absolute -left-[3px] top-[96px] h-6 w-[3px] rounded-l bg-zinc-500" />
-        <span aria-hidden="true" className="absolute -left-[3px] top-[138px] h-11 w-[3px] rounded-l bg-zinc-500" />
-        <span aria-hidden="true" className="absolute -left-[3px] top-[194px] h-11 w-[3px] rounded-l bg-zinc-500" />
-        <span aria-hidden="true" className="absolute -right-[3px] top-[156px] h-16 w-[3px] rounded-r bg-zinc-500" />
-
-        <div className="relative h-full w-full overflow-hidden rounded-[42px] border-[4px] border-black bg-[#0D0F0B]">
-          {/* Fast Muted Autoplaying Sample Video */}
-          <video
-            src={DEMO_VIDEO_URL}
-            autoPlay
-            muted={muted}
-            loop
-            playsInline
-            preload="metadata"
-            aria-label="Sample muted vertical product video ad preview"
-            className="h-full w-full object-cover"
-          />
-
-          {/* Subtle gradient scrims for crisp readable HUD */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/82"
-          />
-
-          {/* Top Dynamic Island + Sound toggle */}
-          <div className="absolute inset-x-0 top-3 flex items-center justify-between px-4">
-            <span className="rounded-full bg-black/55 px-2 py-0.5 font-mono text-[8.5px] font-bold uppercase tracking-wider text-electricLime backdrop-blur-md">
-              Sample Ad
-            </span>
-            <span className="h-4 w-14 rounded-full bg-black" aria-hidden="true" />
-            <button
-              type="button"
-              onClick={() => setMuted((m) => !m)}
-              aria-label={muted ? 'Unmute video preview' : 'Mute video preview'}
-              className="flex h-7 w-7 items-center justify-center rounded-full bg-black/60 text-pureWhite backdrop-blur-md transition-colors hover:bg-electricLime hover:text-ink"
-            >
-              {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
-            </button>
-          </div>
-
-          {/* Right-side native Reels/TikTok engagement HUD */}
-          <div className="absolute bottom-24 right-3 flex flex-col items-center gap-3 text-pureWhite/90" aria-hidden="true">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black/45 backdrop-blur-md">
-              <Heart className="h-4 w-4 text-electricLime" />
-            </span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black/45 backdrop-blur-md">
-              <MessageCircle className="h-4 w-4" />
-            </span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black/45 backdrop-blur-md">
-              <Share2 className="h-4 w-4" />
-            </span>
-          </div>
-
-          {/* Bottom waveform + caption + WhatsApp CTA */}
-          <div className="absolute inset-x-3 bottom-3 space-y-2">
-            <div className="flex h-4 items-end gap-0.5" aria-hidden="true">
-              {[35, 70, 48, 90, 52, 84, 42, 76, 56, 88].map((h, i) => (
-                <motion.span
-                  key={i}
-                  animate={{ height: [`${h * 0.45}%`, `${h}%`, `${h * 0.45}%`] }}
-                  transition={{ duration: 0.9 + (i % 3) * 0.25, repeat: Infinity, ease: 'easeInOut' }}
-                  className="w-1 rounded-full bg-electricLime"
-                />
-              ))}
-            </div>
-            <p className="text-[11px] font-bold leading-snug text-pureWhite drop-shadow">
-              Scroll-stopping 9:16 video ad
-            </p>
-            <div className="rounded-full bg-electricLime py-2 text-center text-[11px] font-extrabold text-ink shadow-[0_8px_20px_rgba(215,243,106,0.35)]">
-              Order on WhatsApp →
-            </div>
-            <div className="mx-auto h-1 w-20 rounded-full bg-white/40" aria-hidden="true" />
-          </div>
+    <div className="relative mx-auto flex max-w-[440px] flex-col items-center gap-4 py-2 sm:flex-row sm:items-stretch">
+      {/* Annotated 9:16 Storyboard Phone Frame */}
+      <div className="flex w-[220px] shrink-0 flex-col justify-between overflow-hidden rounded-[36px] border-[3px] border-zinc-600/80 bg-gradient-to-b from-[#171B14] via-[#10120E] to-[#0B0C09] p-3.5 shadow-[0_28px_60px_rgba(0,0,0,0.85)]">
+        <div className="flex items-center justify-between">
+          <span className="rounded-full bg-electricLime px-2.5 py-0.5 font-mono text-[9px] font-bold text-ink">
+            9:16 AD
+          </span>
+          <span className="font-mono text-[9px] text-pureWhite/55">Reels · TikTok</span>
         </div>
-      </motion.div>
 
-      {/* Floating Hook Badge positioned cleanly outside phone bezel */}
-      <motion.div
-        animate={{ y: [0, -6, 0] }}
-        transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-        className="absolute -left-6 top-20 hidden rounded-2xl border border-electricLime/50 bg-[#151812]/92 px-3.5 py-2 text-[10px] font-semibold backdrop-blur-xl shadow-2xl sm:block"
-      >
-        <span className="font-mono text-electricLime">3-SEC HOOK</span>
-        <p className="mt-0.5 text-pureWhite/80">Scroll-stop format</p>
-      </motion.div>
+        <div className="my-4 space-y-2.5">
+          {scenes.map((scene) => (
+            <div
+              key={scene.time}
+              className={`rounded-2xl border p-2.5 ${
+                scene.accent
+                  ? 'border-electricLime/50 bg-electricLime/[0.12]'
+                  : 'border-white/12 bg-white/[0.04]'
+              }`}
+            >
+              <div className="flex items-center justify-between font-mono text-[9px]">
+                <span className="font-bold text-electricLime">{scene.time}</span>
+                <span className="text-pureWhite/70">{scene.label}</span>
+              </div>
+              <p className="mt-1 text-[10px] leading-snug text-pureWhite/75">{scene.detail}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="rounded-full bg-electricLime py-2 text-center text-[10px] font-extrabold text-ink">
+          Order on WhatsApp →
+        </div>
+      </div>
+
+      {/* Right Timeline Callout Column */}
+      <div className="flex w-full flex-col justify-center space-y-3">
+        <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-electricLime">
+          Ad Structure Blueprint
+        </p>
+        {scenes.map((scene, idx) => (
+          <div
+            key={scene.time}
+            className="rounded-2xl border border-white/12 bg-white/[0.04] p-3.5"
+          >
+            <p className="font-mono text-[10px] text-electricLime">
+              0{idx + 1} · {scene.time}
+            </p>
+            <p className="mt-0.5 font-display text-sm font-bold text-pureWhite">{scene.label}</p>
+            <p className="mt-1 text-xs leading-snug text-pureWhite/65">{scene.detail}</p>
+          </div>
+        ))}
+        <p className="font-mono text-[10px] text-pureWhite/45">
+          Typical delivery: 3–5 days · Multiple hook cuts
+        </p>
+      </div>
     </div>
   );
 }

@@ -58,7 +58,8 @@ export const SERVICE_TAXONOMY = {
 
 export const SITE_CONFIG = {
   studioName: 'JUNXION DIGITAL STUDIO',
-  directorName: 'Mr. Mohid',
+  directorName: 'Muhammad Mohid',
+  directorTitle: 'Founder & Creative Technical Director',
   tagline: 'Digital studio engineering custom websites, stores, web apps, brand systems, and WhatsApp automation.',
   whatsappNumber: '923025175801',
   whatsappDisplay: '+92 302 5175801',

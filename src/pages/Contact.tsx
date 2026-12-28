@@ -1,60 +1,23 @@
 ﻿import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
 import {
-  AlertCircle,
   ArrowUpRight,
   Check,
   ChevronDown,
   Clock,
   Copy,
-  Loader2,
   Mail,
   MapPin,
   MessageCircle,
   Phone,
 } from 'lucide-react';
 import { GBP_MAPS_URL, SeoHead } from '../components/SeoHead';
-import { HeroLineRise, JUNXION_EASE, SpotlightCard, useReducedMotion } from '../components/MotionPrimitives';
-import { COORDINATES_LABEL, ServiceCrosshairs } from '../components/services/ServicePageParts';
-import {
-  BUDGET_OPTIONS_BY_CURRENCY,
-  type BudgetCurrency,
-  getWhatsappUrl,
-  SITE_CONFIG,
-} from '../config/site';
-import { submitWeb3FormsBrief } from '../lib/submitBrief';
+import { HeroLineRise, JUNXION_EASE, useReducedMotion } from '../components/MotionPrimitives';
+import { QuoteForm } from '../components/QuoteForm';
+import { COORDINATES_LABEL } from '../components/services/ServicePageParts';
+import { getWhatsappUrl, SITE_CONFIG } from '../config/site';
 import { trackEvent } from '../lib/analytics';
-
-const QUOTE_SERVICES = [
-  'Custom Website',
-  'WordPress Website',
-  'Shopify Store',
-  'SEO & Google Growth',
-  'AI UGC Video Ads',
-  'Branding & Logo',
-] as const;
-
-const TIMELINE_STEPS = [
-  {
-    num: '01.',
-    title: 'Submit Details',
-    desc: 'Send your project scope via the form above or message us on WhatsApp.',
-  },
-  {
-    num: '02.',
-    title: '24h Review & Call',
-    desc: 'We review your requirements and follow up with quick clarifying questions.',
-  },
-  {
-    num: '03.',
-    title: 'Fixed Written Scope',
-    desc: 'You receive an exact price, timeline, and written agreement—no surprise fees.',
-  },
-] as const;
 
 const CONTACT_FAQS = [
   {
@@ -105,67 +68,18 @@ function resolveInitialServices(param: string | null): string[] {
   return [map[normalized] ?? 'Custom Website'];
 }
 
-const quoteFormSchema = z.object({
-  services: z.array(z.string()).min(1, 'Please select at least one service.'),
-  name: z.string().trim().min(2, 'Please enter your name.'),
-  whatsapp: z
-    .string()
-    .trim()
-    .refine(
-      (val) => {
-        const digits = val.replace(/[^0-9]/g, '');
-        return digits.length >= 7 && digits.length <= 15;
-      },
-      { message: 'Please enter a valid WhatsApp number.' }
-    ),
-  details: z.string().trim().optional(),
-  budget: z.string().optional(),
-  botcheck: z.string().optional(),
-});
-
-type QuoteFormValues = z.infer<typeof quoteFormSchema>;
-
 export function Contact() {
   const [searchParams] = useSearchParams();
   const reducedMotion = useReducedMotion();
-  const [currency, setCurrency] = useState<BudgetCurrency>('PKR');
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
+  const [showLiveMap, setShowLiveMap] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [submitStatus, setSubmitStatus] = useState<
-    'idle' | 'submitting' | 'success' | 'unconfigured' | 'error'
-  >('idle');
 
   const initialServices = useMemo(
     () => resolveInitialServices(searchParams.get('service')),
     [searchParams]
   );
-
-  const {
-    register,
-    watch,
-    setValue,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm<QuoteFormValues>({
-    resolver: zodResolver(quoteFormSchema),
-    mode: 'onSubmit',
-    defaultValues: {
-      services: initialServices,
-      name: '',
-      whatsapp: '',
-      details: '',
-      budget: '',
-      botcheck: '',
-    },
-  });
-
-  const selectedServices = watch('services') ?? [];
-  const selectedBudget = watch('budget') ?? '';
-  const nameVal = watch('name') ?? '';
-  const whatsappVal = watch('whatsapp') ?? '';
-  const detailsVal = watch('details') ?? '';
 
   useEffect(() => {
     if (!copiedEmail) return;
@@ -178,22 +92,6 @@ export function Contact() {
     const t = window.setTimeout(() => setCopiedPhone(false), 2000);
     return () => window.clearTimeout(t);
   }, [copiedPhone]);
-
-  const budgetOptions = BUDGET_OPTIONS_BY_CURRENCY[currency];
-
-  const handleCurrencyChange = (next: BudgetCurrency) => {
-    if (next === currency) return;
-    setCurrency(next);
-    setValue('budget', '');
-  };
-
-  const toggleService = (service: string) => {
-    const exists = selectedServices.includes(service);
-    const next = exists
-      ? selectedServices.filter((item) => item !== service)
-      : [...selectedServices, service];
-    setValue('services', next, { shouldValidate: Boolean(errors.services) });
-  };
 
   const copyValue = async (text: string, type: 'email' | 'phone') => {
     try {
@@ -216,64 +114,6 @@ export function Contact() {
     getWhatsappUrl('Hi JUNXION, I would like to request a written quote for my project.') ??
     SITE_CONFIG.whatsappDirectUrl;
 
-  const prefilledWhatsappHref = useMemo(() => {
-    const lines = [
-      'Hi JUNXION, here is my quote request:',
-      selectedServices.length > 0 ? `Services: ${selectedServices.join(', ')}` : '',
-      nameVal.trim() ? `Name: ${nameVal.trim()}` : '',
-      whatsappVal.trim() ? `WhatsApp: +92 ${whatsappVal.trim()}` : '',
-      selectedBudget ? `Budget (${currency}): ${selectedBudget}` : '',
-      detailsVal.trim() ? `Project: ${detailsVal.trim()}` : '',
-    ].filter(Boolean);
-    return getWhatsappUrl(lines.join('\n')) ?? directWhatsappHref;
-  }, [selectedServices, nameVal, whatsappVal, selectedBudget, currency, detailsVal, directWhatsappHref]);
-
-  const onSubmit = async (values: QuoteFormValues) => {
-    setSubmitStatus('submitting');
-    const fullPhone = values.whatsapp.trim().startsWith('+')
-      ? values.whatsapp.trim()
-      : `+92 ${values.whatsapp.trim()}`;
-
-    const messageLines = [
-      `Services: ${values.services.join(', ')}`,
-      `Name: ${values.name.trim()}`,
-      `WhatsApp: ${fullPhone}`,
-      `Budget (${currency}): ${values.budget || 'Not specified'}`,
-      values.details?.trim() ? `Project Details: ${values.details.trim()}` : '',
-    ].filter(Boolean);
-
-    const result = await submitWeb3FormsBrief({
-      subject: `New JUNXION Quote Request — ${values.name.trim()}`,
-      name: values.name.trim(),
-      whatsapp: fullPhone,
-      services: values.services.join(', '),
-      budget: values.budget ? `${values.budget} (${currency})` : 'Not specified',
-      message: messageLines.join('\n'),
-      botcheck: values.botcheck,
-    });
-
-    if (result.status === 'success' || result.status === 'honeypot') {
-      setSubmitStatus('success');
-      trackEvent('brief_submit', { currency, step_mode: 'quote_hub' });
-    } else if (result.status === 'unconfigured') {
-      setSubmitStatus('unconfigured');
-    } else {
-      setSubmitStatus('error');
-    }
-  };
-
-  const handleReset = () => {
-    reset({
-      services: ['Custom Website'],
-      name: '',
-      whatsapp: '',
-      details: '',
-      budget: '',
-      botcheck: '',
-    });
-    setSubmitStatus('idle');
-  };
-
   return (
     <div className="bg-ink text-pureWhite">
       <SeoHead
@@ -283,58 +123,40 @@ export function Contact() {
         jsonLd={CONTACT_BREADCRUMB_SCHEMA}
       />
 
-      {/* 1. HERO SECTION (Dark Obsidian #141512) */}
-      <section className="relative overflow-hidden bg-ink pb-14 pt-8 text-pureWhite sm:pb-20 sm:pt-12">
+      {/* 1. COMPACT HERO */}
+      <section className="relative overflow-hidden bg-ink pb-10 pt-8 text-pureWhite sm:pb-14 sm:pt-12">
         <div
           aria-hidden="true"
-          className="bg-architectural-grid-dark pointer-events-none absolute inset-0 opacity-50"
+          className="bg-architectural-grid-dark pointer-events-none absolute inset-0 opacity-45"
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-[8%] h-[420px] w-[420px] rounded-full bg-electricLime/[0.11] blur-[130px]"
-        />
-        <ServiceCrosshairs />
-
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 flex items-center justify-end">
-            <span className="font-mono text-[11px] tracking-[0.14em] text-pureWhite/45">
+          <div className="mb-6 flex items-center justify-end">
+            <span className="font-mono text-[11px] tracking-[0.14em] text-pureWhite/40">
               {COORDINATES_LABEL}
             </span>
           </div>
 
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 backdrop-blur-md">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-electricLime shadow-[0_0_8px_#D7F36A]"
-              />
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-electricLime" aria-hidden="true" />
               <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-pureWhite/85">
                 CONTACT · GET A QUOTE
               </span>
             </div>
 
-            <h1 className="mt-5 font-display text-[clamp(2.5rem,5.4vw,4.5rem)] font-bold leading-[1.03] tracking-[-0.035em] text-pureWhite">
+            <h1 className="mt-5 font-display text-[clamp(2.35rem,5vw,4.25rem)] font-bold leading-[1.03] tracking-[-0.035em] text-pureWhite">
               <HeroLineRise>Get your exact price</HeroLineRise>
               <HeroLineRise delay={0.08}>
-                <span className="font-serif italic font-normal text-electricLime">in writing.</span>
+                <span className="font-serif font-normal italic text-electricLime">in writing.</span>
               </HeroLineRise>
             </h1>
 
-            <motion.p
-              initial={reducedMotion ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: reducedMotion ? 0 : 0.6,
-                delay: reducedMotion ? 0 : 0.08,
-                ease: JUNXION_EASE,
-              }}
-              className="mt-5 max-w-2xl text-[15px] leading-[1.65] text-pureWhite/70 sm:text-base"
-            >
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-pureWhite/72 sm:text-base">
               Tell us about your business in 30 seconds. We reply within 24 hours with a clear
-              fixed price, timeline, and honest recommendation.
-            </motion.p>
+              fixed price, typical timeline, and honest recommendation.
+            </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs font-medium text-pureWhite/75 sm:text-sm">
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-pureWhite/75 sm:text-sm">
               {['Fixed written quotes', '24-hour response', 'Direct line to team'].map((item) => (
                 <span key={item} className="inline-flex items-center gap-2">
                   <Check className="h-3.5 w-3.5 text-electricLime" strokeWidth={2.5} aria-hidden="true" />
@@ -347,36 +169,16 @@ export function Contact() {
       </section>
 
       {/* 2. INTERACTIVE QUOTE HUB (Warm Cream #F4F1E9) */}
-      <section className="bg-warmCanvas py-16 text-ink sm:py-20 lg:py-24">
+      <section className="bg-warmCanvas py-12 text-ink sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/60">
-              — INTERACTIVE QUOTE
-            </p>
-            <h2 className="mt-3 font-display text-[clamp(2rem,3.6vw,3.1rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
-              Interactive Quote Hub.
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-ink/70 sm:text-base">
-              We handle every line of code, pixel, and keyword together. You work directly with the
-              creators.
-            </p>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
-            {/* LEFT COLUMN: Direct Contact & Studio Hub + Minimal Dark Map Card */}
+          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
+            {/* LEFT COLUMN: Direct Contact Card + Instant Dark Map Facade */}
             <aside className="space-y-5 lg:col-span-5">
-              <motion.div
-                initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: reducedMotion ? 0 : 0.55, ease: JUNXION_EASE }}
-                className="rounded-[24px] border border-white/10 bg-ink p-6 text-pureWhite shadow-floating sm:p-7"
-              >
-                <h3 className="font-display text-xl font-bold text-pureWhite sm:text-2xl">
+              <div className="rounded-[24px] border border-white/10 bg-ink p-6 text-pureWhite shadow-floating sm:p-7">
+                <h2 className="font-display text-xl font-bold text-pureWhite sm:text-2xl">
                   Direct Contact &amp; Studio Hub
-                </h3>
+                </h2>
 
-                {/* Mohid Profile Card */}
                 <div className="mt-5 flex items-center gap-4 rounded-[16px] border border-white/10 bg-white/[0.04] p-4">
                   <div className="h-16 w-14 shrink-0 overflow-hidden rounded-[12px] border border-white/15 bg-[#1d1e1a]">
                     <picture>
@@ -384,512 +186,190 @@ export function Contact() {
                       <source type="image/webp" srcSet="/images/director-mohid-480.webp" />
                       <img
                         src="/images/director-mohid-480.webp"
-                        alt="Muhammad Mohid — Creative Technical Director"
+                        alt={`${SITE_CONFIG.directorName} — ${SITE_CONFIG.directorTitle}`}
                         width={480}
                         height={652}
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-cover object-top"
+                        className="h-full w-full object-cover object-[38%_14%]"
                       />
                     </picture>
                   </div>
                   <div className="min-w-0">
                     <p className="font-display text-base font-bold leading-snug text-pureWhite">
-                      Muhammad Mohid
+                      {SITE_CONFIG.directorName}
                     </p>
-                    <p className="text-xs leading-snug text-pureWhite/65">
-                      Creative Technical Director
+                    <p className="text-xs leading-snug text-pureWhite/68">
+                      {SITE_CONFIG.directorTitle}
                     </p>
-                    <p className="text-xs leading-snug text-pureWhite/45">Gujranwala, Pakistan</p>
-                    <span className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-electricLime/30 bg-electricLime/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-electricLime">
-                      <span className="h-1.5 w-1.5 rounded-full bg-electricLime" aria-hidden="true" />
-                      Replies within 24h
-                    </span>
+                    <p className="mt-0.5 text-xs text-pureWhite/50">Gujranwala, Pakistan</p>
                   </div>
                 </div>
-
-                {/* Direct Contact Options */}
-                <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.16em] text-pureWhite/45">
-                  DIRECT CONTACT OPTIONS
-                </p>
 
                 <a
                   href={directWhatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent('cta_whatsapp', { location: 'contact_hub_card' })}
-                  className="btn-shine-sweep group mt-3 flex min-h-[48px] w-full items-center justify-between rounded-[12px] bg-electricLime px-4 py-3 text-sm font-semibold text-ink shadow-limeGlow transition-[transform,background-color] duration-150 hover:bg-pureWhite active:scale-[0.97]"
+                  className="btn-shine-sweep group mt-5 flex min-h-[48px] w-full items-center justify-between rounded-[12px] bg-electricLime px-4 py-3 text-sm font-semibold text-ink shadow-limeGlow transition-colors hover:bg-pureWhite"
                 >
                   <span className="inline-flex items-center gap-2.5">
                     <MessageCircle className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                     <span>Chat on WhatsApp</span>
                   </span>
-                  <ArrowUpRight
-                    className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    strokeWidth={2}
-                    aria-hidden="true"
-                  />
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                 </a>
 
-                {/* Email Copy Row */}
-                <div className="mt-3 flex items-center justify-between gap-2 rounded-[12px] border border-white/10 bg-white/[0.03] px-3.5 py-2">
+                <div className="mt-3 flex items-center justify-between gap-2 rounded-[12px] border border-white/10 bg-white/[0.03] px-3.5 py-1.5">
                   <a
                     href={`mailto:${SITE_CONFIG.email}`}
-                    onClick={() => trackEvent('cta_email', { location: 'contact_hub_card' })}
-                    className="inline-flex min-h-[36px] min-w-0 items-center gap-2.5 text-sm font-medium text-pureWhite/90 transition-colors hover:text-electricLime"
+                    className="inline-flex min-h-[44px] min-w-0 items-center gap-2.5 text-sm font-medium text-pureWhite/90 hover:text-electricLime"
                   >
-                    <Mail className="h-4 w-4 shrink-0 text-pureWhite/55" strokeWidth={1.7} aria-hidden="true" />
+                    <Mail className="h-4 w-4 shrink-0 text-pureWhite/55" aria-hidden="true" />
                     <span className="truncate">{SITE_CONFIG.email}</span>
                   </a>
                   <button
                     type="button"
                     onClick={() => copyValue(SITE_CONFIG.email, 'email')}
-                    className="inline-flex min-h-[32px] shrink-0 items-center gap-1 rounded-[8px] border border-white/12 bg-white/[0.06] px-3 py-1 font-mono text-[11px] font-medium text-pureWhite transition-colors hover:border-electricLime/50 hover:text-electricLime"
+                    className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-[10px] border border-white/12 bg-white/[0.06] px-3.5 font-mono text-xs font-medium text-pureWhite hover:border-electricLime hover:text-electricLime"
                   >
                     {copiedEmail ? (
-                      <>
-                        <Check className="h-3 w-3 text-electricLime" strokeWidth={2.4} />
-                        <span className="text-electricLime">Copied</span>
-                      </>
+                      <Check className="h-3.5 w-3.5 text-electricLime" />
                     ) : (
-                      <>
-                        <Copy className="h-3 w-3 opacity-70" strokeWidth={1.7} />
-                        <span>Copy</span>
-                      </>
+                      <Copy className="h-3.5 w-3.5 opacity-70" />
                     )}
+                    <span>{copiedEmail ? 'Copied' : 'Copy'}</span>
                   </button>
                 </div>
 
-                {/* Phone Copy Row */}
-                <div className="mt-2.5 flex items-center justify-between gap-2 rounded-[12px] border border-white/10 bg-white/[0.03] px-3.5 py-2">
+                <div className="mt-2.5 flex items-center justify-between gap-2 rounded-[12px] border border-white/10 bg-white/[0.03] px-3.5 py-1.5">
                   <a
                     href={`tel:+${SITE_CONFIG.whatsappNumber}`}
-                    className="inline-flex min-h-[36px] min-w-0 items-center gap-2.5 text-sm font-medium text-pureWhite/90 transition-colors hover:text-electricLime"
+                    className="inline-flex min-h-[44px] min-w-0 items-center gap-2.5 text-sm font-medium text-pureWhite/90 hover:text-electricLime"
                   >
-                    <Phone className="h-4 w-4 shrink-0 text-pureWhite/55" strokeWidth={1.7} aria-hidden="true" />
+                    <Phone className="h-4 w-4 shrink-0 text-pureWhite/55" aria-hidden="true" />
                     <span className="truncate">{SITE_CONFIG.whatsappDisplay}</span>
                   </a>
                   <button
                     type="button"
                     onClick={() => copyValue(SITE_CONFIG.whatsappDisplay, 'phone')}
-                    className="inline-flex min-h-[32px] shrink-0 items-center gap-1 rounded-[8px] border border-white/12 bg-white/[0.06] px-3 py-1 font-mono text-[11px] font-medium text-pureWhite transition-colors hover:border-electricLime/50 hover:text-electricLime"
+                    className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-[10px] border border-white/12 bg-white/[0.06] px-3.5 font-mono text-xs font-medium text-pureWhite hover:border-electricLime hover:text-electricLime"
                   >
                     {copiedPhone ? (
-                      <>
-                        <Check className="h-3 w-3 text-electricLime" strokeWidth={2.4} />
-                        <span className="text-electricLime">Copied</span>
-                      </>
+                      <Check className="h-3.5 w-3.5 text-electricLime" />
                     ) : (
-                      <>
-                        <Copy className="h-3 w-3 opacity-70" strokeWidth={1.7} />
-                        <span>Copy</span>
-                      </>
+                      <Copy className="h-3.5 w-3.5 opacity-70" />
                     )}
+                    <span>{copiedPhone ? 'Copied' : 'Copy'}</span>
                   </button>
                 </div>
 
-                {/* Hours */}
-                <div className="mt-4 flex items-center gap-2 border-t border-white/10 pt-4 text-xs text-pureWhite/55">
-                  <Clock className="h-3.5 w-3.5 shrink-0 text-electricLime/80" strokeWidth={1.8} aria-hidden="true" />
+                <div className="mt-4 flex items-center gap-2 border-t border-white/10 pt-4 text-xs text-pureWhite/60">
+                  <Clock className="h-3.5 w-3.5 shrink-0 text-electricLime/80" aria-hidden="true" />
                   <span>Available 9:00 AM – 9:00 PM PKT</span>
                 </div>
-              </motion.div>
+              </div>
 
-              {/* Live Dark-Styled Google Maps Embed + GBP Button */}
-              <div className="group relative h-[260px] overflow-hidden rounded-[22px] border border-white/10 bg-[#141512] shadow-card transition-[border-color,box-shadow] duration-300 hover:border-electricLime/55 hover:shadow-[0_0_32px_-12px_rgba(215,243,106,0.3)] sm:h-[280px]">
-                {/* Subtle fallback texture while Google Maps iframe loads */}
-                <div
-                  aria-hidden="true"
-                  className="bg-architectural-grid-dark pointer-events-none absolute inset-0 opacity-60"
-                />
-                <iframe
-                  title="JUNXION Digital Studio location in Gujranwala, Pakistan"
-                  src="https://www.google.com/maps?q=JUNXION+Digital+Studio+Gujranwala+Pakistan&z=13&output=embed"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
-                  className="absolute inset-0 z-10 h-full w-full border-0"
-                  style={{ filter: 'grayscale(100%) invert(92%) contrast(90%)' }}
-                />
+              {/* FAST DARK GUJRANWALA MAP FACADE (zero slow inverted widget on load) */}
+              <div className="relative overflow-hidden rounded-[22px] border border-white/10 bg-[#151713] shadow-card">
+                <div className="relative h-[220px] w-full sm:h-[240px]">
+                  {showLiveMap ? (
+                    <iframe
+                      title="JUNXION Digital Studio interactive map in Gujranwala, Pakistan"
+                      src="https://www.google.com/maps?q=JUNXION+Digital+Studio+Gujranwala+Pakistan&z=13&output=embed"
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      allowFullScreen
+                      className="absolute inset-0 h-full w-full border-0"
+                    />
+                  ) : (
+                    <>
+                      <svg
+                        viewBox="0 0 480 240"
+                        aria-hidden="true"
+                        className="h-full w-full object-cover"
+                      >
+                        <rect width="480" height="240" fill="#151713" />
+                        <g stroke="rgba(255,255,255,0.065)" strokeWidth="1" fill="none">
+                          <path d="M-20 40 L190 88 L500 18" />
+                          <path d="M-10 116 L240 124 L500 84" />
+                          <path d="M-10 190 L205 166 L495 206" />
+                          <path d="M72 -10 L118 250" />
+                          <path d="M168 -10 L212 250" />
+                          <path d="M272 -10 L246 250" />
+                          <path d="M368 -10 L396 250" />
+                        </g>
+                        <g stroke="rgba(255,255,255,0.14)" strokeWidth="2.4" fill="none">
+                          <path d="M0 152 Q145 138 240 120 T480 86" />
+                          <path d="M204 0 Q222 76 240 120 T288 248" />
+                          <path d="M36 245 L178 164 L348 134 L480 172" />
+                        </g>
+                        <defs>
+                          <radialGradient id="facade-pin-glow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stopColor="#D7F36A" stopOpacity="0.45" />
+                            <stop offset="60%" stopColor="#D7F36A" stopOpacity="0.12" />
+                            <stop offset="100%" stopColor="#D7F36A" stopOpacity="0" />
+                          </radialGradient>
+                        </defs>
+                        <circle cx="240" cy="120" r="58" fill="url(#facade-pin-glow)" />
+                        <circle cx="240" cy="120" r="24" fill="none" stroke="rgba(215,243,106,0.32)" />
+                        <circle cx="240" cy="120" r="10" fill="rgba(215,243,106,0.2)" />
+                        <circle cx="240" cy="120" r="5" fill="#D7F36A" />
+                      </svg>
+                      <button
+                        type="button"
+                        onClick={() => setShowLiveMap(true)}
+                        className="absolute right-3 top-3 inline-flex min-h-[44px] items-center rounded-full border border-white/15 bg-ink/85 px-4 text-xs font-semibold text-pureWhite backdrop-blur-md transition-colors hover:border-electricLime hover:text-electricLime"
+                      >
+                        Load interactive map
+                      </button>
+                    </>
+                  )}
+                </div>
 
-                {/* Bottom frosted bar with GBP link */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-ink/92 px-3.5 py-2.5 backdrop-blur-md">
-                  <p className="inline-flex min-w-0 items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.11em] text-pureWhite/85 sm:text-[11px]">
-                    <MapPin className="h-3.5 w-3.5 shrink-0 text-electricLime" strokeWidth={2} aria-hidden="true" />
-                    <span className="truncate">
-                      <span className="font-semibold text-pureWhite">JUNXION Studio</span> ·
-                      Gujranwala, Pakistan
-                    </span>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-ink px-4 py-3">
+                  <p className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-pureWhite/80 sm:text-[11px]">
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-electricLime" aria-hidden="true" />
+                    <span>JUNXION Studio · Gujranwala</span>
                   </p>
                   <a
                     href={GBP_MAPS_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => trackEvent('cta_whatsapp', { location: 'contact_gbp_maps' })}
-                    className="pointer-events-auto inline-flex min-h-[32px] shrink-0 items-center gap-1 rounded-full bg-electricLime px-3 py-1 text-[11px] font-bold text-ink transition-[transform,background-color] hover:bg-pureWhite active:scale-[0.97]"
+                    className="inline-flex min-h-[44px] items-center gap-1 rounded-full bg-electricLime px-4 py-2 text-xs font-bold text-ink transition-colors hover:bg-pureWhite"
                   >
                     <span>Open in Google Maps</span>
-                    <ArrowUpRight className="h-3 w-3" strokeWidth={2.2} aria-hidden="true" />
+                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
                   </a>
                 </div>
               </div>
             </aside>
 
-            {/* RIGHT COLUMN: Quote Request Form (White #FFFFFF architectural card) */}
-            <motion.div
-              initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: reducedMotion ? 0 : 0.55, ease: JUNXION_EASE }}
-              className="relative rounded-[24px] border border-borderNeutral bg-pureWhite p-6 shadow-card sm:p-8 lg:col-span-7 lg:p-9"
-            >
-              {/* Subtle architectural corner ticks matching mockup */}
-              <span aria-hidden="true" className="pointer-events-none absolute -left-2 -top-2 font-mono text-[10px] text-ink/30">+</span>
-              <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-2 font-mono text-[10px] text-ink/30">+</span>
-              <span aria-hidden="true" className="pointer-events-none absolute -bottom-2 -left-2 font-mono text-[10px] text-ink/30">+</span>
-              <span aria-hidden="true" className="pointer-events-none absolute -bottom-2 -right-2 font-mono text-[10px] text-ink/30">+</span>
-
-              {submitStatus === 'success' ? (
-                <div role="status" className="space-y-5 py-8">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-ink bg-electricLime text-ink">
-                    <Check className="h-6 w-6" strokeWidth={2.4} aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-2xl font-bold text-ink sm:text-3xl">
-                      Quote request received.
-                    </h3>
-                    <p className="mt-2 max-w-lg text-sm leading-relaxed text-ink/75 sm:text-base">
-                      Thanks, {nameVal.trim() || 'there'}. Our team received your brief and will
-                      reply within 24 hours with a clear fixed written quote.
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-3 pt-2">
-                    <button
-                      type="button"
-                      onClick={handleReset}
-                      className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-ink px-6 py-2.5 text-sm font-semibold text-pureWhite transition-colors hover:bg-electricLime hover:text-ink"
-                    >
-                      Send another request
-                    </button>
-                    <a
-                      href={directWhatsappHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-borderNeutral bg-warmCanvas px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-ink"
-                    >
-                      <MessageCircle className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
-                      <span>Open WhatsApp</span>
-                    </a>
-                  </div>
-                </div>
-              ) : (
-                <form noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-                  <div>
-                    <h3 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-[1.75rem]">
-                      Quote Request Form
-                    </h3>
-                  </div>
-
-                  {/* Honeypot */}
-                  <input
-                    type="text"
-                    {...register('botcheck')}
-                    tabIndex={-1}
-                    autoComplete="off"
-                    aria-hidden="true"
-                    className="hidden"
-                  />
-
-                  {/* 1. Service Selection Pills */}
-                  <div>
-                    <label className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">
-                      1. What do you need?
-                    </label>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {QUOTE_SERVICES.map((service) => {
-                        const active = selectedServices.includes(service);
-                        return (
-                          <button
-                            key={service}
-                            type="button"
-                            aria-pressed={active}
-                            onClick={() => toggleService(service)}
-                            className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-all sm:text-[13px] ${
-                              active
-                                ? 'border-ink bg-ink text-pureWhite shadow-sm'
-                                : 'border-borderNeutral bg-warmCanvas/40 text-ink/80 hover:border-ink/45 hover:text-ink'
-                            }`}
-                          >
-                            {active && (
-                              <Check className="h-3.5 w-3.5 text-electricLime" strokeWidth={2.5} aria-hidden="true" />
-                            )}
-                            <span>{service}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                    {errors.services && (
-                      <p className="mt-1.5 text-xs font-medium text-ink">
-                        {errors.services.message}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* 2. Your Name */}
-                  <div>
-                    <label
-                      htmlFor="quote-name"
-                      className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink"
-                    >
-                      2. Your Name
-                    </label>
-                    <input
-                      id="quote-name"
-                      type="text"
-                      autoComplete="name"
-                      placeholder="Your full name"
-                      {...register('name')}
-                      aria-invalid={Boolean(errors.name)}
-                      className="mt-2 w-full min-h-[46px] rounded-[12px] border border-borderNeutral bg-pureWhite px-4 py-2.5 text-sm text-ink placeholder:text-ink/40 transition-colors focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/15"
-                    />
-                    {errors.name && (
-                      <p className="mt-1.5 text-xs font-medium text-ink">{errors.name.message}</p>
-                    )}
-                  </div>
-
-                  {/* 3. WhatsApp Number with PK Prefix */}
-                  <div>
-                    <label
-                      htmlFor="quote-whatsapp"
-                      className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink"
-                    >
-                      3. WhatsApp Number
-                    </label>
-                    <div className="mt-2 flex min-h-[46px] items-stretch overflow-hidden rounded-[12px] border border-borderNeutral bg-pureWhite transition-colors focus-within:border-ink focus-within:ring-2 focus-within:ring-ink/15">
-                      <span className="inline-flex shrink-0 items-center gap-1.5 border-r border-borderNeutral bg-warmCanvas/55 px-3.5 text-sm font-medium text-ink">
-                        <span
-                          aria-hidden="true"
-                          className="inline-block h-3.5 w-5 rounded-[2px] border border-black/15"
-                          style={{
-                            background:
-                              'linear-gradient(to right, #FFFFFF 0% 26%, #01411C 26% 100%)',
-                          }}
-                        />
-                        <span className="font-mono text-xs font-semibold">+92</span>
-                      </span>
-                      <input
-                        id="quote-whatsapp"
-                        type="tel"
-                        autoComplete="tel-national"
-                        placeholder="300 0000000"
-                        {...register('whatsapp')}
-                        aria-invalid={Boolean(errors.whatsapp)}
-                        className="w-full bg-transparent px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/40 focus:outline-none"
-                      />
-                    </div>
-                    {errors.whatsapp && (
-                      <p className="mt-1.5 text-xs font-medium text-ink">
-                        {errors.whatsapp.message}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* 4. Tell us about your project */}
-                  <div>
-                    <label
-                      htmlFor="quote-details"
-                      className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink"
-                    >
-                      4. Tell us about your project
-                    </label>
-                    <textarea
-                      id="quote-details"
-                      rows={3}
-                      placeholder="Briefly describe your business and what you want to achieve..."
-                      {...register('details')}
-                      className="mt-2 w-full rounded-[12px] border border-borderNeutral bg-pureWhite px-4 py-3 text-sm text-ink placeholder:text-ink/40 transition-colors focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/15"
-                    />
-                  </div>
-
-                  {/* 5. Budget Selector with PKR / USD Toggle */}
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">
-                        5. Estimated Budget (Optional)
-                      </span>
-                      <div
-                        role="group"
-                        aria-label="Select budget currency"
-                        className="relative inline-flex rounded-full border border-borderNeutral bg-warmCanvas p-0.5"
-                      >
-                        {(['PKR', 'USD'] as const).map((code) => {
-                          const active = currency === code;
-                          return (
-                            <button
-                              key={code}
-                              type="button"
-                              aria-pressed={active}
-                              onClick={() => handleCurrencyChange(code)}
-                              className={`relative z-10 min-h-[28px] rounded-full px-3 py-0.5 font-mono text-[11px] font-semibold transition-colors active:scale-[0.97] ${
-                                active ? 'text-pureWhite' : 'text-ink/65 hover:text-ink'
-                              }`}
-                            >
-                              {active && (
-                                <motion.span
-                                  layoutId="budget-currency-pill"
-                                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                                  className="absolute inset-0 -z-10 rounded-full bg-ink"
-                                />
-                              )}
-                              {code}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    <div className="mt-3 divide-y divide-borderNeutral/80 overflow-hidden rounded-[14px] border border-borderNeutral bg-pureWhite">
-                      {budgetOptions.map((option) => {
-                        const active = selectedBudget === option;
-                        return (
-                          <button
-                            key={option}
-                            type="button"
-                            aria-pressed={active}
-                            onClick={() => setValue('budget', active ? '' : option)}
-                            className={`flex min-h-[44px] w-full items-center gap-3 px-4 py-2.5 text-left text-sm transition-colors ${
-                              active
-                                ? 'bg-warmCanvas/75 font-semibold text-ink'
-                                : 'text-ink/80 hover:bg-warmCanvas/40'
-                            }`}
-                          >
-                            <span
-                              aria-hidden="true"
-                              className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors ${
-                                active ? 'border-ink bg-ink' : 'border-ink/30 bg-pureWhite'
-                              }`}
-                            >
-                              {active && <span className="h-1.5 w-1.5 rounded-full bg-electricLime" />}
-                            </span>
-                            <span>{option}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Error / Unconfigured Alert with One-Click WhatsApp Fallback */}
-                  {(submitStatus === 'error' || submitStatus === 'unconfigured') && (
-                    <div
-                      role="alert"
-                      className="space-y-3 rounded-[14px] border border-ink bg-warmCanvas p-4 text-sm text-ink"
-                    >
-                      <div className="flex items-start gap-2.5">
-                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                        <p className="font-medium leading-snug">
-                          {submitStatus === 'unconfigured'
-                            ? 'Direct form dispatch is currently offline. Tap below to send your completed request straight on WhatsApp.'
-                            : 'We could not send your request automatically. Please tap below to send it straight on WhatsApp.'}
-                        </p>
-                      </div>
-                      <a
-                        href={prefilledWhatsappHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex min-h-[42px] items-center gap-1.5 rounded-full border border-ink bg-electricLime px-4 py-2 text-xs font-semibold text-ink hover:bg-ink hover:text-pureWhite transition-colors"
-                      >
-                        <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Send via WhatsApp</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
-                    </div>
-                  )}
-
-                  {/* Full-width Submit Button */}
-                  <div className="pt-1">
-                    <button
-                      type="submit"
-                      disabled={submitStatus === 'submitting'}
-                      className="btn-shine-sweep group flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-pureWhite transition-[transform,background-color] duration-150 hover:bg-softGraphite active:scale-[0.97] disabled:opacity-60"
-                    >
-                      {submitStatus === 'submitting' ? (
-                        <>
-                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                          <span>Sending request…</span>
-                        </>
-                      ) : (
-                        <>
-                          <span>Get My Written Quote</span>
-                          <ArrowUpRight
-                            className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                            strokeWidth={2}
-                            aria-hidden="true"
-                          />
-                        </>
-                      )}
-                    </button>
-                    <p className="mt-3 text-center text-xs text-ink/55">
-                      Your details are 100% private. No spam, ever.
-                    </p>
-                  </div>
-                </form>
-              )}
-            </motion.div>
+            {/* RIGHT COLUMN: Unified Shared QuoteForm */}
+            <div className="rounded-[24px] border border-borderNeutral bg-pureWhite p-6 shadow-card sm:p-8 lg:col-span-7 lg:p-9">
+              <QuoteForm
+                variant="contact"
+                initialServices={initialServices}
+                layoutGroupId="contact-currency-pill"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 3. TIMELINE SECTION (Dark Obsidian #141512) */}
-      <section className="relative overflow-hidden bg-ink py-16 text-pureWhite sm:py-20 lg:py-24">
-        <div
-          aria-hidden="true"
-          className="bg-architectural-grid-dark pointer-events-none absolute inset-0 opacity-45"
-        />
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-electricLime/90">
-              — TIMELINE
-            </p>
-            <h2 className="mt-3 font-display text-[clamp(2rem,3.6vw,3.1rem)] font-bold leading-[1.08] tracking-[-0.03em] text-pureWhite">
-              From inquiry to fixed quote in 3 simple steps.
-            </h2>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {TIMELINE_STEPS.map((step, idx) => (
-              <SpotlightCard
-                key={step.num}
-                delay={idx * 0.06}
-                className="group rounded-[20px] border border-white/10 bg-white/[0.03] p-7 hover:border-electricLime/45"
-              >
-                <span className="font-mono text-2xl font-bold tracking-tight text-electricLime/90 tabular-nums">
-                  {step.num}
-                </span>
-                <h3 className="mt-4 font-display text-xl font-bold text-pureWhite">
-                  {step.title}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-pureWhite/68">
-                  {step.desc}
-                </p>
-              </SpotlightCard>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. FAQ SECTION (Pure White #FFFFFF) */}
-      <section className="border-t border-borderNeutral bg-pureWhite py-16 text-ink sm:py-20 lg:py-24">
+      {/* 3. FAQ SECTION (Redundant 01–03 timeline removed to shorten mobile scroll) */}
+      <section className="border-t border-borderNeutral bg-pureWhite py-12 text-ink sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/60">
               — FREQUENTLY ASKED
             </p>
-            <h2 className="mt-3 font-display text-[clamp(2rem,3.6vw,3.1rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+            <h2 className="mt-2 font-display text-[clamp(1.85rem,3.4vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
               Answers before you reach out.
             </h2>
           </div>
 
-          <div className="mt-10 divide-y divide-borderNeutral border-y border-borderNeutral">
+          <div className="mt-8 divide-y divide-borderNeutral border-y border-borderNeutral">
             {CONTACT_FAQS.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
@@ -898,17 +378,13 @@ export function Contact() {
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-4 py-5 text-left transition-colors hover:text-ink"
+                    className="flex min-h-[56px] w-full items-center justify-between gap-4 py-4 text-left"
                   >
-                    <span className="font-display text-base font-bold text-ink sm:text-lg">
-                      {faq.q}
-                    </span>
+                    <span className="font-display text-base font-bold text-ink">{faq.q}</span>
                     <ChevronDown
-                      className={`h-5 w-5 shrink-0 text-ink/60 transition-transform duration-300 ${
+                      className={`h-5 w-5 shrink-0 text-ink/60 transition-transform duration-200 ${
                         isOpen ? 'rotate-180 text-ink' : ''
                       }`}
-                      strokeWidth={1.8}
-                      aria-hidden="true"
                     />
                   </button>
                   <AnimatePresence initial={false}>
@@ -917,10 +393,10 @@ export function Contact() {
                         initial={reducedMotion ? false : { height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={reducedMotion ? undefined : { height: 0, opacity: 0 }}
-                        transition={{ duration: reducedMotion ? 0 : 0.25, ease: JUNXION_EASE }}
+                        transition={{ duration: reducedMotion ? 0 : 0.22, ease: JUNXION_EASE }}
                         className="overflow-hidden"
                       >
-                        <p className="max-w-2xl pb-5 text-sm leading-relaxed text-ink/70 sm:text-[15px]">
+                        <p className="max-w-2xl pb-4 text-sm leading-relaxed text-ink/70">
                           {faq.a}
                         </p>
                       </motion.div>

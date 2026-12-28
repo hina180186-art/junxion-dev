@@ -240,11 +240,11 @@ export function RevealItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 14 },
+        hidden: { opacity: 0.96, y: 12 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.42, ease: JUNXION_EASE },
+          transition: { duration: 0.36, ease: JUNXION_EASE },
         },
       }}
       className={className}
@@ -448,9 +448,9 @@ export function RouteTransition({
   return (
     <motion.div
       key={routeKey}
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0.98, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.25, ease: JUNXION_EASE }}
+      transition={{ duration: 0.22, ease: JUNXION_EASE }}
     >
       {children}
     </motion.div>
@@ -500,9 +500,9 @@ export function HeroLineRise({
   return (
     <span className="block overflow-hidden pb-1.5 pt-0.5">
       <motion.span
-        initial={{ y: '110%', opacity: 0 }}
+        initial={{ y: '75%', opacity: 0.98 }}
         animate={{ y: '0%', opacity: 1 }}
-        transition={{ duration: 0.7, delay, ease: JUNXION_EASE }}
+        transition={{ duration: 0.52, delay, ease: JUNXION_EASE }}
         className={`block ${className}`}
       >
         {children}
@@ -611,16 +611,16 @@ export function SpotlightCard({
 
   return (
     <motion.div
-      initial={reduced || disableEntrance ? false : { opacity: 0, y: 48, scale: 0.94 }}
+      initial={reduced || disableEntrance ? false : { opacity: 0.96, y: 20, scale: 0.975 }}
       whileInView={reduced || disableEntrance ? undefined : { opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.15 }}
-      whileHover={isDesktopPointer ? { y: -6, scale: 1.015 } : undefined}
+      viewport={{ once: true, amount: 'some' }}
+      whileHover={isDesktopPointer ? { y: -4, scale: 1.01 } : undefined}
       transition={{
-        duration: reduced ? 0 : 0.65,
-        delay: reduced ? 0 : delay,
+        duration: reduced ? 0 : 0.42,
+        delay: reduced ? 0 : Math.min(delay, 0.24),
         ease: JUNXION_EASE,
-        y: { type: 'spring', stiffness: 320, damping: 24 },
-        scale: { type: 'spring', stiffness: 320, damping: 24 },
+        y: { type: 'spring', stiffness: 360, damping: 28 },
+        scale: { type: 'spring', stiffness: 360, damping: 28 },
       }}
       onViewportEnter={() => {
         if (!isDesktopPointer && !reduced) {

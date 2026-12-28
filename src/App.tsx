@@ -7,6 +7,8 @@ import { Footer } from './components/Footer';
 import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { RouteTransition } from './components/MotionPrimitives';
 import { Home } from './pages/Home';
+import { Studio } from './pages/Studio';
+import { Contact } from './pages/Contact';
 
 const Portfolio = lazy(() =>
   import('./pages/Portfolio').then((m) => ({ default: m.Portfolio }))
@@ -30,8 +32,6 @@ const AiUgcAds = lazy(() =>
 const BrandingLogo = lazy(() =>
   import('./pages/services/BrandingLogo').then((m) => ({ default: m.BrandingLogo }))
 );
-const Studio = lazy(() => import('./pages/Studio').then((m) => ({ default: m.Studio })));
-const Contact = lazy(() => import('./pages/Contact').then((m) => ({ default: m.Contact })));
 const Privacy = lazy(() => import('./pages/Privacy').then((m) => ({ default: m.Privacy })));
 const Terms = lazy(() => import('./pages/Terms').then((m) => ({ default: m.Terms })));
 const NotFound = lazy(() =>
@@ -157,14 +157,13 @@ function ScrollToTop() {
 function RouteFallback() {
   return (
     <div
-      className="min-h-[110vh] bg-warmCanvas px-5 sm:px-6 lg:px-8 py-20"
+      className="min-h-[40vh] bg-ink px-5 sm:px-6 lg:px-8 py-14"
       aria-busy="true"
       aria-label="Loading page"
     >
-      <div className="mx-auto max-w-7xl space-y-5">
-        <div className="h-4 w-28 rounded-full bg-borderNeutral/60" />
-        <div className="h-12 w-3/4 max-w-xl rounded-[14px] bg-borderNeutral/50" />
-        <div className="h-5 w-2/3 max-w-lg rounded-full bg-borderNeutral/40" />
+      <div className="mx-auto max-w-7xl space-y-4">
+        <div className="h-3.5 w-24 rounded-full bg-white/10" />
+        <div className="h-9 w-2/3 max-w-md rounded-[12px] bg-white/10" />
       </div>
     </div>
   );
