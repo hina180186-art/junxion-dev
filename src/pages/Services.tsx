@@ -14,7 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
-import { JUNXION_EASE, useReducedMotion } from '../components/MotionPrimitives';
+import { HeroLineRise, JUNXION_EASE, SpotlightCard, useReducedMotion } from '../components/MotionPrimitives';
 import {
   COORDINATES_LABEL,
   ServiceCrosshairs,
@@ -265,8 +265,8 @@ export function Services() {
   return (
     <>
       <SeoHead
-        title="Services | JUNXION Digital Studio"
-        description="Explore our 6 focused services: custom-coded websites, WordPress, Shopify stores, SEO & Google growth, AI UGC ads, and logo design."
+        title="Web Development, Shopify, SEO, AI UGC Ads & Branding Services in Pakistan | JUNXION"
+        description="Explore JUNXION's 6 focused services in Gujranwala, Pakistan: custom-coded websites, WordPress, Shopify stores, Google SEO, AI UGC video ads, and logo design."
         canonicalPath="/services"
         jsonLd={SERVICES_SCHEMA}
       />
@@ -307,10 +307,12 @@ export function Services() {
                   className="mt-5 font-display font-bold tracking-[-0.038em] text-pureWhite"
                   style={{ fontSize: 'clamp(2.45rem, 5.2vw, 4.5rem)', lineHeight: 1.02 }}
                 >
-                  6 focus areas built to{' '}
-                  <span className="font-serif font-normal italic text-electricLime">
-                    bring you customers.
-                  </span>
+                  <HeroLineRise>6 focus areas built to</HeroLineRise>
+                  <HeroLineRise delay={0.08}>
+                    <span className="font-serif font-normal italic text-electricLime">
+                      bring you customers.
+                    </span>
+                  </HeroLineRise>
                 </h1>
 
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-pureWhite/74 sm:text-lg">
@@ -383,17 +385,16 @@ export function Services() {
             </div>
 
             <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
-              {HUB_SERVICES.map(({ num, badge, title, description, to, image, isSeoVisual, icon: Icon }) => (
-                <Link
+              {HUB_SERVICES.map(({ num, badge, title, description, to, image, isSeoVisual, icon: Icon }, idx) => (
+                <SpotlightCard
                   key={num}
-                  to={to}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-[26px] border border-white/12 bg-white/[0.035] p-6 backdrop-blur-xl transition-[border-color,box-shadow,transform] duration-300 ease-out hover:-translate-y-1 hover:border-electricLime/65 hover:shadow-[0_0_38px_-10px_rgba(215,243,106,0.25)] sm:flex-row sm:items-center sm:gap-6 sm:p-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
+                  delay={idx * 0.05}
+                  className="group rounded-[26px] border border-white/12 bg-white/[0.035] backdrop-blur-xl hover:border-electricLime/65"
                 >
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-electricLime/0 blur-3xl transition-colors duration-300 group-hover:bg-electricLime/20"
-                  />
-
+                <Link
+                  to={to}
+                  className="relative flex h-full flex-col justify-between p-6 sm:flex-row sm:items-center sm:gap-6 sm:p-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
+                >
                   <div className="relative z-10 flex flex-1 flex-col justify-between">
                     <div>
                       <div className="flex items-center gap-3">
@@ -420,8 +421,9 @@ export function Services() {
                     {image ? (
                       <img
                         src={image}
-                        alt=""
+                        alt={`${title} 3D illustration`}
                         loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-contain drop-shadow-[0_14px_26px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-105"
                       />
                     ) : isSeoVisual ? (
@@ -431,6 +433,7 @@ export function Services() {
                     ) : null}
                   </div>
                 </Link>
+                </SpotlightCard>
               ))}
             </div>
           </div>

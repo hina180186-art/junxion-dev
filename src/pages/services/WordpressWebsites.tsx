@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { BatteryCharging, BookOpen, Globe, ShieldCheck, Signal, Video, Wifi } from 'lucide-react';
-import { SeoHead } from '../../components/SeoHead';
+import { buildServiceJsonLd, SeoHead } from '../../components/SeoHead';
 import {
   ServiceFaqSection,
   ServiceFeaturesCreamSection,
@@ -190,10 +190,15 @@ export function WordpressWebsites() {
   return (
     <>
       <SeoHead
-        title="WordPress Websites | JUNXION Digital Studio"
-        description="Clean, fast, easy-to-manage WordPress websites built with lightweight Gutenberg blocks, WooCommerce support, and handover video guides."
+        title="WordPress Website Development in Gujranwala, Pakistan | JUNXION"
+        description="Clean, fast, easy-to-edit WordPress & WooCommerce websites built with custom Gutenberg blocks in Gujranwala, Pakistan. SEO-ready with video handover guides."
         canonicalPath="/services/wordpress-websites"
-        jsonLd={SCHEMA}
+        jsonLd={[SCHEMA, ...buildServiceJsonLd({
+          name: 'WordPress Websites',
+          description: 'Clean, fast, easy-to-manage WordPress websites built with lightweight Gutenberg blocks and WooCommerce support.',
+          path: '/services/wordpress-websites',
+          faqs: FAQS,
+        })]}
       />
 
       <main className="min-h-screen overflow-x-clip bg-ink text-pureWhite">

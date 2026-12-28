@@ -578,8 +578,8 @@ export function Portfolio() {
   return (
     <>
       <SeoHead
-        title="Portfolio | JUNXION Digital Studio"
-        description="Explore desktop and mobile website concepts across clinics, e-commerce, hospitality, interiors, and fitness built by JUNXION Digital Studio."
+        title="Web Design, E-Commerce & Clinic Website Portfolio | JUNXION"
+        description="Explore fast mobile-first website concepts across clinics, Shopify e-commerce, hospitality, interiors, and fitness built by JUNXION Digital Studio in Gujranwala."
         canonicalPath="/portfolio"
         jsonLd={PORTFOLIO_SCHEMA}
       />
@@ -783,12 +783,19 @@ export function Portfolio() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveCategory(cat)}
-                    className={`inline-flex min-h-[38px] items-center rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink ${
+                    className={`relative z-10 inline-flex min-h-[38px] items-center rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink ${
                       isActive
-                        ? 'border-ink bg-ink text-electricLime'
+                        ? 'border-ink text-electricLime'
                         : 'border-ink/15 bg-pureWhite text-ink/75 hover:border-ink/45 hover:text-ink'
                     }`}
                   >
+                    {isActive && (
+                      <motion.span
+                        layoutId="portfolio-category-pill"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 -z-10 rounded-full bg-ink"
+                      />
+                    )}
                     {cat} ({count})
                   </button>
                 );

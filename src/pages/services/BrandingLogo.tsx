@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { BookOpen, Layers, Palette, ShieldCheck } from 'lucide-react';
-import { SeoHead } from '../../components/SeoHead';
+import { buildServiceJsonLd, SeoHead } from '../../components/SeoHead';
 import {
   ServiceFaqSection,
   ServiceFeaturesCreamSection,
@@ -217,10 +217,15 @@ export function BrandingLogo() {
   return (
     <>
       <SeoHead
-        title="Branding & Logo Design | JUNXION Digital Studio"
-        description="Custom logos, complete brand identity kits, editable social media templates, and print-ready packaging design for growing brands."
+        title="Logo Design & Brand Identity Studio in Gujranwala, Pakistan | JUNXION"
+        description="Custom logo design, complete brand identity kits, color & typography systems, and social media post templates crafted in Gujranwala, Pakistan."
         canonicalPath="/services/branding-logo"
-        jsonLd={SCHEMA}
+        jsonLd={[SCHEMA, ...buildServiceJsonLd({
+          name: 'Branding & Logo Design',
+          description: 'Custom logos, complete brand identity kits, social media templates, and print-ready packaging design.',
+          path: '/services/branding-logo',
+          faqs: FAQS,
+        })]}
       />
 
       <main className="min-h-screen overflow-x-clip bg-ink text-pureWhite">

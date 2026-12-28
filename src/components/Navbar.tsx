@@ -17,8 +17,7 @@ import {
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { ElasticLink } from './ui/ElasticButton';
-import { JUNXION_EASE, useReducedMotion } from './MotionPrimitives';
-import { ScrollProgress } from '../lib/motion';
+import { JUNXION_EASE, ReadingProgressBar, useReducedMotion } from './MotionPrimitives';
 import { getWhatsappUrl } from '../config/site';
 import { trackEvent } from '../lib/analytics';
 
@@ -224,7 +223,7 @@ export function Navbar() {
 
   return (
     <>
-      <ScrollProgress />
+      <ReadingProgressBar />
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-200 backdrop-blur-xl border ${headerPillClasses} ${
           scrolled ? 'py-0' : 'py-0'
@@ -251,10 +250,25 @@ export function Navbar() {
           >
             <NavLink
               to="/portfolio"
-              className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime ${linkClass(
+              className={`relative z-10 rounded-full px-4 py-2 text-sm font-medium transition-colors active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime ${
                 isNavActive(['/portfolio', '/work'])
-              )}`}
+                  ? darkSurface
+                    ? 'text-ink font-semibold'
+                    : 'text-pureWhite font-semibold'
+                  : darkSurface
+                  ? 'text-pureWhite/85 hover:text-pureWhite hover:bg-white/[0.08]'
+                  : 'text-ink/80 hover:text-ink hover:bg-borderNeutral/55'
+              }`}
             >
+              {isNavActive(['/portfolio', '/work']) && (
+                <motion.span
+                  layoutId="navbar-active-pill"
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                  className={`absolute inset-0 -z-10 rounded-full ${
+                    darkSurface ? 'bg-electricLime' : 'bg-ink'
+                  }`}
+                />
+              )}
               Portfolio
             </NavLink>
 
@@ -419,17 +433,35 @@ export function Navbar() {
               </AnimatePresence>
             </div>
 
-            {SIMPLE_LINKS.slice(1).map((item) => (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime ${linkClass(
-                  isNavActive(item.aliases)
-                )}`}
-              >
-                {item.label}
-              </NavLink>
-            ))}
+            {SIMPLE_LINKS.slice(1).map((item) => {
+              const active = isNavActive(item.aliases);
+              return (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  className={`relative z-10 rounded-full px-4 py-2 text-sm font-medium transition-colors active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime ${
+                    active
+                      ? darkSurface
+                        ? 'text-ink font-semibold'
+                        : 'text-pureWhite font-semibold'
+                      : darkSurface
+                      ? 'text-pureWhite/85 hover:text-pureWhite hover:bg-white/[0.08]'
+                      : 'text-ink/80 hover:text-ink hover:bg-borderNeutral/55'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="navbar-active-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className={`absolute inset-0 -z-10 rounded-full ${
+                        darkSurface ? 'bg-electricLime' : 'bg-ink'
+                      }`}
+                    />
+                  )}
+                  {item.label}
+                </NavLink>
+              );
+            })}
           </nav>
 
           {/* Desktop Right CTA */}

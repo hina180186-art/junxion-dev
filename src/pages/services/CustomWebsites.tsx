@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { BatteryCharging, Code2, Gauge, Layers, ShieldCheck, Signal, Wifi } from 'lucide-react';
-import { SeoHead } from '../../components/SeoHead';
+import { buildServiceJsonLd, SeoHead } from '../../components/SeoHead';
 import {
   ServiceFaqSection,
   ServiceFeaturesCreamSection,
@@ -311,10 +311,15 @@ export function CustomWebsites() {
   return (
     <>
       <SeoHead
-        title="Custom-Coded Websites | JUNXION Digital Studio"
-        description="Ultra-fast custom React & TypeScript websites built from scratch for clinics, local businesses, and modern brands. Zero templates, 100% code ownership."
+        title="Custom-Coded React Websites in Gujranwala, Pakistan | JUNXION"
+        description="Ultra-fast custom React & TypeScript websites built from scratch for clinics, local businesses, and brands in Pakistan. Zero templates, 100% code ownership."
         canonicalPath="/services/custom-websites"
-        jsonLd={SCHEMA}
+        jsonLd={[SCHEMA, ...buildServiceJsonLd({
+          name: 'Custom-Coded Websites',
+          description: 'Ultra-fast custom React & TypeScript websites built from scratch for clinics, local businesses, and modern brands in Pakistan.',
+          path: '/services/custom-websites',
+          faqs: FAQS,
+        })]}
       />
 
       <main className="min-h-screen overflow-x-clip bg-ink text-pureWhite">

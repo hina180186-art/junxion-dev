@@ -17,8 +17,8 @@ import {
   MessageCircle,
   Phone,
 } from 'lucide-react';
-import { SeoHead } from '../components/SeoHead';
-import { JUNXION_EASE, useReducedMotion } from '../components/MotionPrimitives';
+import { GBP_MAPS_URL, SeoHead } from '../components/SeoHead';
+import { HeroLineRise, JUNXION_EASE, SpotlightCard, useReducedMotion } from '../components/MotionPrimitives';
 import { COORDINATES_LABEL, ServiceCrosshairs } from '../components/services/ServicePageParts';
 import {
   BUDGET_OPTIONS_BY_CURRENCY,
@@ -277,8 +277,9 @@ export function Contact() {
   return (
     <div className="bg-ink text-pureWhite">
       <SeoHead
-        title="Contact | Get a Fixed Written Quote — JUNXION Studio"
-        description="Tell us about your business in 30 seconds. Get a clear fixed written quote within 24 hours from our 4-person studio in Gujranwala."
+        title="Get a Fixed Written Website Quote | Contact JUNXION Gujranwala"
+        description="Tell us about your business in 30 seconds. Get a clear fixed written quote for websites, Shopify, WordPress, SEO, or AI UGC ads in Gujranwala within 24 hours."
+        canonicalPath="/contact"
         jsonLd={CONTACT_BREADCRUMB_SCHEMA}
       />
 
@@ -312,16 +313,12 @@ export function Contact() {
               </span>
             </div>
 
-            <motion.h1
-              initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: reducedMotion ? 0 : 0.65, ease: JUNXION_EASE }}
-              className="mt-5 font-display text-[clamp(2.5rem,5.4vw,4.5rem)] font-bold leading-[1.03] tracking-[-0.035em] text-pureWhite"
-            >
-              Get your exact price
-              <br />
-              <span className="font-serif italic font-normal text-electricLime">in writing.</span>
-            </motion.h1>
+            <h1 className="mt-5 font-display text-[clamp(2.5rem,5.4vw,4.5rem)] font-bold leading-[1.03] tracking-[-0.035em] text-pureWhite">
+              <HeroLineRise>Get your exact price</HeroLineRise>
+              <HeroLineRise delay={0.08}>
+                <span className="font-serif italic font-normal text-electricLime">in writing.</span>
+              </HeroLineRise>
+            </h1>
 
             <motion.p
               initial={reducedMotion ? false : { opacity: 0, y: 14 }}
@@ -421,7 +418,7 @@ export function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent('cta_whatsapp', { location: 'contact_hub_card' })}
-                  className="btn-shine-sweep group mt-3 flex min-h-[48px] w-full items-center justify-between rounded-[12px] bg-electricLime px-4 py-3 text-sm font-semibold text-ink shadow-limeGlow transition-colors hover:bg-pureWhite"
+                  className="btn-shine-sweep group mt-3 flex min-h-[48px] w-full items-center justify-between rounded-[12px] bg-electricLime px-4 py-3 text-sm font-semibold text-ink shadow-limeGlow transition-[transform,background-color] duration-150 hover:bg-pureWhite active:scale-[0.97]"
                 >
                   <span className="inline-flex items-center gap-2.5">
                     <MessageCircle className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
@@ -498,81 +495,44 @@ export function Contact() {
                 </div>
               </motion.div>
 
-              {/* Embedded Minimal Dark Map Card — Gujranwala */}
-              <motion.div
-                initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: reducedMotion ? 0 : 0.55,
-                  delay: reducedMotion ? 0 : 0.08,
-                  ease: JUNXION_EASE,
-                }}
-                className="relative aspect-[16/9] overflow-hidden rounded-[22px] border border-white/10 bg-[#171814] shadow-card"
-              >
-                {/* Minimal Dark Vector Map SVG */}
-                <svg
-                  viewBox="0 0 480 270"
+              {/* Live Dark-Styled Google Maps Embed + GBP Button */}
+              <div className="group relative h-[260px] overflow-hidden rounded-[22px] border border-white/10 bg-[#141512] shadow-card transition-[border-color,box-shadow] duration-300 hover:border-electricLime/55 hover:shadow-[0_0_32px_-12px_rgba(215,243,106,0.3)] sm:h-[280px]">
+                {/* Subtle fallback texture while Google Maps iframe loads */}
+                <div
                   aria-hidden="true"
-                  className="h-full w-full object-cover"
-                >
-                  <rect width="480" height="270" fill="#171814" />
-                  {/* Subtle blocks & city grid */}
-                  <g stroke="rgba(255,255,255,0.065)" strokeWidth="1" fill="none">
-                    <path d="M-20 45 L180 95 L500 18" />
-                    <path d="M-10 125 L240 138 L500 88" />
-                    <path d="M-10 210 L195 182 L495 225" />
-                    <path d="M68 -10 L118 280" />
-                    <path d="M168 -10 L215 280" />
-                    <path d="M270 -10 L248 280" />
-                    <path d="M368 -10 L398 280" />
-                  </g>
-                  {/* Primary arterial roads */}
-                  <g stroke="rgba(255,255,255,0.13)" strokeWidth="2.4" fill="none">
-                    <path d="M0 165 Q140 148 240 132 T480 92" />
-                    <path d="M205 0 Q222 86 240 132 T290 270" />
-                    <path d="M40 270 L175 180 L345 148 L480 188" />
-                  </g>
-                  {/* Subtle green glow around studio pin */}
-                  <defs>
-                    <radialGradient id="studio-pin-glow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stopColor="#D7F36A" stopOpacity="0.48" />
-                      <stop offset="55%" stopColor="#D7F36A" stopOpacity="0.14" />
-                      <stop offset="100%" stopColor="#D7F36A" stopOpacity="0" />
-                    </radialGradient>
-                  </defs>
-                  <circle cx="240" cy="132" r="64" fill="url(#studio-pin-glow)" />
-                  <circle
-                    cx="240"
-                    cy="132"
-                    r="28"
-                    fill="none"
-                    stroke="rgba(215,243,106,0.28)"
-                    strokeWidth="1"
-                  />
-                  <circle cx="240" cy="132" r="12" fill="rgba(215,243,106,0.18)" />
-                  <circle cx="240" cy="132" r="5.5" fill="#D7F36A" />
-                </svg>
+                  className="bg-architectural-grid-dark pointer-events-none absolute inset-0 opacity-60"
+                />
+                <iframe
+                  title="JUNXION Digital Studio location in Gujranwala, Pakistan"
+                  src="https://www.google.com/maps?q=JUNXION+Digital+Studio+Gujranwala+Pakistan&z=13&output=embed"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                  className="absolute inset-0 z-10 h-full w-full border-0"
+                  style={{ filter: 'grayscale(100%) invert(92%) contrast(90%)' }}
+                />
 
-                {/* Pulsing ring overlay */}
-                {!reducedMotion && (
-                  <motion.span
-                    aria-hidden="true"
-                    animate={{ scale: [1, 2.2], opacity: [0.55, 0] }}
-                    transition={{ duration: 2.4, repeat: Infinity, ease: 'easeOut' }}
-                    className="pointer-events-none absolute left-1/2 top-[48.8%] h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full border border-electricLime/70"
-                  />
-                )}
-
-                {/* Bottom label bar */}
-                <div className="absolute inset-x-0 bottom-0 flex items-center gap-2 border-t border-white/10 bg-ink/85 px-4 py-3 backdrop-blur-md">
-                  <MapPin className="h-3.5 w-3.5 shrink-0 text-electricLime" strokeWidth={2} aria-hidden="true" />
-                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-pureWhite/85 sm:text-[11px]">
-                    <span className="font-semibold text-pureWhite">JUNXION STUDIO</span> · Gujranwala,
-                    Pakistan
+                {/* Bottom frosted bar with GBP link */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-ink/92 px-3.5 py-2.5 backdrop-blur-md">
+                  <p className="inline-flex min-w-0 items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.11em] text-pureWhite/85 sm:text-[11px]">
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-electricLime" strokeWidth={2} aria-hidden="true" />
+                    <span className="truncate">
+                      <span className="font-semibold text-pureWhite">JUNXION Studio</span> ·
+                      Gujranwala, Pakistan
+                    </span>
                   </p>
+                  <a
+                    href={GBP_MAPS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent('cta_whatsapp', { location: 'contact_gbp_maps' })}
+                    className="pointer-events-auto inline-flex min-h-[32px] shrink-0 items-center gap-1 rounded-full bg-electricLime px-3 py-1 text-[11px] font-bold text-ink transition-[transform,background-color] hover:bg-pureWhite active:scale-[0.97]"
+                  >
+                    <span>Open in Google Maps</span>
+                    <ArrowUpRight className="h-3 w-3" strokeWidth={2.2} aria-hidden="true" />
+                  </a>
                 </div>
-              </motion.div>
+              </div>
             </aside>
 
             {/* RIGHT COLUMN: Quote Request Form (White #FFFFFF architectural card) */}
@@ -760,7 +720,7 @@ export function Contact() {
                       <div
                         role="group"
                         aria-label="Select budget currency"
-                        className="inline-flex rounded-full border border-borderNeutral bg-warmCanvas p-0.5"
+                        className="relative inline-flex rounded-full border border-borderNeutral bg-warmCanvas p-0.5"
                       >
                         {(['PKR', 'USD'] as const).map((code) => {
                           const active = currency === code;
@@ -770,10 +730,17 @@ export function Contact() {
                               type="button"
                               aria-pressed={active}
                               onClick={() => handleCurrencyChange(code)}
-                              className={`min-h-[28px] rounded-full px-3 py-0.5 font-mono text-[11px] font-semibold transition-colors ${
-                                active ? 'bg-ink text-pureWhite' : 'text-ink/65 hover:text-ink'
+                              className={`relative z-10 min-h-[28px] rounded-full px-3 py-0.5 font-mono text-[11px] font-semibold transition-colors active:scale-[0.97] ${
+                                active ? 'text-pureWhite' : 'text-ink/65 hover:text-ink'
                               }`}
                             >
+                              {active && (
+                                <motion.span
+                                  layoutId="budget-currency-pill"
+                                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                                  className="absolute inset-0 -z-10 rounded-full bg-ink"
+                                />
+                              )}
                               {code}
                             </button>
                           );
@@ -843,7 +810,7 @@ export function Contact() {
                     <button
                       type="submit"
                       disabled={submitStatus === 'submitting'}
-                      className="btn-shine-sweep group flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-pureWhite transition-colors hover:bg-softGraphite disabled:opacity-60"
+                      className="btn-shine-sweep group flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-pureWhite transition-[transform,background-color] duration-150 hover:bg-softGraphite active:scale-[0.97] disabled:opacity-60"
                     >
                       {submitStatus === 'submitting' ? (
                         <>
@@ -890,32 +857,21 @@ export function Contact() {
 
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
             {TIMELINE_STEPS.map((step, idx) => (
-              <motion.div
+              <SpotlightCard
                 key={step.num}
-                initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{
-                  duration: reducedMotion ? 0 : 0.5,
-                  delay: reducedMotion ? 0 : idx * 0.08,
-                  ease: JUNXION_EASE,
-                }}
-                className="group relative overflow-hidden rounded-[20px] border border-white/10 bg-white/[0.03] p-7 transition-colors duration-300 hover:border-electricLime/40"
+                delay={idx * 0.06}
+                className="group rounded-[20px] border border-white/10 bg-white/[0.03] p-7 hover:border-electricLime/45"
               >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-electricLime/[0.09] blur-[55px] transition-opacity duration-300 group-hover:bg-electricLime/[0.16]"
-                />
-                <span className="relative font-mono text-2xl font-bold tracking-tight text-electricLime/90 tabular-nums">
+                <span className="font-mono text-2xl font-bold tracking-tight text-electricLime/90 tabular-nums">
                   {step.num}
                 </span>
-                <h3 className="relative mt-4 font-display text-xl font-bold text-pureWhite">
+                <h3 className="mt-4 font-display text-xl font-bold text-pureWhite">
                   {step.title}
                 </h3>
-                <p className="relative mt-2.5 text-sm leading-relaxed text-pureWhite/68">
+                <p className="mt-2.5 text-sm leading-relaxed text-pureWhite/68">
                   {step.desc}
                 </p>
-              </motion.div>
+              </SpotlightCard>
             ))}
           </div>
         </div>

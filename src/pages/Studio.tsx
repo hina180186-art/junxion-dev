@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
-import { JUNXION_EASE, useReducedMotion } from '../components/MotionPrimitives';
+import { HeroLineRise, JUNXION_EASE, SpotlightCard, useReducedMotion } from '../components/MotionPrimitives';
 import { COORDINATES_LABEL, ServiceCrosshairs } from '../components/services/ServicePageParts';
 import { getWhatsappUrl, SITE_CONFIG } from '../config/site';
 import { trackEvent } from '../lib/analytics';
@@ -109,8 +109,9 @@ export function Studio() {
   return (
     <div className="bg-ink text-pureWhite">
       <SeoHead
-        title="Studio | Meet Our 4-Person In-House Team — JUNXION Gujranwala"
-        description="A tight-knit 4-person digital studio in Gujranwala engineering custom websites, Google SEO, and ad creatives directly with business owners. Zero outsourcing."
+        title="About JUNXION Digital Studio — In-House Web & SEO Team in Gujranwala"
+        description="Meet JUNXION's 4-person in-house digital studio in Gujranwala, Pakistan. Direct execution across custom websites, Shopify, WordPress, SEO, and AI UGC ads. Zero outsourcing."
+        canonicalPath="/studio"
         jsonLd={STUDIO_BREADCRUMB_SCHEMA}
       />
 
@@ -145,18 +146,14 @@ export function Studio() {
               </span>
             </div>
 
-            <motion.h1
-              initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: reducedMotion ? 0 : 0.65, ease: JUNXION_EASE }}
-              className="mt-5 font-display text-[clamp(2.55rem,5.4vw,4.5rem)] font-bold leading-[1.03] tracking-[-0.035em] text-pureWhite"
-            >
-              A tight-knit studio.
-              <br />
-              <span className="font-serif italic font-normal text-electricLime">
-                Zero outsourcing.
-              </span>
-            </motion.h1>
+            <h1 className="mt-5 font-display text-[clamp(2.55rem,5.4vw,4.5rem)] font-bold leading-[1.03] tracking-[-0.035em] text-pureWhite">
+              <HeroLineRise>A tight-knit studio.</HeroLineRise>
+              <HeroLineRise delay={0.08}>
+                <span className="font-serif italic font-normal text-electricLime">
+                  Zero outsourcing.
+                </span>
+              </HeroLineRise>
+            </h1>
 
             <motion.p
               initial={reducedMotion ? false : { opacity: 0, y: 14 }}
@@ -186,7 +183,7 @@ export function Studio() {
               <Link
                 to="/contact"
                 onClick={() => trackEvent('cta_start_project', { location: 'studio_hero' })}
-                className="btn-shine-sweep group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-electricLime px-6 py-3 text-sm font-semibold text-ink shadow-limeGlow transition-colors hover:bg-pureWhite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
+                className="btn-shine-sweep group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-electricLime px-6 py-3 text-sm font-semibold text-ink shadow-limeGlow transition-[transform,background-color] duration-150 hover:bg-pureWhite active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
               >
                 <span>Start Your Project</span>
                 <ArrowUpRight
@@ -338,17 +335,10 @@ export function Studio() {
           {/* 3-Column Specialists Row */}
           <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
             {SPECIALISTS.map((member, idx) => (
-              <motion.article
+              <SpotlightCard
                 key={member.name}
-                initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: reducedMotion ? 0 : 0.55,
-                  delay: reducedMotion ? 0 : idx * 0.08,
-                  ease: JUNXION_EASE,
-                }}
-                className="group flex flex-col overflow-hidden rounded-[22px] border border-white/10 bg-ink text-pureWhite shadow-card transition-colors duration-300 hover:border-electricLime/40"
+                delay={idx * 0.06}
+                className="group flex flex-col rounded-[22px] border border-white/10 bg-ink text-pureWhite shadow-card hover:border-electricLime/45"
               >
                 <div className="relative overflow-hidden bg-[#1b1c18]">
                   <img
@@ -384,7 +374,7 @@ export function Studio() {
                     ))}
                   </div>
                 </div>
-              </motion.article>
+              </SpotlightCard>
             ))}
           </div>
         </div>
@@ -408,32 +398,21 @@ export function Studio() {
 
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
             {HOW_WE_WORK.map((step, idx) => (
-              <motion.div
+              <SpotlightCard
                 key={step.num}
-                initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{
-                  duration: reducedMotion ? 0 : 0.5,
-                  delay: reducedMotion ? 0 : idx * 0.06,
-                  ease: JUNXION_EASE,
-                }}
-                className="group relative overflow-hidden rounded-[20px] border border-white/10 bg-white/[0.03] p-7 transition-colors duration-300 hover:border-electricLime/40 sm:p-8"
+                delay={idx * 0.05}
+                className="group rounded-[20px] border border-white/10 bg-white/[0.03] p-7 hover:border-electricLime/45 sm:p-8"
               >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-electricLime/[0.09] blur-[60px] transition-opacity duration-300 group-hover:bg-electricLime/[0.15]"
-                />
-                <span className="relative font-mono text-2xl font-bold tracking-tight text-electricLime/90 tabular-nums">
+                <span className="font-mono text-2xl font-bold tracking-tight text-electricLime/90 tabular-nums">
                   {step.num}
                 </span>
-                <h3 className="relative mt-4 font-display text-xl font-bold text-pureWhite sm:text-2xl">
+                <h3 className="mt-4 font-display text-xl font-bold text-pureWhite sm:text-2xl">
                   {step.title}
                 </h3>
-                <p className="relative mt-2.5 max-w-md text-sm leading-relaxed text-pureWhite/68 sm:text-[15px]">
+                <p className="mt-2.5 max-w-md text-sm leading-relaxed text-pureWhite/68 sm:text-[15px]">
                   {step.desc}
                 </p>
-              </motion.div>
+              </SpotlightCard>
             ))}
           </div>
         </div>

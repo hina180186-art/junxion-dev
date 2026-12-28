@@ -3,9 +3,11 @@ import { useLocation } from 'react-router-dom';
 import { SITE_CONFIG } from '../config/site';
 
 export const DEFAULT_SEO_TITLE =
-  'JUNXION Digital Studio | Websites & Systems, Gujranwala';
+  'Custom Websites, Shopify, WordPress & SEO Agency in Gujranwala, Pakistan | JUNXION';
 export const DEFAULT_SEO_DESCRIPTION =
-  'Custom websites, online stores, web apps, and WhatsApp automation built in Gujranwala for local businesses and international clients. Fixed quotes first.';
+  'JUNXION builds fast custom websites, Shopify stores, WordPress sites, local Google SEO, and AI UGC ads in Gujranwala, Pakistan. Fixed written quotes in 24 hours.';
+
+export const GBP_MAPS_URL = 'https://share.google/G0a0BRSKVQGfINQxG';
 
 function buildCanonicalUrl(pathname: string): string {
   const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
@@ -27,6 +29,8 @@ function upsertMetaTag(
   tag.setAttribute('content', content);
 }
 
+export type JsonLdObject = Record<string, unknown>;
+
 export function SeoHead({
   title = DEFAULT_SEO_TITLE,
   description = DEFAULT_SEO_DESCRIPTION,
@@ -38,7 +42,7 @@ export function SeoHead({
   description?: string;
   canonicalPath?: string;
   noIndex?: boolean;
-  jsonLd?: Record<string, unknown>;
+  jsonLd?: JsonLdObject | JsonLdObject[];
 }) {
   const { pathname } = useLocation();
   const baseUrl = SITE_CONFIG.siteUrl.replace(/\/+$/, '');
@@ -55,7 +59,7 @@ export function SeoHead({
     upsertMetaTag('property', 'og:type', 'website');
     upsertMetaTag('property', 'og:url', canonicalUrl);
     upsertMetaTag('property', 'og:site_name', 'JUNXION Digital Studio');
-    upsertMetaTag('property', 'og:locale', 'en_US');
+    upsertMetaTag('property', 'og:locale', 'en_PK');
     upsertMetaTag('property', 'og:image', ogImageUrl);
     upsertMetaTag('property', 'og:image:width', '1200');
     upsertMetaTag('property', 'og:image:height', '630');
@@ -85,26 +89,74 @@ export function SeoHead({
       canonicalLink.setAttribute('href', canonicalUrl);
     }
 
-    let scriptEl = document.querySelector('script[data-route-jsonld="true"]');
+    const oldScripts = document.querySelectorAll('script[data-route-jsonld="true"]');
+    oldScripts.forEach((s) => s.remove());
+
     if (jsonLdString) {
-      if (!scriptEl) {
-        scriptEl = document.createElement('script');
+      const parsed = JSON.parse(jsonLdString) as JsonLdObject | JsonLdObject[];
+      const blocks = Array.isArray(parsed) ? parsed : [parsed];
+      blocks.forEach((block) => {
+        const scriptEl = document.createElement('script');
         scriptEl.setAttribute('type', 'application/ld+json');
         scriptEl.setAttribute('data-route-jsonld', 'true');
+        scriptEl.textContent = JSON.stringify(block);
         document.head.appendChild(scriptEl);
-      }
-      scriptEl.textContent = jsonLdString;
-    } else if (scriptEl) {
-      scriptEl.remove();
+      });
     }
 
     return () => {
-      const stale = document.querySelector('script[data-route-jsonld="true"]');
-      if (stale) {
-        stale.remove();
-      }
+      document.querySelectorAll('script[data-route-jsonld="true"]').forEach((s) => s.remove());
     };
   }, [title, description, canonicalUrl, ogImageUrl, noIndex, jsonLdString]);
 
   return null;
+}
+
+export const SEO = SeoHead;
+
+export function buildServiceJsonLd({
+  name,
+  description,
+  path,
+  faqs,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  faqs: Array<{ q: string; a: string }>;
+}): JsonLdObject[] {
+  const url = `${SITE_CONFIG.siteUrl.replace(/\/+$/, '')}${path}`;
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name,
+      description,
+      url,
+      provider: {
+        '@type': 'LocalBusiness',
+        name: 'JUNXION Digital Studio',
+        url: SITE_CONFIG.siteUrl,
+        telephone: SITE_CONFIG.whatsappDisplay,
+        email: SITE_CONFIG.email,
+      },
+      areaServed: [
+        { '@type': 'City', name: 'Gujranwala' },
+        { '@type': 'Country', name: 'Pakistan' },
+        { '@type': 'Place', name: 'Worldwide' },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    },
+  ];
 }

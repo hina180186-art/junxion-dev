@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FileText, Link2, MapPin, Search, TrendingUp } from 'lucide-react';
-import { SeoHead } from '../../components/SeoHead';
+import { buildServiceJsonLd, SeoHead } from '../../components/SeoHead';
 import {
   ServiceFaqSection,
   ServiceFeaturesCreamSection,
@@ -314,10 +314,15 @@ export function SeoGoogleGrowth() {
   return (
     <>
       <SeoHead
-        title="SEO & Google Growth | JUNXION Digital Studio"
-        description="Local SEO, Google Maps visibility, on-page optimization, and technical speed foundations to help local and global businesses get found on Google."
+        title="Local SEO & Google Maps Ranking Services in Gujranwala, Pakistan | JUNXION"
+        description="Rank your clinic, shop, or business on Google Search and Google Maps in Gujranwala & across Pakistan with technical SEO, local GBP optimization, and clean structure."
         canonicalPath="/services/seo-google-growth"
-        jsonLd={SCHEMA}
+        jsonLd={[SCHEMA, ...buildServiceJsonLd({
+          name: 'SEO & Google Growth',
+          description: 'Local SEO, Google Maps visibility, on-page optimization, and technical speed foundations for businesses in Pakistan.',
+          path: '/services/seo-google-growth',
+          faqs: FAQS,
+        })]}
       />
 
       <main className="min-h-screen overflow-x-clip bg-ink text-pureWhite">

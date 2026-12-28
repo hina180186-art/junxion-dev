@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Clock, Heart, MessageCircle, Repeat, Share2, Users, Volume2, VolumeX } from 'lucide-react';
-import { SeoHead } from '../../components/SeoHead';
+import { buildServiceJsonLd, SeoHead } from '../../components/SeoHead';
 import {
   ServiceFaqSection,
   ServiceFeaturesCreamSection,
@@ -217,10 +217,15 @@ export function AiUgcAds() {
   return (
     <>
       <SeoHead
-        title="AI UGC Video Ads | JUNXION Digital Studio"
-        description="Scroll-stopping vertical AI & UGC video ad creatives for TikTok, Instagram Reels, and Meta campaigns — scripted, edited, and ready to test."
+        title="AI UGC Video Ads for TikTok, Reels & Meta in Pakistan | JUNXION"
+        description="Scroll-stopping vertical AI & UGC video ad creatives engineered for TikTok, Instagram Reels, and Meta ads in Pakistan — scripted, edited, and ready to convert."
         canonicalPath="/services/ai-ugc-ads"
-        jsonLd={SCHEMA}
+        jsonLd={[SCHEMA, ...buildServiceJsonLd({
+          name: 'AI UGC Video Ads',
+          description: 'Scroll-stopping vertical AI and UGC video ad creatives for TikTok, Instagram Reels, and Meta campaigns.',
+          path: '/services/ai-ugc-ads',
+          faqs: FAQS,
+        })]}
       />
 
       <main className="min-h-screen overflow-x-clip bg-ink text-pureWhite">

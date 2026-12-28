@@ -32,7 +32,21 @@ const liveCount = liveMatches ? liveMatches.length : 0;
 
 const includeWork = !hideUntilFirst || liveCount > 0;
 
-const routes = ['/', ...(includeWork ? ['/work'] : []), '/services', '/studio', '/contact', '/privacy', '/terms'];
+const routes = [
+  '/',
+  ...(includeWork ? ['/portfolio', '/work'] : []),
+  '/services',
+  '/services/custom-websites',
+  '/services/wordpress-websites',
+  '/services/shopify-stores',
+  '/services/seo-google-growth',
+  '/services/ai-ugc-ads',
+  '/services/branding-logo',
+  '/studio',
+  '/contact',
+  '/privacy',
+  '/terms',
+];
 
 const xmlLines = [
   '<?xml version="1.0" encoding="UTF-8"?>',

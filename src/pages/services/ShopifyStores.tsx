@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { BatteryCharging, CheckCircle2, CreditCard, MessageCircle, Package, Signal, Smartphone, Wifi } from 'lucide-react';
-import { SeoHead } from '../../components/SeoHead';
+import { buildServiceJsonLd, SeoHead } from '../../components/SeoHead';
 import {
   ServiceFaqSection,
   ServiceFeaturesCreamSection,
@@ -196,10 +196,15 @@ export function ShopifyStores() {
   return (
     <>
       <SeoHead
-        title="Shopify Stores | JUNXION Digital Studio"
-        description="High-converting Shopify stores built for mobile shoppers with 1-click COD checkout, automated WhatsApp order alerts, and clean product galleries."
+        title="Shopify Store Development & COD Setup in Pakistan | JUNXION"
+        description="High-converting Shopify stores built in Gujranwala for Pakistani and global e-commerce brands — mobile checkout, COD optimization, and WhatsApp order alerts."
         canonicalPath="/services/shopify-stores"
-        jsonLd={SCHEMA}
+        jsonLd={[SCHEMA, ...buildServiceJsonLd({
+          name: 'Shopify Stores',
+          description: 'High-converting Shopify stores built for mobile shoppers with COD checkout and automated WhatsApp order alerts.',
+          path: '/services/shopify-stores',
+          faqs: FAQS,
+        })]}
       />
 
       <main className="min-h-screen overflow-x-clip bg-ink text-pureWhite">

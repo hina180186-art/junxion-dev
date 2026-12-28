@@ -11,7 +11,7 @@ import {
   Plus,
   type LucideIcon,
 } from 'lucide-react';
-import { JUNXION_EASE, useReducedMotion } from '../MotionPrimitives';
+import { HeroLineRise, JUNXION_EASE, SpotlightCard, useReducedMotion } from '../MotionPrimitives';
 import { getWhatsappUrl, SITE_CONFIG } from '../../config/site';
 import { trackEvent } from '../../lib/analytics';
 
@@ -153,16 +153,14 @@ export function ServiceHeroShell({
               className="mt-5 font-display font-bold tracking-[-0.038em] text-pureWhite"
               style={{ fontSize: 'clamp(2.35rem, 5.2vw, 4.45rem)', lineHeight: 1.02 }}
             >
-              {titleLine1}{' '}
-              <span className="font-serif font-normal italic tracking-[-0.015em] text-electricLime">
-                {titleItalic}
-              </span>
+              <HeroLineRise>{titleLine1}</HeroLineRise>
+              <HeroLineRise delay={0.07}>
+                <span className="font-serif font-normal italic tracking-[-0.015em] text-electricLime">
+                  {titleItalic}
+                </span>
+              </HeroLineRise>
               {titleLine3 ? (
-                <>
-                  {' '}
-                  <br className="hidden sm:block" />
-                  {titleLine3}
-                </>
+                <HeroLineRise delay={0.14}>{titleLine3}</HeroLineRise>
               ) : null}
             </h1>
 
@@ -174,7 +172,7 @@ export function ServiceHeroShell({
               <Link
                 to="/contact"
                 onClick={() => trackEvent('cta_start_project', { location: 'service_hero' })}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-electricLime px-6 py-3 text-sm font-bold text-ink shadow-[0_0_28px_rgba(215,243,106,0.28)] transition-colors hover:bg-pureWhite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-electricLime px-6 py-3 text-sm font-bold text-ink shadow-[0_0_28px_rgba(215,243,106,0.28)] transition-[transform,background-color] duration-150 hover:bg-pureWhite active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
               >
                 <span>{primaryCtaLabel}</span>
                 <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
@@ -271,13 +269,10 @@ export function ServiceSubNichesSection({
 
         <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
           {items.map((item, idx) => (
-            <motion.article
+            <SpotlightCard
               key={item.num}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.18 }}
-              transition={{ duration: 0.45, delay: idx * 0.06, ease: JUNXION_EASE }}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-[26px] border border-white/12 bg-white/[0.035] p-6 backdrop-blur-xl transition-[border-color,box-shadow,transform] duration-300 ease-out hover:-translate-y-1 hover:border-electricLime/55 hover:shadow-[0_0_38px_-10px_rgba(215,243,106,0.24)] sm:p-7"
+              delay={idx * 0.05}
+              className="group flex flex-col justify-between rounded-[26px] border border-white/12 bg-white/[0.035] p-6 backdrop-blur-xl hover:border-electricLime/55 sm:p-7"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -294,7 +289,7 @@ export function ServiceSubNichesSection({
                 </p>
               </div>
               {item.visual && <div className="mt-5">{item.visual}</div>}
-            </motion.article>
+            </SpotlightCard>
           ))}
         </div>
       </div>
@@ -412,24 +407,22 @@ export function ServiceTimelineSection({
             }`}
           >
             {steps.map((step, idx) => (
-              <motion.li
-                key={step.num}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.4, delay: idx * 0.06, ease: JUNXION_EASE }}
-                className="relative rounded-2xl border border-white/12 bg-white/[0.035] p-5 backdrop-blur-xl transition-[border-color,transform] duration-200 hover:-translate-y-1 hover:border-electricLime/50"
-              >
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-electricLime/50 bg-ink font-mono text-xs font-bold text-electricLime">
-                  {step.num}
-                </span>
-                <h3 className="mt-4 font-display text-base font-bold text-pureWhite">
-                  {step.title}
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-pureWhite/66 sm:text-[13px]">
-                  {step.description}
-                </p>
-              </motion.li>
+              <li key={step.num}>
+                <SpotlightCard
+                  delay={idx * 0.05}
+                  className="h-full rounded-2xl border border-white/12 bg-white/[0.035] p-5 backdrop-blur-xl hover:border-electricLime/50"
+                >
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-electricLime/50 bg-ink font-mono text-xs font-bold text-electricLime">
+                    {step.num}
+                  </span>
+                  <h3 className="mt-4 font-display text-base font-bold text-pureWhite">
+                    {step.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-pureWhite/66 sm:text-[13px]">
+                    {step.description}
+                  </p>
+                </SpotlightCard>
+              </li>
             ))}
           </ol>
         </div>
