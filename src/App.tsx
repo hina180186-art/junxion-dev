@@ -115,7 +115,7 @@ class RouteErrorBoundary extends Component<
   }
 }
 
-function ScrollToHash() {
+function ScrollToTop() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
@@ -226,7 +226,7 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
-        <ScrollToHash />
+        <ScrollToTop />
         <AppShell />
       </BrowserRouter>
     </MotionConfig>

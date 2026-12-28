@@ -1,4 +1,5 @@
-import { CheckCircle2, CreditCard, MessageCircle, Package, Smartphone } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { BatteryCharging, CheckCircle2, CreditCard, MessageCircle, Package, Signal, Smartphone, Wifi } from 'lucide-react';
 import { SeoHead } from '../../components/SeoHead';
 import {
   ServiceFaqSection,
@@ -31,38 +32,69 @@ function ShopifyRightVisual() {
         aria-hidden="true"
         className="pointer-events-none absolute h-[280px] w-[280px] rounded-full bg-electricLime/20 blur-[90px]"
       />
-      <div className="relative w-[240px] rounded-[38px] bg-gradient-to-b from-zinc-400 via-zinc-700 to-zinc-600 p-[2px] shadow-[0_32px_72px_rgba(0,0,0,0.85)]">
-        <div className="rounded-[36px] border-[4px] border-black bg-[#0E0F0D] p-3.5 text-pureWhite">
-          <div className="mx-auto h-3.5 w-14 rounded-full bg-black" />
-          <div className="mt-3 flex items-center justify-between border-b border-white/10 pb-2 text-xs font-bold">
-            <span>Cart</span>
-            <span className="text-electricLime">2 items</span>
-          </div>
-          <div className="mt-3 space-y-2 text-[11px]">
-            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] p-2.5">
-              <span>Classic Watch</span>
-              <span className="font-mono text-electricLime">Rs. 14,500</span>
+      <motion.div
+        animate={{ y: [0, -10, 0] }}
+        transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
+        style={{ transform: 'perspective(1200px) rotateY(-8deg) rotate(2deg)' }}
+        className="relative h-[488px] w-[236px] rounded-[42px] bg-gradient-to-b from-zinc-400 via-zinc-700 to-zinc-600 p-[2px] shadow-[20px_34px_74px_rgba(0,0,0,0.88),inset_0_1px_1px_rgba(255,255,255,0.35)]"
+      >
+        <span aria-hidden="true" className="absolute -left-[3px] top-[92px] h-5 w-[3px] rounded-l bg-zinc-500" />
+        <span aria-hidden="true" className="absolute -left-[3px] top-[132px] h-10 w-[3px] rounded-l bg-zinc-500" />
+        <span aria-hidden="true" className="absolute -left-[3px] top-[182px] h-10 w-[3px] rounded-l bg-zinc-500" />
+        <span aria-hidden="true" className="absolute -right-[3px] top-[150px] h-14 w-[3px] rounded-r bg-zinc-500" />
+
+        <div className="flex h-full flex-col justify-between rounded-[40px] border-[4px] border-black bg-[#0E0F0D] p-3.5 text-pureWhite">
+          <div>
+            <div className="flex items-center justify-between px-1 text-[9px] font-semibold">
+              <span>9:41</span>
+              <span className="h-3.5 w-14 rounded-full bg-black" />
+              <span className="flex items-center gap-0.5" aria-hidden="true">
+                <Signal className="h-2.5 w-2.5" />
+                <Wifi className="h-2.5 w-2.5" />
+                <BatteryCharging className="h-3 w-3 text-electricLime" />
+              </span>
             </div>
-            <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] p-2.5">
-              <span>Leather Strap</span>
-              <span className="font-mono text-pureWhite/70">Rs. 4,200</span>
+            <div className="mt-4 flex items-center justify-between border-b border-white/10 pb-2 text-xs font-bold">
+              <span>Shopping Bag</span>
+              <span className="text-electricLime">2 items</span>
+            </div>
+            <div className="mt-3 space-y-2.5 text-[11px]">
+              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] p-3">
+                <span>Classic Watch</span>
+                <span className="font-mono text-electricLime">Rs. 14,500</span>
+              </div>
+              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] p-3">
+                <span>Leather Strap</span>
+                <span className="font-mono text-pureWhite/70">Rs. 4,200</span>
+              </div>
+            </div>
+            <div className="mt-4 rounded-xl border border-electricLime/30 bg-electricLime/[0.08] p-2.5 text-[10px] text-electricLime">
+              Free Delivery · Cash on Delivery
             </div>
           </div>
-          <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5 text-xs font-bold">
-            <span>Total (COD)</span>
-            <span className="font-mono text-electricLime">Rs. 18,700</span>
-          </div>
-          <div className="mt-3 rounded-full bg-electricLime py-2.5 text-center text-xs font-extrabold text-ink">
-            1-Click Checkout
+
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between border-t border-white/10 pt-2.5 text-xs font-bold">
+              <span>Total</span>
+              <span className="font-mono text-electricLime">Rs. 18,700</span>
+            </div>
+            <div className="rounded-full bg-electricLime py-2.5 text-center text-xs font-extrabold text-ink">
+              1-Click Checkout
+            </div>
+            <div className="mx-auto h-1 w-20 rounded-full bg-white/30" aria-hidden="true" />
           </div>
         </div>
-      </div>
+      </motion.div>
 
-      {/* Floating Check Badge */}
-      <div className="absolute -right-2 bottom-10 hidden rounded-2xl border border-electricLime/45 bg-[#151812]/95 px-3 py-2 text-[10px] font-semibold text-pureWhite backdrop-blur-xl shadow-xl sm:flex sm:items-center sm:gap-2">
+      {/* Floating Check Badge positioned cleanly in empty lower-left space */}
+      <motion.div
+        animate={{ y: [0, -5, 0] }}
+        transition={{ duration: 4.4, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute -left-6 bottom-36 hidden rounded-2xl border border-electricLime/45 bg-[#151812]/95 px-3 py-2 text-[10px] font-semibold text-pureWhite backdrop-blur-xl shadow-xl sm:flex sm:items-center sm:gap-2"
+      >
         <CheckCircle2 className="h-3.5 w-3.5 text-electricLime" aria-hidden="true" />
         <span>WhatsApp Alert Ready</span>
-      </div>
+      </motion.div>
     </div>
   );
 }

@@ -1,4 +1,6 @@
-import { Clock, MessageCircle, Play, Repeat, Users } from 'lucide-react';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Clock, Heart, MessageCircle, Repeat, Share2, Users, Volume2, VolumeX } from 'lucide-react';
 import { SeoHead } from '../../components/SeoHead';
 import {
   ServiceFaqSection,
@@ -24,54 +26,112 @@ const SCHEMA = {
   ],
 };
 
+// Lightweight royalty-free Mixkit 360p MP4 (0.68 MB, HTTP 200 verified)
+const DEMO_VIDEO_URL = 'https://assets.mixkit.co/videos/23327/23327-360.mp4';
+
 function VideoAdsHeroVisual() {
+  const [muted, setMuted] = useState(true);
+
   return (
-    <div className="relative mx-auto flex max-w-[400px] items-center justify-center py-4">
+    <div className="relative mx-auto flex max-w-[420px] items-center justify-center py-6">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute h-[320px] w-[320px] rounded-full bg-electricLime/18 blur-[100px]"
+        className="pointer-events-none absolute h-[340px] w-[340px] rounded-full bg-electricLime/20 blur-[105px]"
       />
 
-      {/* Tall 3D Reels/TikTok Phone Preview */}
-      <div className="relative w-[240px] rounded-[40px] bg-gradient-to-b from-zinc-400 via-zinc-700 to-zinc-600 p-[2px] shadow-[0_32px_72px_rgba(0,0,0,0.85)]">
-        <div className="relative flex h-[470px] flex-col justify-between overflow-hidden rounded-[38px] border-[4px] border-black bg-gradient-to-b from-[#23271E] via-[#141612] to-[#0A0B08] p-4 text-pureWhite">
-          <div className="mx-auto h-3.5 w-14 rounded-full bg-black" />
+      {/* Floating Tall 3D Titanium Phone with real fast muted looping video */}
+      <motion.div
+        animate={{ y: [0, -12, 0] }}
+        transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+        style={{ transform: 'perspective(1200px) rotateY(-8deg) rotate(2deg)' }}
+        className="relative h-[512px] w-[250px] rounded-[44px] bg-gradient-to-b from-zinc-400 via-zinc-700 to-zinc-600 p-[2px] shadow-[20px_36px_76px_rgba(0,0,0,0.88),inset_0_1px_1px_rgba(255,255,255,0.35)]"
+      >
+        {/* Physical side buttons */}
+        <span aria-hidden="true" className="absolute -left-[3px] top-[96px] h-6 w-[3px] rounded-l bg-zinc-500" />
+        <span aria-hidden="true" className="absolute -left-[3px] top-[138px] h-11 w-[3px] rounded-l bg-zinc-500" />
+        <span aria-hidden="true" className="absolute -left-[3px] top-[194px] h-11 w-[3px] rounded-l bg-zinc-500" />
+        <span aria-hidden="true" className="absolute -right-[3px] top-[156px] h-16 w-[3px] rounded-r bg-zinc-500" />
 
-          <div className="flex flex-1 flex-col items-center justify-center text-center">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full border border-electricLime/50 bg-electricLime/20 text-electricLime shadow-[0_0_28px_rgba(215,243,106,0.35)]">
-              <Play className="ml-0.5 h-6 w-6 fill-electricLime" aria-hidden="true" />
+        <div className="relative h-full w-full overflow-hidden rounded-[42px] border-[4px] border-black bg-[#0D0F0B]">
+          {/* Fast Muted Autoplaying Sample Video */}
+          <video
+            src={DEMO_VIDEO_URL}
+            autoPlay
+            muted={muted}
+            loop
+            playsInline
+            preload="metadata"
+            aria-label="Sample muted vertical product video ad preview"
+            className="h-full w-full object-cover"
+          />
+
+          {/* Subtle gradient scrims for crisp readable HUD */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/82"
+          />
+
+          {/* Top Dynamic Island + Sound toggle */}
+          <div className="absolute inset-x-0 top-3 flex items-center justify-between px-4">
+            <span className="rounded-full bg-black/55 px-2 py-0.5 font-mono text-[8.5px] font-bold uppercase tracking-wider text-electricLime backdrop-blur-md">
+              Sample Ad
             </span>
-            <p className="mt-4 font-display text-lg font-bold leading-tight">
-              3-Second Hook
-              <br />
-              Vertical Ad Format
-            </p>
-            <p className="mt-1.5 text-[11px] text-pureWhite/65">9:16 · TikTok, Reels &amp; Meta</p>
+            <span className="h-4 w-14 rounded-full bg-black" aria-hidden="true" />
+            <button
+              type="button"
+              onClick={() => setMuted((m) => !m)}
+              aria-label={muted ? 'Unmute video preview' : 'Mute video preview'}
+              className="flex h-7 w-7 items-center justify-center rounded-full bg-black/60 text-pureWhite backdrop-blur-md transition-colors hover:bg-electricLime hover:text-ink"
+            >
+              {muted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+            </button>
           </div>
 
-          <div className="space-y-2">
-            {/* Simple audio waveform */}
-            <div className="flex h-6 items-end justify-center gap-1" aria-hidden="true">
-              {[30, 60, 45, 85, 55, 95, 40, 72, 50, 80, 35, 65].map((h, i) => (
-                <span
+          {/* Right-side native Reels/TikTok engagement HUD */}
+          <div className="absolute bottom-24 right-3 flex flex-col items-center gap-3 text-pureWhite/90" aria-hidden="true">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black/45 backdrop-blur-md">
+              <Heart className="h-4 w-4 text-electricLime" />
+            </span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black/45 backdrop-blur-md">
+              <MessageCircle className="h-4 w-4" />
+            </span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black/45 backdrop-blur-md">
+              <Share2 className="h-4 w-4" />
+            </span>
+          </div>
+
+          {/* Bottom waveform + caption + WhatsApp CTA */}
+          <div className="absolute inset-x-3 bottom-3 space-y-2">
+            <div className="flex h-4 items-end gap-0.5" aria-hidden="true">
+              {[35, 70, 48, 90, 52, 84, 42, 76, 56, 88].map((h, i) => (
+                <motion.span
                   key={i}
-                  className="w-1 rounded-full bg-electricLime/80"
-                  style={{ height: `${h}%` }}
+                  animate={{ height: [`${h * 0.45}%`, `${h}%`, `${h * 0.45}%`] }}
+                  transition={{ duration: 0.9 + (i % 3) * 0.25, repeat: Infinity, ease: 'easeInOut' }}
+                  className="w-1 rounded-full bg-electricLime"
                 />
               ))}
             </div>
-            <div className="rounded-full bg-electricLime py-2 text-center text-[11px] font-extrabold text-ink">
+            <p className="text-[11px] font-bold leading-snug text-pureWhite drop-shadow">
+              Scroll-stopping 9:16 video ad
+            </p>
+            <div className="rounded-full bg-electricLime py-2 text-center text-[11px] font-extrabold text-ink shadow-[0_8px_20px_rgba(215,243,106,0.35)]">
               Order on WhatsApp →
             </div>
+            <div className="mx-auto h-1 w-20 rounded-full bg-white/40" aria-hidden="true" />
           </div>
         </div>
-      </div>
+      </motion.div>
 
-      {/* Honest Example Floating Pill */}
-      <div className="absolute -left-2 top-16 rounded-2xl border border-electricLime/45 bg-[#151812]/92 px-3 py-2 text-[10px] font-semibold backdrop-blur-xl shadow-xl">
-        <span className="font-mono text-electricLime">EXAMPLE HOOK</span>
-        <p className="mt-0.5 text-pureWhite/75">Built for scroll-stop</p>
-      </div>
+      {/* Floating Hook Badge positioned cleanly outside phone bezel */}
+      <motion.div
+        animate={{ y: [0, -6, 0] }}
+        transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
+        className="absolute -left-6 top-20 hidden rounded-2xl border border-electricLime/50 bg-[#151812]/92 px-3.5 py-2 text-[10px] font-semibold backdrop-blur-xl shadow-2xl sm:block"
+      >
+        <span className="font-mono text-electricLime">3-SEC HOOK</span>
+        <p className="mt-0.5 text-pureWhite/80">Scroll-stop format</p>
+      </motion.div>
     </div>
   );
 }
@@ -87,7 +147,7 @@ const FORMATS = [
     num: '02',
     badge: 'AI-Powered',
     title: 'AI Voiceover & Scripted Creatives',
-    description: 'Sharp hooks, clean voiceovers, dynamic captions, and tight pacing engineered to hold attention.',
+    description: 'Sharp hooks, clean voiceovers, dynamic captions, and tight pacing that holds attention.',
   },
   {
     num: '03',
@@ -107,22 +167,22 @@ const FEATURES = [
   {
     icon: Clock,
     title: 'The 3-Second Hook Rule',
-    description: 'Every edit opens fast with a visual and copy hook tailored to stop passive scrolling.',
+    description: 'Every edit opens fast with a visual and copy hook made to stop passive scrolling.',
   },
   {
     icon: Users,
     title: 'Natural UGC Feel',
-    description: 'Authentic, native social pacing that blends smoothly into feeds instead of screaming ad.',
+    description: 'Authentic social pacing that feels native to feeds instead of a stiff studio ad.',
   },
   {
     icon: MessageCircle,
     title: 'Clear WhatsApp / Shop CTA',
-    description: 'Direct end-frames telling viewers exactly how to message or order right away.',
+    description: 'Direct end-frames telling viewers exactly how to message or place an order.',
   },
   {
     icon: Repeat,
-    title: 'Rapid Testing Variations',
-    description: 'Flexible hook swaps and aspect ratios delivered ready for Meta & TikTok testing.',
+    title: 'Testing Variations',
+    description: 'Multiple hooks and ratios delivered ready for Meta & TikTok split testing.',
   },
 ];
 
@@ -137,19 +197,19 @@ const STEPS = [
 const FAQS = [
   {
     q: 'What platforms are these ads for?',
-    a: 'All creatives are delivered in vertical 9:16 format ideal for TikTok, Instagram Reels, Facebook Reels, and YouTube Shorts (with square/4:5 exports available on request).',
+    a: 'All creatives are delivered in vertical 9:16 format for TikTok, Instagram Reels, Facebook Reels, and YouTube Shorts (with square/4:5 exports available).',
   },
   {
     q: 'Do you provide the script and hooks?',
-    a: 'Yes. We write the opening hooks, body script, and call to action so you do not have to guess what works on short-form video.',
+    a: 'Yes. We write the opening hooks, body script, and call to action so you never have to guess what works on short-form video.',
   },
   {
     q: 'How many variations do I get?',
-    a: 'Exact video and hook counts are clearly listed in your custom quote based on whether you need one product test or a multi-angle pack.',
+    a: 'Exact video and hook counts are listed clearly in your written quote based on whether you need one product test or a multi-angle pack.',
   },
   {
     q: 'Can you handle local Urdu/English ads?',
-    a: 'Yes — scripts and captions can be crafted in English, Roman Urdu, or clean bilingual mixes suited to Pakistani and international buyers.',
+    a: 'Yes — scripts and captions can be written in English, Roman Urdu, or clean bilingual mixes suited to Pakistani and international audiences.',
   },
 ];
 
@@ -168,7 +228,7 @@ export function AiUgcAds() {
           eyebrow="05 · Services · AI UGC Video Ads"
           titleLine1="Scroll-stopping video ads"
           titleItalic="built to sell."
-          description="Creative ad production for TikTok, Instagram Reels, and Meta campaigns — engineered to earn attention and drive WhatsApp or store orders."
+          description="Vertical ad creatives for TikTok, Instagram Reels, and Meta — scripted, edited, and designed to turn views into WhatsApp or store orders."
           primaryCtaLabel="Get video ad package"
           whatsappMessage="Hi JUNXION, I'd like pricing for AI UGC video ads."
           rightVisual={<VideoAdsHeroVisual />}
@@ -176,13 +236,13 @@ export function AiUgcAds() {
 
         <ServiceSubNichesSection
           eyebrow="Formats"
-          heading="Sub-Niches & Ad Formats"
+          heading="Ad Formats We Produce"
           items={FORMATS}
         />
 
         <ServiceFeaturesCreamSection
           eyebrow="Creative Edge"
-          heading="Why Our Ads Work"
+          heading="Why Our Ads Hold Attention"
           features={FEATURES}
           columns={4}
         />
@@ -198,7 +258,7 @@ export function AiUgcAds() {
         <ServiceLimeCtaBand
           heading="Need video ads that"
           italicWord="turn views into sales?"
-          subtext="Share your product link or offer — we'll reply within 24 hours with a custom creative package."
+          subtext="Share your product link or offer — get a clear custom package quote within 24 hours."
           whatsappMessage="Hi JUNXION, I need video ad creatives for my product or service."
         />
       </main>

@@ -1,4 +1,5 @@
-import { Code2, Gauge, Layers, ShieldCheck } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { BatteryCharging, Code2, Gauge, Layers, ShieldCheck, Signal, Wifi } from 'lucide-react';
 import { SeoHead } from '../../components/SeoHead';
 import {
   ServiceFaqSection,
@@ -26,66 +27,156 @@ const SCHEMA = {
 
 function CustomHeroStage() {
   return (
-    <div className="relative mx-auto max-w-5xl rounded-[28px] border border-white/15 bg-[#0D0F0B] p-4 shadow-[0_36px_90px_rgba(0,0,0,0.85)] sm:p-6">
-      <div className="flex items-center justify-between border-b border-white/10 pb-3">
-        <div className="flex gap-1.5" aria-hidden="true">
-          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-        </div>
-        <span className="font-mono text-[10px] text-pureWhite/45">example-build.app</span>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-electricLime/50 bg-electricLime/12 px-2.5 py-0.5 font-mono text-[10px] font-bold text-electricLime">
-          <Gauge className="h-3 w-3" aria-hidden="true" />
-          100/100 Target
-        </span>
-      </div>
+    <div className="relative mx-auto flex max-w-5xl flex-col items-center justify-center gap-8 py-4 lg:flex-row lg:items-center lg:gap-10">
+      {/* Ambient studio halo */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-electricLime/[0.14] blur-[120px]"
+      />
 
-      <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-12 md:items-center">
-        <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-[#1C241C] to-[#10130F] p-5 md:col-span-8 sm:p-7">
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-electricLime">
-            Example Preview · React + TypeScript
+      {/* 3D Perspective Flagship Browser */}
+      <motion.div
+        animate={{ y: [0, -7, 0] }}
+        transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
+        style={{ transform: 'perspective(1300px) rotateY(8deg) rotateX(2deg)' }}
+        className="relative z-10 w-full flex-1 rounded-[28px] border border-white/15 bg-gradient-to-br from-[#161913] to-[#0B0C09] p-4 shadow-[0_40px_96px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.18)] sm:p-6"
+      >
+        <div className="flex items-center justify-between border-b border-white/10 pb-3">
+          <div className="flex gap-1.5" aria-hidden="true">
+            <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+            <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+            <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+          </div>
+          <span className="font-mono text-[10px] text-pureWhite/45">yourbusiness.com</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-electricLime/50 bg-electricLime/12 px-2.5 py-0.5 font-mono text-[10px] font-bold text-electricLime">
+            <Gauge className="h-3 w-3" aria-hidden="true" />
+            Fast Build
           </span>
-          <p className="mt-2 font-display text-2xl font-bold leading-tight text-pureWhite sm:text-4xl">
-            Modern care.
-            <br />
-            Built for speed.
-          </p>
-          <p className="mt-2 max-w-md text-xs leading-relaxed text-pureWhite/68 sm:text-sm">
-            Zero page-builder bloat, crisp mobile UX, and direct WhatsApp slot booking wired right
-            into your site.
-          </p>
+        </div>
+
+        <div className="mt-5 rounded-2xl border border-white/10 bg-gradient-to-br from-[#1E251B] via-[#131611] to-[#0B0C09] p-5 sm:p-7">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-electricLime">
+                React + TypeScript
+              </span>
+              <p className="mt-2 font-display text-2xl font-bold leading-tight text-pureWhite sm:text-4xl">
+                Modern websites.
+                <br />
+                Built for speed.
+              </p>
+              <p className="mt-2.5 max-w-sm text-xs leading-relaxed text-pureWhite/68 sm:text-sm">
+                Clean custom code with instant mobile response and direct WhatsApp booking.
+              </p>
+            </div>
+            {/* Animated circular performance gauge */}
+            <div className="relative hidden h-20 w-20 shrink-0 items-center justify-center sm:flex">
+              <svg viewBox="0 0 80 80" className="h-20 w-20 -rotate-90" aria-hidden="true">
+                <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="5" />
+                <motion.circle
+                  cx="40"
+                  cy="40"
+                  r="34"
+                  fill="none"
+                  stroke="#D7F36A"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                  strokeDasharray="214"
+                  initial={{ strokeDashoffset: 214 }}
+                  whileInView={{ strokeDashoffset: 6 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.4, ease: 'easeOut' }}
+                />
+              </svg>
+              <span className="absolute font-mono text-xs font-bold text-electricLime">98+</span>
+            </div>
+          </div>
+
           <div className="mt-5 flex flex-wrap items-center gap-2.5">
             <span className="rounded-full bg-electricLime px-4 py-2 text-xs font-bold text-ink">
-              Book Appointment
+              Book Now →
             </span>
             <span className="rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-xs text-pureWhite/80">
-              See Features
+              View Services
             </span>
           </div>
         </div>
 
-        {/* Mini tall phone preview */}
-        <div className="mx-auto w-[184px] rounded-[30px] bg-gradient-to-b from-zinc-500 to-zinc-800 p-[2px] shadow-[0_24px_48px_rgba(0,0,0,0.75)] md:col-span-4">
-          <div className="rounded-[28px] border-[3px] border-black bg-[#0D0E0B] p-3 text-pureWhite">
-            <div className="mx-auto h-3 w-12 rounded-full bg-black" />
-            <div className="mt-3 rounded-xl border border-electricLime/35 bg-electricLime/[0.09] p-3">
-              <p className="font-mono text-[8px] text-electricLime">WHATSAPP FLOW</p>
-              <p className="mt-1 text-xs font-bold">Instant reply ready</p>
-              <p className="mt-1 text-[10px] text-pureWhite/65">Tue · 4:30 PM confirmed</p>
+        <div className="mt-4 grid grid-cols-3 gap-3 text-[11px]">
+          {[
+            { label: 'Codebase', val: '100% Owned' },
+            { label: 'Plugins', val: 'Zero Bloat' },
+            { label: 'Mobile UX', val: 'First Priority' },
+          ].map((item) => (
+            <div key={item.label} className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5">
+              <p className="font-mono text-[9px] uppercase text-pureWhite/45">{item.label}</p>
+              <p className="mt-0.5 font-semibold text-pureWhite">{item.val}</p>
             </div>
-            <div className="mt-2.5 space-y-1.5 text-[10px]">
-              <div className="flex justify-between rounded-lg bg-white/[0.05] px-2.5 py-1.5">
-                <span className="text-pureWhite/60">LCP Target</span>
-                <span className="font-mono font-bold text-electricLime">&lt; 1.2s</span>
+          ))}
+        </div>
+      </motion.div>
+
+      {/* REAL TALL 3D TITANIUM SMARTPHONE (~19.5:9 realistic proportion) */}
+      <motion.div
+        animate={{ y: [0, -10, 0] }}
+        transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
+        style={{ transform: 'perspective(1200px) rotateY(-10deg) rotate(2deg)' }}
+        className="relative z-20 h-[476px] w-[230px] shrink-0 rounded-[42px] bg-gradient-to-b from-zinc-400 via-zinc-700 to-zinc-600 p-[2px] shadow-[18px_32px_68px_rgba(0,0,0,0.85),inset_0_1px_1px_rgba(255,255,255,0.35)]"
+      >
+        {/* Physical side buttons */}
+        <span aria-hidden="true" className="absolute -left-[3px] top-[90px] h-5 w-[3px] rounded-l bg-zinc-500" />
+        <span aria-hidden="true" className="absolute -left-[3px] top-[128px] h-10 w-[3px] rounded-l bg-zinc-500" />
+        <span aria-hidden="true" className="absolute -left-[3px] top-[178px] h-10 w-[3px] rounded-l bg-zinc-500" />
+        <span aria-hidden="true" className="absolute -right-[3px] top-[148px] h-14 w-[3px] rounded-r bg-zinc-500" />
+
+        <div className="flex h-full w-full flex-col justify-between overflow-hidden rounded-[40px] border-[4px] border-[#050505] bg-[#0D0F0C] p-3 text-pureWhite">
+          <div>
+            <div className="flex items-center justify-between px-2 pt-0.5 text-[9px] font-semibold text-pureWhite/85">
+              <span>9:41</span>
+              <span className="h-3.5 w-14 rounded-full bg-black" />
+              <span className="flex items-center gap-0.5" aria-hidden="true">
+                <Signal className="h-2.5 w-2.5" />
+                <Wifi className="h-2.5 w-2.5" />
+                <BatteryCharging className="h-3 w-3 text-electricLime" />
+              </span>
+            </div>
+
+            <div className="mt-4 rounded-2xl border border-electricLime/35 bg-gradient-to-br from-[#21281B] to-[#11140E] p-3.5">
+              <span className="font-mono text-[8px] uppercase tracking-wider text-electricLime">
+                Mobile First
+              </span>
+              <p className="mt-1.5 font-display text-base font-bold leading-tight">
+                Fast on every phone.
+              </p>
+              <p className="mt-1 text-[10px] text-pureWhite/65">
+                Clear navigation &amp; instant action.
+              </p>
+            </div>
+
+            <div className="mt-3 space-y-2 text-[10px]">
+              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5">
+                <span className="text-pureWhite/65">WhatsApp Reply</span>
+                <span className="font-mono font-bold text-[#6BF09A]">Active</span>
               </div>
-              <div className="flex justify-between rounded-lg bg-white/[0.05] px-2.5 py-1.5">
-                <span className="text-pureWhite/60">Ownership</span>
-                <span className="font-mono font-bold text-pureWhite">100%</span>
+              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5">
+                <span className="text-pureWhite/65">Page Structure</span>
+                <span className="font-mono font-bold text-electricLime">SEO Ready</span>
+              </div>
+              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5">
+                <span className="text-pureWhite/65">Booking Slot</span>
+                <span className="font-mono font-bold text-pureWhite">Tue 4:30 PM</span>
               </div>
             </div>
           </div>
+
+          <div className="space-y-2">
+            <div className="rounded-full bg-electricLime py-2.5 text-center text-[11px] font-extrabold text-ink">
+              Book on WhatsApp →
+            </div>
+            <div className="mx-auto h-1 w-20 rounded-full bg-white/30" aria-hidden="true" />
+          </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

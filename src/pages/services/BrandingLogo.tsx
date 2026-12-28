@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { BookOpen, Layers, Palette, ShieldCheck } from 'lucide-react';
 import { SeoHead } from '../../components/SeoHead';
 import {
@@ -24,48 +25,114 @@ const SCHEMA = {
   ],
 };
 
+const PALETTE_SWATCHES = [
+  { name: 'Obsidian Ink', role: 'Background & Contrast', hex: '#141512', bg: '#141512', dark: true },
+  { name: 'Electric Lime', role: 'Primary Action Accent', hex: '#D7F36A', bg: '#D7F36A', dark: false },
+  { name: 'Warm Canvas', role: 'Clean Light Sections', hex: '#F4F1E9', bg: '#F4F1E9', dark: false },
+  { name: 'Graphite Slate', role: 'Cards & Borders', hex: '#2B2E26', bg: '#2B2E26', dark: true },
+];
+
 function BrandingHeroStage() {
   return (
-    <div className="relative mx-auto max-w-5xl rounded-[28px] border border-white/15 bg-[#0D0F0B] p-5 shadow-[0_36px_90px_rgba(0,0,0,0.85)] sm:p-7">
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
-        {/* Typography specimen */}
-        <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#151813] p-5 md:col-span-5">
+    <motion.div
+      animate={{ y: [0, -5, 0] }}
+      transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+      className="relative mx-auto max-w-5xl rounded-[30px] border border-white/15 bg-gradient-to-br from-[#161913] to-[#0B0C09] p-5 shadow-[0_40px_100px_rgba(0,0,0,0.88),inset_0_1px_0_rgba(255,255,255,0.16)] sm:p-7"
+    >
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-pureWhite/55">
+          Brand Identity Specification Sheet
+        </span>
+        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-electricLime">
+          Example Kit · Web &amp; Print
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        {/* 1. Typography System */}
+        <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#141712] p-5 lg:col-span-4">
           <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-electricLime">
-            Typography System
+            01 · Typography
           </span>
-          <p className="mt-4 font-display text-6xl font-bold tracking-[-0.04em] text-pureWhite">
-            Aa
-          </p>
-          <p className="mt-2 font-serif text-xl italic text-pureWhite/70">
-            Display &amp; Editorial Pairing
-          </p>
+          <div className="mt-4">
+            <p className="font-display text-5xl font-bold tracking-[-0.04em] text-pureWhite">
+              Aa Bb
+            </p>
+            <p className="mt-1 font-serif text-xl italic text-electricLime">
+              Editorial Emphasis
+            </p>
+          </div>
+          <div className="mt-5 space-y-1.5 border-t border-white/10 pt-3 text-[11px] text-pureWhite/70">
+            <div className="flex justify-between">
+              <span className="text-pureWhite/45">Headings</span>
+              <span className="font-semibold text-pureWhite">Space Grotesk Bold</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-pureWhite/45">Accents</span>
+              <span className="font-semibold text-pureWhite">Instrument Serif</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-pureWhite/45">Body</span>
+              <span className="font-semibold text-pureWhite">DM Sans</span>
+            </div>
+          </div>
         </div>
 
-        {/* Geometric mark centerpiece */}
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-electricLime/35 bg-gradient-to-br from-electricLime/[0.12] to-[#121410] p-6 md:col-span-4">
-          <div className="flex h-24 w-24 items-center justify-center rounded-3xl border border-electricLime/50 bg-ink shadow-[0_0_32px_rgba(215,243,106,0.25)]">
-            <span className="h-10 w-10 rotate-45 rounded-lg border-2 border-electricLime" />
-          </div>
-          <span className="mt-4 font-mono text-[10px] uppercase tracking-[0.16em] text-electricLime">
-            Vector Brand Mark
+        {/* 2. Logo Mark Construction (Light + Dark + App Icon) */}
+        <div className="flex flex-col justify-between rounded-2xl border border-electricLime/35 bg-gradient-to-br from-electricLime/[0.11] to-[#11140E] p-5 lg:col-span-4">
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-electricLime">
+            02 · Logo Marks
           </span>
+
+          <div className="my-5 flex flex-col items-center justify-center">
+            <div className="relative flex h-24 w-24 items-center justify-center rounded-3xl border border-electricLime/50 bg-ink shadow-[0_0_32px_rgba(215,243,106,0.28)]">
+              {/* Subtle geometric anchor lines */}
+              <span aria-hidden="true" className="absolute inset-x-2 top-1/2 h-[1px] bg-white/10" />
+              <span aria-hidden="true" className="absolute inset-y-2 left-1/2 w-[1px] bg-white/10" />
+              <motion.span
+                animate={{ rotate: [45, 135, 45] }}
+                transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+                className="relative h-10 w-10 rounded-lg border-2 border-electricLime"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2 text-center font-mono text-[9px]">
+            <div className="rounded-lg bg-ink py-1.5 text-pureWhite ring-1 ring-white/15">Dark</div>
+            <div className="rounded-lg bg-warmCanvas py-1.5 font-bold text-ink">Light</div>
+            <div className="rounded-lg bg-electricLime py-1.5 font-bold text-ink">Icon</div>
+          </div>
         </div>
 
-        {/* Color swatches */}
-        <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#151813] p-5 md:col-span-3">
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-pureWhite/55">
-            Palette
+        {/* 3. Real Labeled Color Palette Swatches */}
+        <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#141712] p-5 lg:col-span-4">
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-electricLime">
+            03 · Brand Palette
           </span>
-          <div className="mt-4 grid grid-cols-2 gap-2">
-            <div className="h-14 rounded-xl bg-ink ring-1 ring-white/15" />
-            <div className="h-14 rounded-xl bg-electricLime" />
-            <div className="h-14 rounded-xl bg-warmCanvas" />
-            <div className="h-14 rounded-xl bg-[#2B2E26]" />
+          <div className="mt-4 space-y-2.5">
+            {PALETTE_SWATCHES.map((s) => (
+              <div
+                key={s.hex}
+                className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/30 p-2"
+              >
+                <span
+                  aria-hidden="true"
+                  className="h-9 w-9 shrink-0 rounded-lg ring-1 ring-white/20"
+                  style={{ backgroundColor: s.bg }}
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-xs font-bold text-pureWhite">{s.name}</p>
+                  <p className="truncate text-[10px] text-pureWhite/55">{s.role}</p>
+                </div>
+                <span className="font-mono text-[10px] font-semibold text-electricLime">
+                  {s.hex}
+                </span>
+              </div>
+            ))}
           </div>
-          <span className="mt-3 font-mono text-[9.5px] text-pureWhite/45">Print &amp; Web Ready</span>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -74,75 +141,75 @@ const DELIVERABLES = [
     num: '01',
     badge: 'Identity',
     title: 'Custom Logo Design',
-    description: 'Distinct geometric or typographic marks delivered cleanly in SVG, PNG, and PDF vector formats.',
+    description: 'Distinct geometric or wordmark logos delivered in SVG, PNG, and PDF vector formats.',
   },
   {
     num: '02',
     badge: 'Brand Book',
     title: 'Complete Brand Identity Kit',
-    description: 'Typography hierarchy, exact color codes, spacing rules, and clear usage guidelines.',
+    description: 'Fonts, exact hex color codes, logo variations, and simple usage rules.',
   },
   {
     num: '03',
     badge: 'Social',
     title: 'Social Media Post Templates',
-    description: 'Editable templates so Instagram, Facebook, and WhatsApp visuals always look unified.',
+    description: 'Editable templates so Instagram, Facebook, and WhatsApp visuals stay unified.',
   },
   {
     num: '04',
-    badge: 'Physical',
+    badge: 'Print',
     title: 'Print & Packaging Design',
-    description: 'Business cards, flyers, signage, and clean packaging layouts ready for local print houses.',
+    description: 'Business cards, flyers, signage, and packaging files ready for local print houses.',
   },
 ];
 
 const FEATURES = [
   {
     icon: ShieldCheck,
-    title: 'Instant Professional Trust',
-    description: 'Look cohesive and established across your website, signage, and social profiles from day one.',
+    title: 'Instant Trust',
+    description: 'Look sharp and established across your website, shopfront, and social pages from day one.',
   },
   {
     icon: Layers,
-    title: 'Consistent Social Presence',
-    description: 'Templates ensure every post, story, and offer banner feels unmistakably like your brand.',
+    title: 'Consistent Social Feed',
+    description: 'Reusable post and story templates make every promotion unmistakably yours.',
   },
   {
     icon: Palette,
-    title: 'Ready for Web & Print',
-    description: 'High-resolution vector files delivered cleanly for both digital screens and physical print.',
+    title: 'Web & Print Files',
+    description: 'Crisp vector formats delivered ready for websites, signage, and packaging.',
   },
   {
     icon: BookOpen,
-    title: 'Clear Brand Guide',
-    description: 'Practical reference sheet covering fonts, hex codes, and safe logo placement.',
+    title: 'Simple Brand Guide',
+    description: 'Clear reference sheet showing exact colors, fonts, and safe logo placement.',
   },
 ];
 
 const STEPS = [
   { num: '01', title: 'Discovery Brief', description: 'Audience, tone, and visual references aligned.' },
-  { num: '02', title: 'Logo Exploration', description: 'Initial mark directions crafted with intent.' },
-  { num: '03', title: 'Refinement & Type', description: 'Polish chosen direction and pair typography.' },
-  { num: '04', title: 'Kit & Templates', description: 'Build colors, social templates, and print files.' },
-  { num: '05', title: 'Vector Handover', description: 'All editable sources and brand guide delivered.' },
+  { num: '02', title: 'Logo Directions', description: 'Focused initial mark concepts created for review.' },
+  { num: '03', title: 'Refinement & Type', description: 'Polish chosen mark and finalize font pairing.' },
+  { num: '04', title: 'Palette & Templates', description: 'Build swatch rules, social kits, and print layouts.' },
+  { num: '05', title: 'Final Handover', description: 'Editable vector files and brand guide delivered.' },
 ];
 
 const FAQS = [
   {
     q: 'What do I receive in the final brand kit?',
-    a: 'You receive crisp vector files (SVG/PDF), transparent PNGs in light and dark variants, exact color codes, font pairings, and a concise usage guide.',
+    a: 'Crisp vector files (SVG/PDF), transparent PNGs in light and dark versions, exact color codes, font pairings, and a concise usage guide.',
   },
   {
     q: 'How many logo concepts do you provide?',
-    a: 'We present focused, well-crafted directions (exact count confirmed in your written quote) and refine your selected direction until it feels right.',
+    a: 'We share focused, well-developed directions (exact count confirmed in your written quote) and refine your chosen one.',
   },
   {
-    q: 'Can you redesign an existing brand?',
-    a: 'Yes — we can modernize dated logos, tighten color palettes, and build clean digital systems while keeping what customers already recognize.',
+    q: 'Can you refresh an existing logo?',
+    a: 'Yes — we modernize dated marks, refine colors, and create a cohesive digital kit while preserving what customers know.',
   },
   {
-    q: 'Are the social media templates editable?',
-    a: 'Yes. Templates are handed over in easy-to-edit formats so your team can swap headlines and photos without starting from scratch.',
+    q: 'Are social media templates editable?',
+    a: 'Yes. Every template is delivered in easy-to-edit formats so you can update headlines and photos anytime.',
   },
 ];
 
@@ -161,7 +228,7 @@ export function BrandingLogo() {
           eyebrow="06 · Services · Branding, Logo & Social"
           titleLine1="Distinctive brand identity"
           titleItalic="built for impact."
-          description="Custom logos, complete brand kits, and social post templates that make local and international brands look sharp everywhere."
+          description="Custom logos, labeled color palettes, font systems, and social templates that make your business look memorable everywhere."
           primaryCtaLabel="Get branding package"
           whatsappMessage="Hi JUNXION, I'd like a quote for logo and brand identity design."
           bottomStage={<BrandingHeroStage />}
@@ -169,7 +236,7 @@ export function BrandingLogo() {
 
         <ServiceSubNichesSection
           eyebrow="Deliverables"
-          heading="Sub-Niches & Brand Deliverables"
+          heading="What's inside a brand package"
           items={DELIVERABLES}
         />
 

@@ -1,82 +1,94 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Check, MessageCircle, X } from 'lucide-react';
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
-import { HairlineFigure } from '../components/ui/HairlineFigure';
-import {
-  BentoGrid,
-  BentoTile,
-  MOTION_EASE,
-  REVEAL_VIEWPORT,
-  StickyStack,
-  ZoomFrame,
-  useReducedMotion,
-} from '../lib/motion';
-import { SITE_CONFIG } from '../config/site';
+import { JUNXION_EASE, useReducedMotion } from '../components/MotionPrimitives';
+import { COORDINATES_LABEL, ServiceCrosshairs } from '../components/services/ServicePageParts';
+import { getWhatsappUrl, SITE_CONFIG } from '../config/site';
 import { trackEvent } from '../lib/analytics';
 
-const WHY_DIRECTLY_LED = [
+const HERO_METRICS = [
+  { value: '04', label: 'In-House Specialists' },
+  { value: '24h', label: 'Direct Replies' },
+  { value: 'Fixed', label: 'Written Quotes' },
+  { value: '100%', label: 'Full Ownership' },
+] as const;
+
+const MOHID_SKILLS = ['Custom Code', 'WordPress', 'Shopify', 'WhatsApp Systems'] as const;
+
+const SPECIALISTS = [
   {
-    num: '01',
-    title: 'Faster decisions.',
-    desc: 'Strategy, design, and engineering stay under one direction.',
+    name: 'Mehmad',
+    role: 'SEO Specialist',
+    image: '/images/team/mehmad.png',
+    alt: 'Mehmad — SEO Specialist at JUNXION Digital Studio',
+    bio: 'Directing on-page optimization, technical search architecture, and keyword strategy to outrank competition.',
+    skills: ['On-Page SEO', 'Off-Page SEO', 'Keywords'],
   },
   {
-    num: '02',
-    title: 'Clearer feedback.',
-    desc: 'Your notes go straight to the lead responsible for delivery.',
+    name: 'Mahroo',
+    role: 'Local SEO & Google Growth',
+    image: '/images/team/mahroo.png',
+    alt: 'Mahroo — Local SEO and Google Growth Specialist at JUNXION Digital Studio',
+    bio: 'Optimizing Google Business Profiles, Maps 3-pack rankings, and local search visibility for regional businesses.',
+    skills: ['Local SEO', 'Google Maps', 'GMB Growth'],
   },
   {
-    num: '03',
-    title: 'One accountable owner.',
-    desc: 'Direct visibility across architecture, interface design, and launch.',
+    name: 'Meerab',
+    role: 'Brand & Creative Designer',
+    image: '/images/team/meerab.png',
+    alt: 'Meerab — Brand and Creative Designer at JUNXION Digital Studio',
+    bio: 'Crafting memorable logo identities, complete brand kits, and high-retention AI UGC video ad creatives.',
+    skills: ['Logo Design', 'Brand Kits', 'AI UGC Ads'],
   },
 ] as const;
 
-const WRITTEN_AGREEMENTS = [
+const HOW_WE_WORK = [
   {
     num: '01',
-    title: 'Written scope before work starts',
-    desc: 'Pages, features, deliverables, and timeline confirmed in writing upfront.',
+    title: 'Fixed Written Quote',
+    desc: 'Clear scope, fixed pricing, and exact deliverables before any work begins.',
   },
   {
     num: '02',
-    title: 'Progress shared at agreed checkpoints',
-    desc: 'Live preview links shared at key stages so feedback happens early.',
+    title: 'Visual Preview',
+    desc: 'Approve clean visual previews and mobile layouts before the final build starts.',
   },
   {
     num: '03',
-    title: 'Reply within 24 hours',
-    desc: 'Clear answers on email or WhatsApp throughout your project.',
+    title: 'In-House Build',
+    desc: 'Code, SEO, and assets crafted entirely by our 4-person team under one roof.',
   },
   {
     num: '04',
-    title: 'You own the code and accounts at handover',
-    desc: 'Full source code, domains, and hosting accounts belong to you at launch.',
+    title: 'Clean Handover',
+    desc: 'Live launch with full 100% ownership of source code, domains, and accounts.',
   },
 ] as const;
 
-const STUDIO_GOOD_FIT = [
-  'You want a website or system built around clear business goals.',
-  'You value thoughtful design and clean engineering over shortcuts.',
-  'You prefer working directly with the person leading the project.',
-  'You can share timely feedback during project checkpoints.',
+const PROMISES = [
+  {
+    title: 'Direct Line',
+    desc: 'Talk directly to Mohid and the team—never an outsourced manager.',
+  },
+  {
+    title: 'Zero Outsourcing',
+    desc: 'Every pixel, keyword, and line of code is produced right here in our studio.',
+  },
+  {
+    title: '100% Ownership',
+    desc: 'You own every file, domain, and account from day one.',
+  },
 ] as const;
 
-const STUDIO_NOT_FIT = [
-  'Lowest price is the only deciding factor.',
-  'You want an off-the-shelf template with minor swaps.',
-  'You require large multi-department committees per review.',
-  'You need round-the-clock agency retainer staffing.',
-] as const;
-
-const STACK_PILLS = [
-  'React',
-  'Next.js',
-  'TypeScript',
+const TECH_STACK = [
+  'React & TypeScript',
   'Tailwind CSS',
-  'Supabase',
-  'WhatsApp Flows',
+  'WordPress',
+  'Shopify',
+  'Google Search & Maps',
+  'Cloudflare',
+  'WhatsApp Business',
 ] as const;
 
 const STUDIO_BREADCRUMB_SCHEMA = {
@@ -90,353 +102,433 @@ const STUDIO_BREADCRUMB_SCHEMA = {
 
 export function Studio() {
   const reducedMotion = useReducedMotion();
+  const whatsappHref =
+    getWhatsappUrl('Hi JUNXION, I would like to discuss a project directly with the team.') ??
+    SITE_CONFIG.whatsappDirectUrl;
 
   return (
-    <div className="bg-warmCanvas text-ink">
+    <div className="bg-ink text-pureWhite">
       <SeoHead
-        title="Studio | Direct Digital Craft — JUNXION Gujranwala"
-        description="Meet JUNXION Digital Studio in Gujranwala. Direct accountability, written scopes before kickoff, 24-hour replies, and full code ownership at handover."
+        title="Studio | Meet Our 4-Person In-House Team — JUNXION Gujranwala"
+        description="A tight-knit 4-person digital studio in Gujranwala engineering custom websites, Google SEO, and ad creatives directly with business owners. Zero outsourcing."
         jsonLd={STUDIO_BREADCRUMB_SCHEMA}
       />
 
-      {/* 1. HERO (Warm Canvas, Immediate Opacity 1 H1 + ScrubText statement) */}
-      <section className="relative bg-architectural-grid py-20 md:py-28 border-b border-borderNeutral">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="max-w-4xl">
-            <p className="font-mono text-xs uppercase tracking-technical text-ink/70 font-medium">
-              — Studio
-            </p>
-
-            <h1 className="font-display-hero mt-4 text-ink">
-              A clear point of contact from the first call to{' '}
-              <span className="font-serif italic font-normal text-ink underline decoration-electricLime decoration-4 underline-offset-4 lg:whitespace-nowrap">
-                launch day.
-              </span>
-            </h1>
-
-            <div className="mt-8 max-w-3xl">
-              <p className="font-display text-xl sm:text-2xl leading-[1.45] font-medium text-ink tracking-tight opacity-100">
-                JUNXION is a digital studio partnering with business owners to design and engineer
-                websites, online stores, web apps, brand systems, and WhatsApp automation with
-                direct accountability from kickoff to launch.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. DIRECT EXECUTION (#141512 Ink Sheet + Conduit Hairline + StickyStack) */}
-      <section className="rounded-t-[28px] md:rounded-t-[32px] bg-ink text-pureWhite py-16 md:py-24 relative overflow-x-clip">
+      {/* 1. HERO SECTION (Dark Obsidian #141512) */}
+      <section className="relative overflow-hidden bg-ink pb-14 pt-8 text-pureWhite sm:pb-20 sm:pt-12">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-0 h-[360px] w-[360px] rounded-full bg-electricLime/[0.06] blur-3xl"
+          className="bg-architectural-grid-dark pointer-events-none absolute inset-0 opacity-50"
         />
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-technical text-electricLime">
-                  — Why directly led
-                </p>
-                <h2 className="font-section-h2 mt-3 text-pureWhite">
-                  Direct execution, clear ownership.
-                </h2>
-                <p className="mt-4 text-base text-warmCanvas/80 leading-relaxed">
-                  One clear point of contact oversees strategy, interface design, and production
-                  engineering from start to launch.
-                </p>
-              </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-[10%] h-[420px] w-[420px] rounded-full bg-electricLime/[0.11] blur-[130px]"
+        />
+        <ServiceCrosshairs />
 
-              <div className="max-w-[380px]">
-                <HairlineFigure
-                  kind="conduit"
-                  borderless
-                  ariaLabel="Direct execution flow from discovery through launch"
-                />
-              </div>
-
-              {/* Engineering & Craft Standards Bar */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
-                {[
-                  'Custom React & TypeScript',
-                  'Mobile-First Responsive QA',
-                  'Direct 24h Communication',
-                  '100% Client-Owned Code & Accounts',
-                ].map((standard) => (
-                  <div
-                    key={standard}
-                    className="flex items-center gap-2 rounded-[14px] border border-warmCanvas/15 bg-softGraphite/70 px-3.5 py-2.5 text-xs font-medium text-pureWhite"
-                  >
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-electricLime" aria-hidden="true" />
-                    <span>{standard}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="lg:col-span-7">
-              <StickyStack
-                items={WHY_DIRECTLY_LED.map((item) => (
-                  <div
-                    key={item.num}
-                    className="rounded-[24px] md:rounded-[28px] border border-warmCanvas/15 bg-softGraphite p-7 sm:p-8 shadow-floating"
-                  >
-                    <span className="font-mono text-xs font-bold uppercase tracking-technical text-electricLime tabular-nums">
-                      {item.num}
-                    </span>
-                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-pureWhite mt-3">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2.5 text-base text-warmCanvas/85 leading-relaxed max-w-[54ch]">
-                      {item.desc}
-                    </p>
-                  </div>
-                ))}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. WRITTEN AGREEMENTS (Merged Single Authoritative Section — Pure White Overlapping Sheet) */}
-      <section className="rounded-t-[28px] md:rounded-t-[32px] bg-pureWhite py-16 md:py-24 border-b border-borderNeutral">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-8 md:mb-12">
-            <p className="font-mono text-xs uppercase tracking-technical text-ink/70">
-              — Working agreements
-            </p>
-            <h2 className="font-section-h2 mt-3 text-ink">
-              What you can hold us to in writing.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-2">
-            {WRITTEN_AGREEMENTS.map((item) => (
-              <div
-                key={item.num}
-                className="border-t border-borderNeutral py-6 flex items-start gap-4"
-              >
-                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-ink bg-electricLime text-ink">
-                  <Check className="h-3.5 w-3.5" strokeWidth={2.3} aria-hidden="true" />
-                </span>
-                <div>
-                  <h3 className="font-display text-lg sm:text-xl font-bold text-ink">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm sm:text-base text-ink/75 leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-6 border-t border-borderNeutral pt-5 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
-            <span className="font-mono text-xs uppercase tracking-technical text-ink font-semibold shrink-0">
-              What we do not do
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Top coordinate rail */}
+          <div className="mb-10 flex items-center justify-end">
+            <span className="font-mono text-[11px] tracking-[0.14em] text-pureWhite/45">
+              {COORDINATES_LABEL}
             </span>
-            <p className="text-sm text-ink/75">
-              No off-the-shelf template swaps · No surprise charges · No agency-held client logins ·
-              No ad account management
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. DIRECTOR PORTRAIT & TOOLKIT (Warm Canvas Sheet + ZoomFrame) */}
-      <section className="bg-warmCanvas py-16 md:py-24 border-b border-borderNeutral">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-5">
-              <div className="relative mx-auto max-w-[400px] lg:mx-0">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -inset-3 rounded-[32px] bg-electricLime/20 blur-2xl"
-                />
-                <ZoomFrame className="relative rounded-[24px] md:rounded-[28px] border border-ink bg-ink shadow-floating">
-                  <picture>
-                    <source
-                      type="image/avif"
-                      srcSet="/images/director-mohid-480.avif 480w, /images/director-mohid-960.avif 960w"
-                      sizes="(max-width: 1023px) 90vw, 400px"
-                    />
-                    <source
-                      type="image/webp"
-                      srcSet="/images/director-mohid-480.webp 480w, /images/director-mohid-960.webp 960w"
-                      sizes="(max-width: 1023px) 90vw, 400px"
-                    />
-                    <img
-                      src="/images/director-mohid-960.webp"
-                      alt="Mr. Mohid, Creative and Technical Director at JUNXION Digital Studio"
-                      width={960}
-                      height={1200}
-                      loading="lazy"
-                      decoding="async"
-                      className="aspect-[4/5] w-full object-cover object-top"
-                    />
-                  </picture>
-                  <div className="flex items-center justify-between gap-3 border-t border-warmCanvas/15 bg-ink px-6 pt-4 pb-5">
-                    <div>
-                      <p className="font-display text-base font-bold text-pureWhite leading-snug">
-                        {SITE_CONFIG.directorName}
-                      </p>
-                      <p className="text-xs text-warmCanvas/80 mt-0.5 leading-snug">
-                        Creative &amp; Technical Director
-                      </p>
-                    </div>
-                    <span
-                      aria-hidden="true"
-                      className="h-2.5 w-2.5 shrink-0 rounded-full bg-electricLime"
-                    />
-                  </div>
-                </ZoomFrame>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 space-y-6">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-technical text-ink/70">
-                  — Direction &amp; toolkit
-                </p>
-                <h2 className="font-section-h2 mt-3 text-ink">
-                  Built cleanly from architecture to launch.
-                </h2>
-                <p className="mt-4 text-base text-ink/75 leading-relaxed max-w-[60ch]">
-                  Every project combines structured UX planning, modern custom frontend code, and
-                  direct communication across Gujranwala and international time zones.
-                </p>
-              </div>
-
-              <div className="pt-2">
-                <p className="font-mono text-xs uppercase tracking-technical text-ink/70 mb-3">
-                  Core toolkit
-                </p>
-                <ul className="flex flex-wrap gap-2.5">
-                  {STACK_PILLS.map((tool, idx) => (
-                    <motion.li
-                      key={tool}
-                      initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={REVEAL_VIEWPORT}
-                      transition={{
-                        duration: reducedMotion ? 0 : 0.4,
-                        delay: reducedMotion ? 0 : idx * 0.045,
-                        ease: MOTION_EASE,
-                      }}
-                      className="rounded-full border border-borderNeutral bg-pureWhite px-4 py-2 font-display text-sm font-semibold text-ink"
-                    >
-                      {tool}
-                    </motion.li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. STUDIO FIT (Pure White Sheet) */}
-      <section className="rounded-t-[28px] md:rounded-t-[32px] bg-pureWhite py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-8 md:mb-12">
-            <p className="font-mono text-xs uppercase tracking-technical text-ink/70">
-              — Studio fit
-            </p>
-            <h2 className="font-section-h2 mt-3 text-ink">
-              Clear fit means better work.
-            </h2>
           </div>
 
-          <BentoGrid className="grid-cols-1 lg:grid-cols-2">
-            <BentoTile index={0} surface="paper" className="h-full space-y-5">
-              <span className="inline-block font-mono text-xs uppercase tracking-technical text-ink font-semibold px-3 py-1 rounded-full border border-ink bg-electricLime">
-                Ideal partnership
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 backdrop-blur-md">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-electricLime shadow-[0_0_8px_#D7F36A]"
+              />
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-pureWhite/85">
+                STUDIO · GUJRANWALA
               </span>
-              <h3 className="font-display text-xl sm:text-2xl font-bold text-ink">
-                A good fit if…
-              </h3>
-              <ul className="space-y-3.5 pt-3 border-t border-borderNeutral">
-                {STUDIO_GOOD_FIT.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm sm:text-base text-ink">
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-ink bg-electricLime text-ink">
-                      <Check className="h-3 w-3" strokeWidth={2.2} aria-hidden="true" />
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </BentoTile>
-
-            <BentoTile index={1} surface="paper" className="h-full space-y-5">
-              <span className="inline-block font-mono text-xs uppercase tracking-technical text-ink/70 font-medium px-3 py-1 rounded-full bg-warmCanvas border border-borderNeutral">
-                Not the right match
-              </span>
-              <h3 className="font-display text-xl sm:text-2xl font-bold text-ink">
-                Probably not a fit if…
-              </h3>
-              <ul className="space-y-3.5 pt-3 border-t border-borderNeutral">
-                {STUDIO_NOT_FIT.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-3 text-sm sm:text-base text-ink/75"
-                  >
-                    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-borderNeutral bg-warmCanvas text-ink">
-                      <X className="h-3 w-3" strokeWidth={2} aria-hidden="true" />
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </BentoTile>
-          </BentoGrid>
-        </div>
-      </section>
-
-      {/* 6. FULL-WIDTH CLOSING DARK CTA BAND */}
-      <section className="rounded-t-[28px] md:rounded-t-[32px] bg-ink text-pureWhite py-16 md:py-24 relative overflow-x-clip">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-1/2 h-[320px] w-[600px] -translate-x-1/2 rounded-full bg-electricLime/[0.06] blur-3xl"
-        />
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="lg:flex lg:items-end lg:justify-between lg:gap-12">
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-technical text-electricLime">
-                — Next step
-              </p>
-              <h2 className="font-display mt-3 text-[clamp(2.1rem,4.5vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.03em] text-pureWhite">
-                Ready to start your{' '}
-                <span className="font-serif italic font-normal text-electricLime">project?</span>
-              </h2>
-              <p className="mt-4 text-base text-warmCanvas/80 max-w-[54ch]">
-                Share what you need built for honest feedback and tailored next steps.
-              </p>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3 lg:mt-0 shrink-0">
+            <motion.h1
+              initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reducedMotion ? 0 : 0.65, ease: JUNXION_EASE }}
+              className="mt-5 font-display text-[clamp(2.55rem,5.4vw,4.5rem)] font-bold leading-[1.03] tracking-[-0.035em] text-pureWhite"
+            >
+              A tight-knit studio.
+              <br />
+              <span className="font-serif italic font-normal text-electricLime">
+                Zero outsourcing.
+              </span>
+            </motion.h1>
+
+            <motion.p
+              initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: reducedMotion ? 0 : 0.6,
+                delay: reducedMotion ? 0 : 0.08,
+                ease: JUNXION_EASE,
+              }}
+              className="mt-5 max-w-2xl text-[15px] leading-[1.65] text-pureWhite/70 sm:text-base"
+            >
+              A dedicated 4-person in-house team in Gujranwala engineering custom websites, Google
+              rankings, and ad creatives directly with business owners. No middlemen, no hidden
+              retainers.
+            </motion.p>
+
+            <motion.div
+              initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: reducedMotion ? 0 : 0.55,
+                delay: reducedMotion ? 0 : 0.14,
+                ease: JUNXION_EASE,
+              }}
+              className="mt-8 flex flex-wrap items-center gap-3"
+            >
               <Link
                 to="/contact"
-                onClick={() => trackEvent('cta_start_project', { location: 'studio_cta' })}
-                className="btn-shine-sweep group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-electricLime px-7 py-3 text-sm font-semibold text-ink transition-colors hover:bg-pureWhite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
+                onClick={() => trackEvent('cta_start_project', { location: 'studio_hero' })}
+                className="btn-shine-sweep group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-electricLime px-6 py-3 text-sm font-semibold text-ink shadow-limeGlow transition-colors hover:bg-pureWhite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
               >
-                <span>Start a Project</span>
-                <ArrowRight
-                  className="h-4 w-4 transition-transform group-hover:translate-x-[3px]"
-                  strokeWidth={1.8}
+                <span>Start Your Project</span>
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  strokeWidth={2}
                   aria-hidden="true"
                 />
               </Link>
 
               <a
-                href={SITE_CONFIG.whatsappDirectUrl}
+                href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackEvent('cta_whatsapp', { location: 'studio_cta' })}
-                className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-warmCanvas/25 bg-softGraphite px-6 py-3 text-sm font-semibold text-pureWhite transition-colors hover:border-electricLime hover:text-electricLime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
+                onClick={() => trackEvent('cta_whatsapp', { location: 'studio_hero' })}
+                className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-pureWhite transition-colors hover:border-electricLime/50 hover:text-electricLime focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime"
               >
-                <MessageCircle className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                <span>Message on WhatsApp</span>
+                <MessageCircle className="h-4 w-4" strokeWidth={1.8} aria-hidden="true" />
+                <span>Chat on WhatsApp</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 opacity-70 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
               </a>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Metrics Bar */}
+      <section className="border-y border-white/10 bg-[#181915]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 divide-y divide-white/[0.07] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+            {HERO_METRICS.map((m, idx) => (
+              <motion.div
+                key={m.label}
+                initial={reducedMotion ? false : { opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{
+                  duration: reducedMotion ? 0 : 0.45,
+                  delay: reducedMotion ? 0 : idx * 0.05,
+                  ease: JUNXION_EASE,
+                }}
+                className={`py-6 text-center sm:py-7 ${idx % 2 === 1 ? 'border-l border-white/[0.07] sm:border-l-0' : ''}`}
+              >
+                <p className="font-display text-2xl font-bold tracking-tight text-pureWhite sm:text-3xl">
+                  {m.value}
+                </p>
+                <p className="mt-1 text-xs font-medium text-pureWhite/55">{m.label}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 2. TEAM SECTION (Warm Cream #F4F1E9) */}
+      <section className="bg-warmCanvas py-16 text-ink sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/60">
+              — THE TEAM
+            </p>
+            <h2 className="mt-3 font-display text-[clamp(2rem,3.6vw,3.1rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+              Four specialists. One roof.
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-ink/70 sm:text-base">
+              We handle every line of code, pixel, and keyword together. You work directly with the
+              creators.
+            </p>
+          </div>
+
+          {/* Top Full-Width Founder Card — Muhammad Mohid */}
+          <motion.article
+            initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: reducedMotion ? 0 : 0.6, ease: JUNXION_EASE }}
+            className="group relative mt-10 overflow-hidden rounded-[26px] border border-white/10 bg-ink text-pureWhite shadow-floating"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-electricLime/[0.1] blur-[100px] transition-opacity duration-500 group-hover:opacity-100"
+            />
+            <div className="relative z-10 grid grid-cols-1 md:grid-cols-12">
+              {/* Waist-up Portrait */}
+              <div className="relative overflow-hidden bg-[#1b1c18] md:col-span-5">
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcSet="/images/director-mohid-480.avif 480w, /images/director-mohid-960.avif 960w"
+                    sizes="(max-width: 767px) 100vw, 42vw"
+                  />
+                  <source
+                    type="image/webp"
+                    srcSet="/images/director-mohid-480.webp 480w, /images/director-mohid-960.webp 960w"
+                    sizes="(max-width: 767px) 100vw, 42vw"
+                  />
+                  <img
+                    src="/images/director-mohid-960.webp"
+                    alt="Muhammad Mohid — Founder & Creative Technical Director at JUNXION Digital Studio"
+                    width={960}
+                    height={1304}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[4/5] h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02] md:aspect-auto md:min-h-[380px] lg:max-h-[440px]"
+                  />
+                </picture>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink/80 via-ink/25 to-transparent"
+                />
+                <div className="absolute bottom-4 right-4 rounded-[12px] border border-white/15 bg-ink/80 px-3.5 py-2 backdrop-blur-md">
+                  <p className="text-xs font-semibold leading-tight text-pureWhite">Direct Line</p>
+                  <p className="mt-0.5 text-[11px] leading-tight text-pureWhite/65">
+                    Led personally by Mohid
+                  </p>
+                </div>
+              </div>
+
+              {/* Bio & Skills */}
+              <div className="flex flex-col justify-center p-7 sm:p-10 md:col-span-7 lg:p-12">
+                <h3 className="font-display text-2xl font-bold tracking-tight text-pureWhite sm:text-3xl lg:text-[2.15rem]">
+                  Muhammad Mohid
+                </h3>
+                <p className="mt-1.5 text-sm font-medium text-electricLime/90">
+                  Founder &amp; Creative Technical Director
+                </p>
+                <p className="mt-4 max-w-xl text-sm leading-[1.7] text-pureWhite/70 sm:text-[15px]">
+                  Leading technical architecture, custom code, WordPress, Shopify, and WhatsApp
+                  automation. Scoping and managing every project personally from first message to
+                  handover.
+                </p>
+
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {MOHID_SKILLS.map((skill) => (
+                    <span
+                      key={skill}
+                      className="inline-flex items-center rounded-full border border-white/12 bg-white/[0.05] px-3.5 py-1.5 font-mono text-[11px] font-medium text-pureWhite/85"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </motion.article>
+
+          {/* 3-Column Specialists Row */}
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {SPECIALISTS.map((member, idx) => (
+              <motion.article
+                key={member.name}
+                initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: reducedMotion ? 0 : 0.55,
+                  delay: reducedMotion ? 0 : idx * 0.08,
+                  ease: JUNXION_EASE,
+                }}
+                className="group flex flex-col overflow-hidden rounded-[22px] border border-white/10 bg-ink text-pureWhite shadow-card transition-colors duration-300 hover:border-electricLime/40"
+              >
+                <div className="relative overflow-hidden bg-[#1b1c18]">
+                  <img
+                    src={member.image}
+                    alt={member.alt}
+                    width={895}
+                    height={1120}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[4/4.35] w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink to-transparent"
+                  />
+                </div>
+
+                <div className="flex flex-1 flex-col p-6 pt-5">
+                  <h3 className="font-display text-xl font-bold tracking-tight text-pureWhite">
+                    {member.name}
+                  </h3>
+                  <p className="mt-1 text-xs font-medium text-electricLime/85">{member.role}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-pureWhite/68">{member.bio}</p>
+
+                  <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
+                    {member.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="inline-flex items-center rounded-full border border-white/12 bg-white/[0.05] px-2.5 py-1 font-mono text-[10px] font-medium text-pureWhite/80"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. HOW WE WORK (Dark Obsidian #141512) */}
+      <section className="relative overflow-hidden bg-ink py-16 text-pureWhite sm:py-20 lg:py-24">
+        <div
+          aria-hidden="true"
+          className="bg-architectural-grid-dark pointer-events-none absolute inset-0 opacity-45"
+        />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-electricLime/90">
+              — PROCESS
+            </p>
+            <h2 className="mt-3 font-display text-[clamp(2rem,3.6vw,3.1rem)] font-bold leading-[1.08] tracking-[-0.03em] text-pureWhite">
+              Simple, written, and transparent.
+            </h2>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
+            {HOW_WE_WORK.map((step, idx) => (
+              <motion.div
+                key={step.num}
+                initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{
+                  duration: reducedMotion ? 0 : 0.5,
+                  delay: reducedMotion ? 0 : idx * 0.06,
+                  ease: JUNXION_EASE,
+                }}
+                className="group relative overflow-hidden rounded-[20px] border border-white/10 bg-white/[0.03] p-7 transition-colors duration-300 hover:border-electricLime/40 sm:p-8"
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-electricLime/[0.09] blur-[60px] transition-opacity duration-300 group-hover:bg-electricLime/[0.15]"
+                />
+                <span className="relative font-mono text-2xl font-bold tracking-tight text-electricLime/90 tabular-nums">
+                  {step.num}
+                </span>
+                <h3 className="relative mt-4 font-display text-xl font-bold text-pureWhite sm:text-2xl">
+                  {step.title}
+                </h3>
+                <p className="relative mt-2.5 max-w-md text-sm leading-relaxed text-pureWhite/68 sm:text-[15px]">
+                  {step.desc}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. PROMISES & TOOLS (Pure White #FFFFFF) */}
+      <section className="border-t border-borderNeutral bg-pureWhite py-16 text-ink sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 divide-y divide-borderNeutral md:grid-cols-3 md:divide-x md:divide-y-0">
+            {PROMISES.map((item, idx) => (
+              <motion.div
+                key={item.title}
+                initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{
+                  duration: reducedMotion ? 0 : 0.45,
+                  delay: reducedMotion ? 0 : idx * 0.06,
+                  ease: JUNXION_EASE,
+                }}
+                className={`py-6 md:py-2 ${
+                  idx === 0 ? 'md:pr-8' : idx === 1 ? 'md:px-8' : 'md:pl-8'
+                }`}
+              >
+                <h3 className="font-display text-lg font-bold text-ink sm:text-xl">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink/70">{item.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-2.5 border-t border-borderNeutral pt-10">
+            {TECH_STACK.map((tech, idx) => (
+              <motion.span
+                key={tech}
+                initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{
+                  duration: reducedMotion ? 0 : 0.35,
+                  delay: reducedMotion ? 0 : idx * 0.035,
+                  ease: JUNXION_EASE,
+                }}
+                className="inline-flex items-center rounded-full bg-ink px-4 py-2 font-mono text-[11px] font-medium text-pureWhite"
+              >
+                {tech}
+              </motion.span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. CTA BANNER (Electric Lime #D7F36A) */}
+      <section className="bg-electricLime py-14 text-ink sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <h2 className="font-display text-[clamp(1.85rem,3.4vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
+                Ready to work directly with the team building your site?
+              </h2>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink/75 sm:text-[15px]">
+                Tell us about your project or chat on WhatsApp. We reply within 24 hours with a
+                clear fixed quote.
+              </p>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="rounded-[24px] border border-ink/10 bg-ink p-6 text-pureWhite shadow-floating sm:p-7">
+                <Link
+                  to="/contact"
+                  onClick={() => trackEvent('cta_start_project', { location: 'studio_bottom_cta' })}
+                  className="btn-shine-sweep group flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-pureWhite px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-electricLime"
+                >
+                  <span>Get Free Written Quote</span>
+                  <ArrowUpRight
+                    className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
+                </Link>
+
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => trackEvent('cta_whatsapp', { location: 'studio_bottom_cta' })}
+                  className="mt-3 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-2.5 text-sm font-semibold text-pureWhite transition-colors hover:border-electricLime/50 hover:text-electricLime"
+                >
+                  <span>Chat on WhatsApp</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 opacity-80" strokeWidth={1.8} aria-hidden="true" />
+                </a>
+
+                <p className="mt-4 text-center font-mono text-[11px] text-pureWhite/55">
+                  {SITE_CONFIG.email} · {SITE_CONFIG.whatsappDisplay}
+                </p>
+              </div>
             </div>
           </div>
         </div>

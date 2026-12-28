@@ -1,6 +1,6 @@
 import { type ReactNode, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
@@ -270,10 +270,14 @@ export function ServiceSubNichesSection({
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
-          {items.map((item) => (
-            <article
+          {items.map((item, idx) => (
+            <motion.article
               key={item.num}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-[26px] border border-white/12 bg-white/[0.035] p-6 backdrop-blur-xl transition-[border-color,box-shadow,transform] duration-300 ease-out hover:-translate-y-1 hover:border-electricLime/55 hover:shadow-[0_0_36px_-10px_rgba(215,243,106,0.22)] sm:p-7"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.18 }}
+              transition={{ duration: 0.45, delay: idx * 0.06, ease: JUNXION_EASE }}
+              className="group relative flex flex-col justify-between overflow-hidden rounded-[26px] border border-white/12 bg-white/[0.035] p-6 backdrop-blur-xl transition-[border-color,box-shadow,transform] duration-300 ease-out hover:-translate-y-1 hover:border-electricLime/55 hover:shadow-[0_0_38px_-10px_rgba(215,243,106,0.24)] sm:p-7"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -285,12 +289,12 @@ export function ServiceSubNichesSection({
                 <h3 className="mt-4 font-display text-xl font-bold tracking-tight text-pureWhite sm:text-2xl">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-pureWhite/66">
+                <p className="mt-2 text-sm leading-relaxed text-pureWhite/68">
                   {item.description}
                 </p>
               </div>
               {item.visual && <div className="mt-5">{item.visual}</div>}
-            </article>
+            </motion.article>
           ))}
         </div>
       </div>
@@ -338,10 +342,14 @@ export function ServiceFeaturesCreamSection({
             columns === 2 ? 'md:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-4'
           }`}
         >
-          {features.map(({ icon: Icon, title, description }) => (
-            <div
+          {features.map(({ icon: Icon, title, description }, idx) => (
+            <motion.div
               key={title}
-              className="rounded-[24px] border border-ink/12 bg-pureWhite p-6 shadow-[0_14px_32px_-24px_rgba(20,21,18,0.22)] transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-ink/35"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.4, delay: idx * 0.055, ease: JUNXION_EASE }}
+              className="rounded-[24px] border border-ink/12 bg-pureWhite p-6 shadow-[0_14px_32px_-24px_rgba(20,21,18,0.22)] transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-1 hover:border-ink/35 hover:shadow-[0_20px_40px_-24px_rgba(20,21,18,0.3)]"
             >
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ink text-electricLime">
                 <Icon className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
@@ -349,8 +357,8 @@ export function ServiceFeaturesCreamSection({
               <h3 className="mt-5 font-display text-lg font-bold tracking-tight text-ink">
                 {title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink/68">{description}</p>
-            </div>
+              <p className="mt-2 text-sm leading-relaxed text-ink/70">{description}</p>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -403,10 +411,14 @@ export function ServiceTimelineSection({
               steps.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-4'
             }`}
           >
-            {steps.map((step) => (
-              <li
+            {steps.map((step, idx) => (
+              <motion.li
                 key={step.num}
-                className="relative rounded-2xl border border-white/12 bg-white/[0.035] p-5 backdrop-blur-xl transition-colors hover:border-electricLime/45"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: idx * 0.06, ease: JUNXION_EASE }}
+                className="relative rounded-2xl border border-white/12 bg-white/[0.035] p-5 backdrop-blur-xl transition-[border-color,transform] duration-200 hover:-translate-y-1 hover:border-electricLime/50"
               >
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-electricLime/50 bg-ink font-mono text-xs font-bold text-electricLime">
                   {step.num}
@@ -414,10 +426,10 @@ export function ServiceTimelineSection({
                 <h3 className="mt-4 font-display text-base font-bold text-pureWhite">
                   {step.title}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-pureWhite/64 sm:text-[13px]">
+                <p className="mt-1.5 text-xs leading-relaxed text-pureWhite/66 sm:text-[13px]">
                   {step.description}
                 </p>
-              </li>
+              </motion.li>
             ))}
           </ol>
         </div>
@@ -486,9 +498,19 @@ export function ServiceFaqSection({
                     )}
                   </span>
                 </button>
-                {isOpen && (
-                  <p className="px-5 pb-4 text-sm leading-relaxed text-ink/72">{item.a}</p>
-                )}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.22, ease: JUNXION_EASE }}
+                      className="overflow-hidden"
+                    >
+                      <p className="px-5 pb-4 text-sm leading-relaxed text-ink/72">{item.a}</p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}

@@ -1,4 +1,5 @@
-import { BookOpen, Globe, ShieldCheck, Video } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { BatteryCharging, BookOpen, Globe, ShieldCheck, Signal, Video, Wifi } from 'lucide-react';
 import { SeoHead } from '../../components/SeoHead';
 import {
   ServiceFaqSection,
@@ -59,22 +60,51 @@ function WordpressHeroStage() {
           </div>
         </div>
 
-        {/* Mobile Live Preview */}
-        <div className="mx-auto w-[184px] rounded-[30px] bg-gradient-to-b from-zinc-500 to-zinc-800 p-[2px] shadow-[0_24px_48px_rgba(0,0,0,0.75)] md:col-span-4">
-          <div className="rounded-[28px] border-[3px] border-black bg-[#F4F1E9] p-3 text-ink">
-            <div className="mx-auto h-3 w-12 rounded-full bg-black" />
-            <p className="mt-3 font-mono text-[8px] font-bold uppercase tracking-wider text-ink/55">
-              Live Mobile View
-            </p>
-            <p className="mt-1 font-display text-sm font-bold leading-snug">
-              Editable business website.
-            </p>
-            <div className="mt-2.5 h-16 rounded-xl bg-ink/10" />
-            <div className="mt-2.5 rounded-full bg-ink py-1.5 text-center text-[10px] font-bold text-electricLime">
-              Call or WhatsApp
+        {/* Tall Realistic 3D Titanium Mobile Live Preview */}
+        <motion.div
+          animate={{ y: [0, -8, 0] }}
+          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+          style={{ transform: 'perspective(1100px) rotateY(-8deg) rotate(1.5deg)' }}
+          className="relative mx-auto h-[412px] w-[202px] rounded-[36px] bg-gradient-to-b from-zinc-400 via-zinc-700 to-zinc-600 p-[2px] shadow-[16px_28px_60px_rgba(0,0,0,0.82)] md:col-span-4"
+        >
+          <span aria-hidden="true" className="absolute -left-[3px] top-[76px] h-5 w-[3px] rounded-l bg-zinc-500" />
+          <span aria-hidden="true" className="absolute -left-[3px] top-[108px] h-9 w-[3px] rounded-l bg-zinc-500" />
+          <span aria-hidden="true" className="absolute -right-[3px] top-[120px] h-12 w-[3px] rounded-r bg-zinc-500" />
+          <div className="flex h-full flex-col justify-between overflow-hidden rounded-[34px] border-[4px] border-black bg-[#F4F1E9] p-3 text-ink">
+            <div>
+              <div className="flex items-center justify-between px-1 text-[8.5px] font-bold">
+                <span>9:41</span>
+                <span className="h-3 w-12 rounded-full bg-black" />
+                <span className="flex items-center gap-0.5" aria-hidden="true">
+                  <Signal className="h-2.5 w-2.5" />
+                  <Wifi className="h-2.5 w-2.5" />
+                  <BatteryCharging className="h-3 w-3" />
+                </span>
+              </div>
+              <p className="mt-4 font-mono text-[8px] font-bold uppercase tracking-wider text-ink/55">
+                Live Mobile View
+              </p>
+              <p className="mt-1 font-display text-base font-bold leading-tight">
+                Editable business website.
+              </p>
+              <div className="mt-3 h-28 rounded-xl border border-ink/10 bg-gradient-to-br from-ink/10 to-electricLime/35 p-2.5">
+                <span className="inline-block rounded-full bg-ink px-2 py-0.5 font-mono text-[7px] font-bold text-electricLime">
+                  Block Ready
+                </span>
+              </div>
+              <div className="mt-2.5 space-y-1.5">
+                <div className="h-2.5 w-3/4 rounded-full bg-ink/15" />
+                <div className="h-2 w-1/2 rounded-full bg-ink/10" />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <div className="rounded-full bg-ink py-2 text-center text-[10px] font-bold text-electricLime">
+                Call or WhatsApp
+              </div>
+              <div className="mx-auto h-1 w-16 rounded-full bg-ink/25" aria-hidden="true" />
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

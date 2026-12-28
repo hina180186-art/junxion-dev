@@ -185,37 +185,73 @@ const SERVICES_SCHEMA = {
 
 function IsometricServiceHubGraphic() {
   const tiles = [
-    { icon: Code2, active: false },
-    { icon: Globe, active: false },
-    { icon: ShoppingBag, active: false },
-    { icon: Search, active: true },
-    { icon: Sparkles, active: false },
-    { icon: Palette, active: false },
+    { icon: Code2, label: 'Custom Code', to: '/services/custom-websites', active: false },
+    { icon: Globe, label: 'WordPress', to: '/services/wordpress-websites', active: false },
+    { icon: ShoppingBag, label: 'Shopify', to: '/services/shopify-stores', active: false },
+    { icon: Search, label: 'SEO Growth', to: '/services/seo-google-growth', active: true },
+    { icon: Sparkles, label: 'AI UGC Ads', to: '/services/ai-ugc-ads', active: false },
+    { icon: Palette, label: 'Branding', to: '/services/branding-logo', active: false },
   ];
 
   return (
-    <div className="relative mx-auto flex h-[300px] w-full max-w-[440px] items-center justify-center sm:h-[360px]">
+    <div className="relative mx-auto flex h-[320px] w-full max-w-[460px] flex-col items-center justify-center sm:h-[390px]">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute h-[280px] w-[280px] rounded-full bg-electricLime/[0.16] blur-[90px]"
+        className="pointer-events-none absolute h-[300px] w-[300px] rounded-full bg-electricLime/[0.16] blur-[95px]"
       />
       <div
-        className="grid grid-cols-3 gap-3 sm:gap-4"
-        style={{ transform: 'perspective(900px) rotateX(48deg) rotateZ(-36deg)' }}
+        className="grid grid-cols-3 gap-4 sm:gap-5"
+        style={{
+          transform: 'perspective(1100px) rotateX(50deg) rotateZ(-34deg)',
+          transformStyle: 'preserve-3d',
+        }}
       >
-        {tiles.map(({ icon: Icon, active }, i) => (
-          <div
-            key={i}
-            className={`flex h-20 w-20 items-center justify-center rounded-2xl border backdrop-blur-xl transition-transform duration-300 sm:h-24 sm:w-24 ${
-              active
-                ? 'border-electricLime bg-electricLime/25 text-electricLime shadow-[0_0_40px_rgba(215,243,106,0.45)]'
-                : 'border-white/15 bg-white/[0.06] text-pureWhite/80 shadow-[0_20px_40px_rgba(0,0,0,0.5)]'
-            }`}
+        {tiles.map(({ icon: Icon, label, to, active }, idx) => (
+          <Link
+            key={label}
+            to={to}
+            aria-label={`Open ${label} service`}
+            className="group relative block h-20 w-20 outline-none sm:h-[104px] sm:w-[104px]"
+            style={{ transformStyle: 'preserve-3d' }}
           >
-            <Icon className="h-8 w-8 sm:h-9 sm:w-9" strokeWidth={1.6} aria-hidden="true" />
-          </div>
+            {/* Extruded 3D Shadow Floor */}
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 rounded-2xl bg-black/70 blur-md transition-all duration-300 ease-out group-hover:translate-y-2 group-hover:bg-electricLime/35 group-hover:blur-lg"
+              style={{ transform: 'translateZ(-16px)' }}
+            />
+            {/* Extruded 3D Side Thickness Plate */}
+            <span
+              aria-hidden="true"
+              className={`absolute inset-0 rounded-2xl border transition-all duration-300 ease-out ${
+                active
+                  ? 'border-electricLime/60 bg-[#2A3317]'
+                  : 'border-white/10 bg-[#1B1E18] group-hover:border-electricLime/50 group-hover:bg-[#2A3317]'
+              }`}
+              style={{ transform: 'translateZ(-8px) translateY(5px)' }}
+            />
+            {/* Main Lifting 3D Top Face */}
+            <motion.span
+              animate={{ y: [0, idx % 2 === 0 ? -3 : 2, 0] }}
+              transition={{ duration: 4 + idx * 0.4, repeat: Infinity, ease: 'easeInOut' }}
+              className={`relative flex h-full w-full flex-col items-center justify-center gap-1 rounded-2xl border backdrop-blur-xl transition-all duration-300 ease-out group-hover:-translate-y-4 group-hover:border-electricLime group-hover:bg-electricLime group-hover:text-ink group-hover:shadow-[0_24px_48px_-8px_rgba(215,243,106,0.55)] ${
+                active
+                  ? 'border-electricLime bg-gradient-to-br from-electricLime/30 via-[#222B14] to-[#11130D] text-electricLime shadow-[0_0_40px_rgba(215,243,106,0.38)]'
+                  : 'border-white/20 bg-gradient-to-br from-white/[0.12] via-[#1B1E18] to-[#0D0E0B] text-pureWhite/85 shadow-[0_18px_36px_rgba(0,0,0,0.65)]'
+              }`}
+              style={{ transformStyle: 'preserve-3d' }}
+            >
+              <Icon className="h-7 w-7 sm:h-8 sm:w-8" strokeWidth={1.7} aria-hidden="true" />
+              <span className="font-mono text-[8px] font-bold uppercase tracking-wider opacity-80 sm:text-[8.5px]">
+                {label.split(' ')[0]}
+              </span>
+            </motion.span>
+          </Link>
         ))}
       </div>
+      <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.16em] text-pureWhite/45">
+        Hover or click any 3D block to explore
+      </p>
     </div>
   );
 }
@@ -263,7 +299,7 @@ export function Services() {
                     className="h-2 w-2 rounded-full bg-electricLime shadow-[0_0_10px_rgba(215,243,106,0.9)]"
                   />
                   <span className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-pureWhite/90">
-                    Our Services · Clear Scope · Zero Fluff
+                    Our Services · Clear Scope
                   </span>
                 </div>
 
@@ -278,8 +314,8 @@ export function Services() {
                 </h1>
 
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-pureWhite/74 sm:text-lg">
-                  From custom-coded websites and Shopify stores to SEO and video ads — every
-                  service is scoped clearly upfront with direct WhatsApp support.
+                  Websites, online stores, Google SEO, video ads, and brand design — each scoped
+                  clearly with a fixed written quote and direct WhatsApp support.
                 </p>
 
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -338,7 +374,7 @@ export function Services() {
                   className="mt-2 font-display font-bold tracking-[-0.03em] text-pureWhite"
                   style={{ fontSize: 'clamp(1.9rem, 3.8vw, 3rem)', lineHeight: 1.08 }}
                 >
-                  6 Services Bento Grid
+                  Choose the service you need
                 </h2>
               </div>
               <span className="hidden font-mono text-[11px] tracking-[0.16em] text-pureWhite/40 sm:inline">
