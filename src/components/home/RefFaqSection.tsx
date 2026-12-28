@@ -87,7 +87,13 @@ export function RefFaqSection() {
       </span>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
+        <motion.div
+          initial={reducedMotion ? false : { opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: reducedMotion ? 0 : 0.62, ease: [0.16, 1, 0.3, 1] }}
+          className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-14"
+        >
           {/* LEFT: Sticky Heading + Ask on WhatsApp button */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-ink/65">
@@ -186,7 +192,7 @@ export function RefFaqSection() {
               );
             })}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Check, MessageCircle, ShoppingBag } from 'lucide-react';
-import { useReducedMotion } from '../MotionPrimitives';
+import { SpotlightCard } from '../MotionPrimitives';
 
 interface ComingSoonSlot {
   num: string;
@@ -104,7 +103,6 @@ function SlotPreview({ preview }: { preview: ComingSoonSlot['preview'] }) {
 
 export function RefPortfolioSection() {
   const [activeSlot, setActiveSlot] = useState<string | null>(null);
-  const reducedMotion = useReducedMotion();
 
   return (
     <section
@@ -147,18 +145,17 @@ export function RefPortfolioSection() {
 
         {/* 3 Sleek Dark-Glass "Coming soon" Cards */}
         <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {PORTFOLIO_SLOTS.map((slot) => {
+          {PORTFOLIO_SLOTS.map((slot, idx) => {
             const isOpen = activeSlot === slot.num;
             return (
-              <motion.article
+              <SpotlightCard
                 key={slot.num}
-                transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-[24px] border bg-white/[0.04] p-6 backdrop-blur-xl transition-[transform,border-color,box-shadow] duration-300 ${
+                delay={idx * 0.09}
+                className={`group flex flex-col justify-between rounded-[24px] border bg-white/[0.04] p-6 backdrop-blur-xl ${
                   isOpen
-                    ? '-translate-y-2 border-electricLime/70 shadow-[0_24px_54px_-16px_rgba(0,0,0,0.6),0_0_32px_rgba(215,243,106,0.22)]'
-                    : 'border-white/10 hover:-translate-y-2 hover:border-electricLime/70 hover:shadow-[0_24px_54px_-16px_rgba(0,0,0,0.6),0_0_32px_rgba(215,243,106,0.22)] focus-within:-translate-y-2 focus-within:border-electricLime/70'
+                    ? 'border-electricLime/70 shadow-[0_24px_54px_-16px_rgba(0,0,0,0.6),0_0_32px_rgba(215,243,106,0.22)]'
+                    : 'border-white/10 hover:border-electricLime/70'
                 }`}
-                style={reducedMotion ? { transform: 'none' } : undefined}
               >
                 <button
                   type="button"
@@ -206,7 +203,7 @@ export function RefPortfolioSection() {
                     <ArrowRight className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
                   </Link>
                 </div>
-              </motion.article>
+              </SpotlightCard>
             );
           })}
         </div>

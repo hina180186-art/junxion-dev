@@ -16,7 +16,7 @@ import {
   Wifi,
 } from 'lucide-react';
 import { ElasticAnchor } from '../ui/ElasticButton';
-import { useReducedMotion } from '../MotionPrimitives';
+import { HeroLineRise, JUNXION_EASE, useReducedMotion } from '../MotionPrimitives';
 import { getWhatsappUrl } from '../../config/site';
 import { trackEvent } from '../../lib/analytics';
 
@@ -75,8 +75,8 @@ export function RefHeroSection() {
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
-  const phoneY = useTransform(scrollYProgress, [0, 1], [0, -24]);
-  const phoneRotate = useTransform(scrollYProgress, [0, 1], [2.5, 0]);
+  const phoneY = useTransform(scrollYProgress, [0, 1], [0, 64]);
+  const phoneRotate = useTransform(scrollYProgress, [0, 1], [2, -2.5]);
 
   const whatsappHref =
     getWhatsappUrl('Hi JUNXION, we would like to discuss a website or WhatsApp flow.') ??
@@ -113,7 +113,12 @@ export function RefHeroSection() {
       <div className="relative z-10 mx-auto my-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-4 pb-6 pt-5 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pb-6 lg:pt-2">
         {/* LEFT COLUMN */}
         <div className="lg:col-span-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 backdrop-blur-xl">
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 18, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.55, ease: JUNXION_EASE }}
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 backdrop-blur-xl"
+          >
             <span
               className="h-2 w-2 shrink-0 rounded-full bg-electricLime shadow-[0_0_10px_rgba(215,243,106,0.9)]"
               aria-hidden="true"
@@ -121,31 +126,44 @@ export function RefHeroSection() {
             <span className="font-mono text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.14em] text-pureWhite/90">
               Web Design &amp; Automation · Gujranwala
             </span>
-          </div>
+          </motion.div>
 
           <h1
             id="hero-heading"
             className="mt-5 font-display font-bold tracking-[-0.035em] text-pureWhite leading-[1.03]"
             style={{ fontSize: 'clamp(2.35rem, 5vw, 4.3rem)' }}
           >
-            Customers find you. Then they{' '}
-            <span className="font-serif font-normal italic tracking-[-0.015em] text-electricLime underline decoration-electricLime/70 decoration-2 underline-offset-[6px]">
-              message you.
-            </span>
+            <HeroLineRise delay={0.04}>Customers find you.</HeroLineRise>
+            <HeroLineRise delay={0.12}>
+              Then they{' '}
+              <span className="font-serif font-normal italic tracking-[-0.015em] text-electricLime underline decoration-electricLime/70 decoration-2 underline-offset-[6px]">
+                message you.
+              </span>
+            </HeroLineRise>
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-pureWhite/78 sm:text-lg">
+          <motion.p
+            initial={reducedMotion ? false : { opacity: 0, y: 24, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.65, delay: 0.22, ease: JUNXION_EASE }}
+            className="mt-5 max-w-xl text-base leading-relaxed text-pureWhite/78 sm:text-lg"
+          >
             Fast, clear websites and WhatsApp flows built for shops, clinics, gyms, and restaurants.
-          </p>
+          </motion.p>
 
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 24, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.65, delay: 0.32, ease: JUNXION_EASE }}
+            className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center"
+          >
             <ElasticAnchor
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               tone="lime"
               size="lg"
-              className="w-full sm:w-auto"
+              className="btn-shine-sweep w-full transition-transform hover:scale-[1.03] active:scale-[0.95] sm:w-auto"
               onClick={() => trackEvent('cta_whatsapp', { location: 'hero_primary' })}
             >
               <span>Chat on WhatsApp</span>
@@ -156,12 +174,12 @@ export function RefHeroSection() {
               href="#services-bento"
               tone="glass-dark"
               size="lg"
-              className="w-full sm:w-auto"
+              className="w-full transition-transform hover:scale-[1.03] active:scale-[0.95] sm:w-auto"
             >
               <span>See our services</span>
               <ArrowRight className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />
             </ElasticAnchor>
-          </div>
+          </motion.div>
         </div>
 
         {/* RIGHT COLUMN: Realistic Dark-Titanium iPhone + Luminous Halo + Clean Side Stack */}
@@ -187,30 +205,30 @@ export function RefHeroSection() {
             </div>
 
             {/* Subtle Example pill pinned top-left outside phone bezel */}
-            <span className="absolute -left-2 top-3 z-30 rounded-full border border-white/15 bg-ink/85 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-pureWhite/80 backdrop-blur-md sm:-left-7">
+            <span className="absolute -left-6 top-3 z-30 rounded-full border border-white/15 bg-ink/85 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-pureWhite/80 backdrop-blur-md sm:-left-12">
               Example
             </span>
 
+            {/* Outer wrapper drives scroll parallax (-40px -> +40px); inner wrapper drives infinite float */}
+            <motion.div
+              style={reducedMotion ? undefined : { y: phoneY, rotate: phoneRotate }}
+              className="relative z-20"
+            >
             {/* Realistic Tall 3D Dark-Titanium Smartphone Showcase (~19.5:9 authentic proportion) */}
             <motion.div
-              style={
-                reducedMotion
-                  ? { transform: 'perspective(1200px) rotateY(-6deg) rotateX(1.5deg)' }
-                  : {
-                      y: phoneY,
-                      rotate: phoneRotate,
-                      transformPerspective: 1200,
-                      rotateY: -6,
-                      rotateX: 1.5,
-                    }
-              }
-              animate={reducedMotion ? undefined : { y: [0, -6, 0] }}
+              initial={reducedMotion ? false : { opacity: 0, scale: 0.92, y: 30 }}
+              animate={reducedMotion ? undefined : { opacity: 1, scale: 1, y: [0, -10, 0] }}
               transition={
                 reducedMotion
                   ? undefined
-                  : { duration: 5.5, repeat: Infinity, ease: 'easeInOut' }
+                  : {
+                      opacity: { duration: 0.7, ease: JUNXION_EASE },
+                      scale: { duration: 0.75, ease: JUNXION_EASE },
+                      y: { duration: 4.5, repeat: Infinity, ease: 'easeInOut' },
+                    }
               }
-              className="relative z-20 h-[524px] w-[254px] rounded-[46px] bg-gradient-to-b from-zinc-400/90 via-zinc-700 to-zinc-500/85 p-[2px] shadow-[14px_28px_68px_rgba(0,0,0,0.82),inset_0_1px_1px_rgba(255,255,255,0.35)] sm:h-[558px] sm:w-[270px]"
+              style={{ transform: 'perspective(1200px) rotateY(-6deg) rotateX(1.5deg)' }}
+              className="relative h-[524px] w-[254px] rounded-[46px] bg-gradient-to-b from-zinc-400/90 via-zinc-700 to-zinc-500/85 p-[2px] shadow-[14px_28px_68px_rgba(0,0,0,0.82),inset_0_1px_1px_rgba(255,255,255,0.35)] sm:h-[558px] sm:w-[270px]"
             >
               {/* Physical titanium side buttons — Left (Action + Volume Up/Down) */}
               <span
@@ -407,6 +425,7 @@ export function RefHeroSection() {
                 </div>
               </motion.div>
             </motion.div>
+            </motion.div>
           </div>
 
           {/* 3 Promise Pills stacked cleanly in a vertical column to the right (ZERO overlap) */}
@@ -433,7 +452,7 @@ export function RefHeroSection() {
           aria-hidden="true"
           className="absolute inset-x-[-6%] top-1/2 -translate-y-1/2 rotate-[2deg] border-y border-white/10 bg-[#23251F]/75 py-2 opacity-65"
         >
-          <div className="animate-lime-marquee flex items-center">
+          <div className="animate-lime-marquee-reverse flex items-center">
             {[0, 1].map((dup) => (
               <div key={dup} className="flex shrink-0 items-center gap-8 pr-8">
                 {RIBBON_ITEMS.map((item) => (

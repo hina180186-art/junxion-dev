@@ -2,6 +2,7 @@ import {
   ReactNode,
   RefObject,
   useEffect,
+  useRef,
   useState,
   useSyncExternalStore,
   MouseEvent as ReactMouseEvent,
@@ -14,8 +15,8 @@ import {
   useSpring,
 } from 'framer-motion';
 
-export const JUNXION_EASE = [0.22, 1, 0.36, 1] as const;
-export const MOTION_EASE_OUT = [0.22, 1, 0.36, 1] as const;
+export const JUNXION_EASE = [0.16, 1, 0.3, 1] as const;
+export const MOTION_EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
 export function useReducedMotion(): boolean {
   return Boolean(useFramerReducedMotion());
@@ -447,9 +448,9 @@ export function RouteTransition({
   return (
     <motion.div
       key={routeKey}
-      initial={{ opacity: 0.96 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.18, ease: JUNXION_EASE }}
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.25, ease: JUNXION_EASE }}
     >
       {children}
     </motion.div>
@@ -457,14 +458,14 @@ export function RouteTransition({
 }
 
 /**
- * Thin 2px electric-lime reading progress hairline fixed at the top edge (GPU scaleX only).
+ * Thin 3px glowing electric-lime reading progress bar fixed at top edge (GPU scaleX only).
  */
 export function ReadingProgressBar() {
   const prefersReduced = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const smoothScale = useSpring(scrollYProgress, {
-    stiffness: 220,
-    damping: 32,
+    stiffness: 180,
+    damping: 26,
     restDelta: 0.001,
   });
 
@@ -474,13 +475,13 @@ export function ReadingProgressBar() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX: smoothScale, transformOrigin: '0% 50%' }}
-      className="pointer-events-none fixed left-0 right-0 top-0 z-[70] h-[2px] bg-[#D7F36A]"
+      className="pointer-events-none fixed left-0 right-0 top-0 z-[70] h-[3px] bg-[#D7F36A] shadow-[0_0_12px_rgba(215,243,106,0.8)]"
     />
   );
 }
 
 /**
- * Masked hero headline rise helper (y: 16 -> 0, opacity: 0 -> 1, GPU-only, CLS = 0).
+ * Bold masked hero headline rise (y: "110%" -> "0%", opacity: 0 -> 1, 0.7s ease-out).
  */
 export function HeroLineRise({
   children,
@@ -497,11 +498,11 @@ export function HeroLineRise({
   }
 
   return (
-    <span className="block overflow-hidden pb-1">
+    <span className="block overflow-hidden pb-1.5 pt-0.5">
       <motion.span
-        initial={{ y: 16, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.4, delay, ease: MOTION_EASE_OUT }}
+        initial={{ y: '110%', opacity: 0 }}
+        animate={{ y: '0%', opacity: 1 }}
+        transition={{ duration: 0.7, delay, ease: JUNXION_EASE }}
         className={`block ${className}`}
       >
         {children}
@@ -511,16 +512,75 @@ export function HeroLineRise({
 }
 
 /**
- * Dark obsidian card with:
- * - Desktop (`@media (hover: hover)` fine pointer): subtle radial electric-lime cursor spotlight + crisp -2px lift.
- * - Mobile (`<1024px` touch): IntersectionObserver / whileInView active border highlight (#D7F36A/40) as you scroll past.
- * - Staggered scroll entrance (y: 14 -> 0, scale: 0.98 -> 1, opacity: 0 -> 1).
+ * Animated number count-up that visibly runs when scrolled into view.
+ * Supports leading zeros (`04`), suffixes (`h`, `%`, `+`), and plain numbers (`100`).
+ */
+export function AnimatedCounter({
+  to,
+  suffix = '',
+  prefix = '',
+  pad = 0,
+  duration = 1100,
+  className = '',
+}: {
+  to: number;
+  suffix?: string;
+  prefix?: string;
+  pad?: number;
+  duration?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const reduced = useReducedMotion();
+  const inView = useInView(ref, { rootMargin: '-40px', threshold: 0.2, once: true });
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    if (reduced) {
+      setValue(to);
+      return;
+    }
+
+    let rafId = 0;
+    const start = performance.now();
+
+    const tick = (now: number) => {
+      const elapsed = now - start;
+      const t = Math.min(1, elapsed / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setValue(Math.round(eased * to));
+      if (t < 1) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [inView, reduced, to, duration]);
+
+  const formatted = pad > 0 ? String(value).padStart(pad, '0') : String(value);
+
+  return (
+    <span ref={ref} className={`tabular-nums ${className}`}>
+      {prefix}
+      {formatted}
+      {suffix}
+    </span>
+  );
+}
+
+/**
+ * High-impact dark obsidian card with:
+ * - Bold scroll cascade entrance (opacity 0 -> 1, y: 48 -> 0, scale: 0.94 -> 1, 0.65s).
+ * - Desktop (`@media (hover: hover)` fine pointer): spring lift (y: -6, scale: 1.015), bright radial #D7F36A cursor spotlight, crisp border highlight.
+ * - Mobile (`<1024px` touch): visible scroll-in-view #D7F36A border glow + diagonal electric-lime light sheen sweep.
  */
 export function SpotlightCard({
   children,
   delay = 0,
   className = '',
-  glowColor = 'rgba(215, 243, 106, 0.14)',
+  glowColor = 'rgba(215, 243, 106, 0.22)',
   disableEntrance = false,
 }: {
   children: ReactNode;
@@ -537,6 +597,7 @@ export function SpotlightCard({
     active: false,
   });
   const [touchActive, setTouchActive] = useState(false);
+  const [sheenRun, setSheenRun] = useState(0);
 
   const handleMove = (e: ReactMouseEvent<HTMLDivElement>) => {
     if (!isDesktopPointer) return;
@@ -550,36 +611,59 @@ export function SpotlightCard({
 
   return (
     <motion.div
-      initial={reduced || disableEntrance ? false : { opacity: 0, y: 14, scale: 0.98 }}
+      initial={reduced || disableEntrance ? false : { opacity: 0, y: 48, scale: 0.94 }}
       whileInView={reduced || disableEntrance ? undefined : { opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: reduced ? 0 : 0.42, delay: reduced ? 0 : delay, ease: MOTION_EASE_OUT }}
+      whileHover={isDesktopPointer ? { y: -6, scale: 1.015 } : undefined}
+      transition={{
+        duration: reduced ? 0 : 0.65,
+        delay: reduced ? 0 : delay,
+        ease: JUNXION_EASE,
+        y: { type: 'spring', stiffness: 320, damping: 24 },
+        scale: { type: 'spring', stiffness: 320, damping: 24 },
+      }}
       onViewportEnter={() => {
-        if (!isDesktopPointer && !reduced) setTouchActive(true);
+        if (!isDesktopPointer && !reduced) {
+          setTouchActive(true);
+          setSheenRun((n) => n + 1);
+        }
       }}
       onViewportLeave={() => {
         if (!isDesktopPointer) setTouchActive(false);
       }}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
-      className={`relative overflow-hidden transition-[transform,border-color,box-shadow] duration-[180ms] ease-out ${
-        isDesktopPointer ? 'hover:-translate-y-[2px]' : ''
+      className={`relative overflow-hidden transition-[border-color,box-shadow] duration-300 ${
+        isDesktopPointer && cursor.active
+          ? 'border-[#D7F36A]/75 shadow-[0_22px_54px_-16px_rgba(0,0,0,0.68),0_0_32px_-8px_rgba(215,243,106,0.28)]'
+          : ''
       } ${
         !isDesktopPointer && touchActive
-          ? 'border-[#D7F36A]/40 shadow-[0_0_26px_-12px_rgba(215,243,106,0.28)]'
+          ? 'border-[#D7F36A]/60 shadow-[0_0_28px_-10px_rgba(215,243,106,0.34)]'
           : ''
       } ${className}`}
     >
+      {/* Desktop cursor-tracking spotlight */}
       {isDesktopPointer && (
         <span
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 transition-opacity duration-200"
           style={{
             opacity: cursor.active ? 1 : 0,
-            background: `radial-gradient(360px circle at ${cursor.x}px ${cursor.y}px, ${glowColor}, transparent 68%)`,
+            background: `radial-gradient(380px circle at ${cursor.x}px ${cursor.y}px, ${glowColor}, transparent 66%)`,
           }}
         />
       )}
+
+      {/* Mobile scroll-triggered electric-lime diagonal sheen sweep */}
+      {!isDesktopPointer && sheenRun > 0 && !reduced && (
+        <span
+          key={sheenRun}
+          aria-hidden="true"
+          className="animate-card-sheen pointer-events-none absolute inset-y-0 left-0 z-20 w-[44%] bg-gradient-to-r from-transparent via-[#D7F36A]/22 to-transparent"
+        />
+      )}
+
       <div className="relative z-10 h-full">{children}</div>
     </motion.div>
   );

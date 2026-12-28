@@ -23,7 +23,7 @@ import {
   X,
 } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
-import { JUNXION_EASE, useReducedMotion } from '../components/MotionPrimitives';
+import { HeroLineRise, JUNXION_EASE, useReducedMotion } from '../components/MotionPrimitives';
 import { getWhatsappUrl, SITE_CONFIG } from '../config/site';
 import { trackEvent } from '../lib/analytics';
 
@@ -621,10 +621,13 @@ export function Portfolio() {
                 className="mt-5 font-display font-bold tracking-[-0.038em] text-pureWhite"
                 style={{ fontSize: 'clamp(2.45rem, 5.4vw, 4.55rem)', lineHeight: 1.01 }}
               >
-                Websites, stores &amp; SEO built for{' '}
-                <span className="font-serif font-normal italic tracking-[-0.015em] text-electricLime underline decoration-electricLime/65 decoration-2 underline-offset-[7px]">
-                  growing brands.
-                </span>
+                <HeroLineRise delay={0.04}>Websites, stores</HeroLineRise>
+                <HeroLineRise delay={0.12}>&amp; SEO built for</HeroLineRise>
+                <HeroLineRise delay={0.2}>
+                  <span className="font-serif font-normal italic tracking-[-0.015em] text-electricLime underline decoration-electricLime/65 decoration-2 underline-offset-[7px]">
+                    growing brands.
+                  </span>
+                </HeroLineRise>
               </h1>
 
               <p className="mt-5 max-w-xl text-base leading-relaxed text-pureWhite/76 sm:text-lg">

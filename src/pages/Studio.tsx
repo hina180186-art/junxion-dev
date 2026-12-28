@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
-import { HeroLineRise, JUNXION_EASE, SpotlightCard, useReducedMotion } from '../components/MotionPrimitives';
+import { AnimatedCounter, HeroLineRise, JUNXION_EASE, SpotlightCard, useReducedMotion } from '../components/MotionPrimitives';
 import { COORDINATES_LABEL, ServiceCrosshairs } from '../components/services/ServicePageParts';
 import { getWhatsappUrl, SITE_CONFIG } from '../config/site';
 import { trackEvent } from '../lib/analytics';
@@ -231,7 +231,15 @@ export function Studio() {
                 className={`py-6 text-center sm:py-7 ${idx % 2 === 1 ? 'border-l border-white/[0.07] sm:border-l-0' : ''}`}
               >
                 <p className="font-display text-2xl font-bold tracking-tight text-pureWhite sm:text-3xl">
-                  {m.value}
+                  {m.value === '04' ? (
+                    <AnimatedCounter to={4} pad={2} />
+                  ) : m.value === '24h' ? (
+                    <AnimatedCounter to={24} suffix="h" />
+                  ) : m.value === '100%' ? (
+                    <AnimatedCounter to={100} suffix="%" />
+                  ) : (
+                    m.value
+                  )}
                 </p>
                 <p className="mt-1 text-xs font-medium text-pureWhite/55">{m.label}</p>
               </motion.div>

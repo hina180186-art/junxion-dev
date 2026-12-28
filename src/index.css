@@ -159,6 +159,40 @@
   will-change: transform;
 }
 
+@keyframes junxion-marquee-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes junxion-card-sheen {
+  0% {
+    transform: translate3d(-140%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.animate-lime-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: junxion-marquee-reverse 30s linear infinite;
+  will-change: transform;
+}
+
+.animate-card-sheen {
+  animation: junxion-card-sheen 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 .cta-ribbon-wrap:hover .animate-cta-ribbon {
   animation-duration: 54s;
 }

@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+import { AnimatedCounter, JUNXION_EASE, useReducedMotion } from '../MotionPrimitives';
 import { SITE_CONFIG } from '../../config/site';
 
 const PROMISES = [
@@ -7,6 +9,8 @@ const PROMISES = [
 ] as const;
 
 export function RefAboutSection() {
+  const reducedMotion = useReducedMotion();
+
   return (
     <section
       id="about-junxion"
@@ -16,7 +20,13 @@ export function RefAboutSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           {/* LEFT: Real Mr. Mohid Portrait + Top-Left Studio Pill + Bottom-Right 24h Card */}
-          <div className="lg:col-span-5">
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 48, scale: 0.94 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: reducedMotion ? 0 : 0.65, ease: JUNXION_EASE }}
+            className="lg:col-span-5"
+          >
             <div className="relative mx-auto max-w-sm lg:mx-0 lg:max-w-[420px]">
               <div className="relative overflow-hidden rounded-[28px] border border-borderNeutral bg-ink shadow-[0_26px_64px_-24px_rgba(20,21,18,0.32)]">
                 <picture>
@@ -63,10 +73,16 @@ export function RefAboutSection() {
                 </p>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* RIGHT: Grounded Introduction + Hairline-Divided 3-Column Promise Strip */}
-          <div className="lg:col-span-7">
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 36 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: reducedMotion ? 0 : 0.65, delay: reducedMotion ? 0 : 0.1, ease: JUNXION_EASE }}
+            className="lg:col-span-7"
+          >
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-ink/65">
               — About JUNXION
             </p>
@@ -97,7 +113,13 @@ export function RefAboutSection() {
                   }`}
                 >
                   <p className="font-display text-3xl font-bold tracking-[-0.03em] text-ink tabular-nums sm:text-4xl">
-                    {item.figure}
+                    {item.figure === '24h' ? (
+                      <AnimatedCounter to={24} suffix="h" />
+                    ) : item.figure === '100%' ? (
+                      <AnimatedCounter to={100} suffix="%" />
+                    ) : (
+                      item.figure
+                    )}
                   </p>
                   <p className="mt-1.5 max-w-[20ch] text-sm leading-snug text-ink/75">
                     {item.label}
@@ -105,7 +127,7 @@ export function RefAboutSection() {
                 </div>
               ))}
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

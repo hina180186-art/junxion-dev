@@ -445,7 +445,18 @@ export function RefHowItWorksSection() {
                 const isActive = idx === activeStep;
 
                 return (
-                  <li key={step.num} className="relative pl-12 sm:pl-16">
+                  <motion.li
+                    key={step.num}
+                    initial={reducedMotion ? false : { opacity: 0, y: 42, scale: 0.95 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{
+                      duration: reducedMotion ? 0 : 0.62,
+                      delay: reducedMotion ? 0 : idx * 0.09,
+                      ease: JUNXION_EASE,
+                    }}
+                    className="relative pl-12 sm:pl-16"
+                  >
                     {/* Circle node: solid #D7F36A ONLY on active step */}
                     <span
                       aria-hidden="true"
@@ -497,7 +508,7 @@ export function RefHowItWorksSection() {
                         </p>
                       </div>
                     </button>
-                  </li>
+                  </motion.li>
                 );
               })}
             </ol>

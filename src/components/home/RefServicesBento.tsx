@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { useReducedMotion } from '../MotionPrimitives';
+import { SpotlightCard } from '../MotionPrimitives';
 
 interface ServiceBentoItem {
   num: string;
@@ -76,8 +75,6 @@ const SERVICES_BENTO: ServiceBentoItem[] = [
 ];
 
 export function RefServicesBento() {
-  const reducedMotion = useReducedMotion();
-
   return (
     <section
       id="services-bento"
@@ -105,19 +102,15 @@ export function RefServicesBento() {
 
         {/* Exact 5-Card Dark-Obsidian Bento Grid (Row 1: 2 wide, Row 2: 3 equal — zero empty slots) */}
         <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-6 lg:gap-5">
-          {SERVICES_BENTO.map((service) => (
-            <motion.div
+          {SERVICES_BENTO.map((service, idx) => (
+            <SpotlightCard
               key={service.num}
-              initial={reducedMotion ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 'some' }}
-              whileHover={reducedMotion ? undefined : { y: -5 }}
-              transition={{ duration: reducedMotion ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className={service.spanClass}
+              delay={idx * 0.09}
+              className={`${service.spanClass} rounded-[24px] border border-white/10 bg-ink text-pureWhite shadow-[0_18px_46px_-22px_rgba(20,21,18,0.45)] hover:border-[#D7F36A]/75 sm:rounded-[28px]`}
             >
               <Link
                 to={service.to}
-                className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-[24px] border border-white/10 bg-ink p-6 text-pureWhite shadow-[0_18px_46px_-22px_rgba(20,21,18,0.45)] transition-[border-color,box-shadow] duration-300 group-hover:border-[#D7F36A]/70 hover:border-[#D7F36A]/70 hover:shadow-[0_0_32px_rgba(215,243,106,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime focus-visible:ring-offset-2 focus-visible:ring-offset-warmCanvas sm:rounded-[28px] ${
+                className={`group relative flex h-full flex-col justify-between p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electricLime focus-visible:ring-offset-2 focus-visible:ring-offset-warmCanvas ${
                   service.wide ? 'min-h-[260px] lg:min-h-[280px] lg:p-7' : 'min-h-[280px] lg:min-h-[300px]'
                 }`}
               >
@@ -217,7 +210,7 @@ export function RefServicesBento() {
                   </div>
                 )}
               </Link>
-            </motion.div>
+            </SpotlightCard>
           ))}
         </div>
       </div>
