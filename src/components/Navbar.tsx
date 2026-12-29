@@ -141,7 +141,10 @@ export function Navbar() {
     location.pathname === '/work' ||
     location.pathname.startsWith('/work/') ||
     location.pathname === '/services' ||
-    location.pathname.startsWith('/services/');
+    location.pathname.startsWith('/services/') ||
+    location.pathname === '/studio' ||
+    location.pathname === '/about' ||
+    location.pathname === '/contact';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);

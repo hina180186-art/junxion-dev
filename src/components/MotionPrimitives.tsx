@@ -520,7 +520,7 @@ export function AnimatedCounter({
   suffix = '',
   prefix = '',
   pad = 0,
-  duration = 1100,
+  duration = 280,
   className = '',
 }: {
   to: number;
@@ -532,11 +532,9 @@ export function AnimatedCounter({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const reduced = useReducedMotion();
-  const inView = useInView(ref, { rootMargin: '-40px', threshold: 0.2, once: true });
-  const [value, setValue] = useState(0);
+  const [value, setValue] = useState(to);
 
   useEffect(() => {
-    if (!inView) return;
     if (reduced) {
       setValue(to);
       return;
@@ -544,12 +542,13 @@ export function AnimatedCounter({
 
     let rafId = 0;
     const start = performance.now();
+    const from = Math.max(0, Math.round(to * 0.65));
 
     const tick = (now: number) => {
       const elapsed = now - start;
       const t = Math.min(1, elapsed / duration);
       const eased = 1 - Math.pow(1 - t, 3);
-      setValue(Math.round(eased * to));
+      setValue(Math.round(from + (to - from) * eased));
       if (t < 1) {
         rafId = requestAnimationFrame(tick);
       }
@@ -557,7 +556,7 @@ export function AnimatedCounter({
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [inView, reduced, to, duration]);
+  }, [reduced, to, duration]);
 
   const formatted = pad > 0 ? String(value).padStart(pad, '0') : String(value);
 
@@ -611,13 +610,13 @@ export function SpotlightCard({
 
   return (
     <motion.div
-      initial={reduced || disableEntrance ? false : { opacity: 0.96, y: 20, scale: 0.975 }}
+      initial={reduced || disableEntrance ? false : { opacity: 0.92, y: 12, scale: 0.985 }}
       whileInView={reduced || disableEntrance ? undefined : { opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, amount: 'some' }}
       whileHover={isDesktopPointer ? { y: -4, scale: 1.01 } : undefined}
       transition={{
-        duration: reduced ? 0 : 0.42,
-        delay: reduced ? 0 : Math.min(delay, 0.24),
+        duration: reduced ? 0 : 0.25,
+        delay: reduced ? 0 : Math.min(delay, 0.09),
         ease: JUNXION_EASE,
         y: { type: 'spring', stiffness: 360, damping: 28 },
         scale: { type: 'spring', stiffness: 360, damping: 28 },

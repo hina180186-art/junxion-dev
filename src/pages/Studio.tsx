@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
-import { AnimatedCounter, HeroLineRise, JUNXION_EASE, SpotlightCard, useReducedMotion } from '../components/MotionPrimitives';
+import { HeroLineRise, JUNXION_EASE, SpotlightCard, useReducedMotion } from '../components/MotionPrimitives';
 import { COORDINATES_LABEL, ServiceCrosshairs } from '../components/services/ServicePageParts';
 import { getWhatsappUrl, SITE_CONFIG } from '../config/site';
 import { trackEvent } from '../lib/analytics';
@@ -202,31 +202,15 @@ export function Studio() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 divide-y divide-white/[0.07] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
             {HERO_METRICS.map((m, idx) => (
-              <motion.div
+              <div
                 key={m.label}
-                initial={reducedMotion ? false : { opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{
-                  duration: reducedMotion ? 0 : 0.45,
-                  delay: reducedMotion ? 0 : idx * 0.05,
-                  ease: JUNXION_EASE,
-                }}
-                className={`py-6 text-center sm:py-7 ${idx % 2 === 1 ? 'border-l border-white/[0.07] sm:border-l-0' : ''}`}
+                className={`px-3 py-7 text-center sm:py-8 ${idx % 2 === 1 ? 'border-l border-white/[0.07] sm:border-l-0' : ''}`}
               >
-                <p className="font-display text-2xl font-bold tracking-tight text-pureWhite sm:text-3xl">
-                  {m.value === '04' ? (
-                    <AnimatedCounter to={4} pad={2} />
-                  ) : m.value === '24h' ? (
-                    <AnimatedCounter to={24} suffix="h" />
-                  ) : m.value === '100%' ? (
-                    <AnimatedCounter to={100} suffix="%" />
-                  ) : (
-                    m.value
-                  )}
+                <p className="py-1 font-display text-2xl font-bold leading-none tracking-tight text-pureWhite sm:text-3xl tabular-nums">
+                  {m.value}
                 </p>
-                <p className="mt-1 text-xs font-medium text-pureWhite/55">{m.label}</p>
-              </motion.div>
+                <p className="mt-2 text-xs font-medium text-pureWhite/60">{m.label}</p>
+              </div>
             ))}
           </div>
         </div>
@@ -250,10 +234,10 @@ export function Studio() {
 
           {/* Top Full-Width Founder Card — Muhammad Mohid */}
           <motion.article
-            initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+            initial={reducedMotion ? false : { opacity: 0.9, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: reducedMotion ? 0 : 0.6, ease: JUNXION_EASE }}
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: reducedMotion ? 0 : 0.25, ease: JUNXION_EASE }}
             className="group relative mt-10 overflow-hidden rounded-[26px] border border-white/10 bg-ink text-pureWhite shadow-floating"
           >
             <div
@@ -281,12 +265,12 @@ export function Studio() {
                     height={1304}
                     loading="lazy"
                     decoding="async"
-                    className="aspect-[4/5] h-full w-full origin-[28%_14%] scale-[1.52] object-cover object-[28%_12%] transition-transform duration-700 ease-out group-hover:scale-[1.55] md:aspect-auto md:min-h-[380px] lg:max-h-[440px]"
+                    className="aspect-[4/5] h-full w-full origin-[28%_14%] scale-[1.52] object-cover object-[28%_12%] brightness-[1.09] contrast-[1.05] transition-transform duration-700 ease-out group-hover:scale-[1.55] md:aspect-auto md:min-h-[380px] lg:max-h-[440px]"
                   />
                 </picture>
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent from-48% via-ink/75 via-72% to-ink"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent from-62% via-ink/55 via-82% to-ink/95"
                 />
                 <div
                   aria-hidden="true"
@@ -399,15 +383,17 @@ export function Studio() {
                 delay={idx * 0.05}
                 className="group rounded-[20px] border border-white/10 bg-white/[0.03] p-7 hover:border-electricLime/45 sm:p-8"
               >
-                <span className="font-mono text-2xl font-bold tracking-tight text-electricLime/90 tabular-nums">
-                  {step.num}
-                </span>
-                <h3 className="mt-4 font-display text-xl font-bold text-pureWhite sm:text-2xl">
-                  {step.title}
-                </h3>
-                <p className="mt-2.5 max-w-md text-sm leading-relaxed text-pureWhite/68 sm:text-[15px]">
-                  {step.desc}
-                </p>
+                <div className="p-1">
+                  <span className="font-mono text-2xl font-bold leading-none tracking-tight text-electricLime/90 tabular-nums">
+                    {step.num}
+                  </span>
+                  <h3 className="mt-4 py-0.5 font-display text-xl font-bold leading-snug text-pureWhite sm:text-2xl">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 max-w-md text-sm leading-relaxed text-pureWhite/70 sm:text-[15px]">
+                    {step.desc}
+                  </p>
+                </div>
               </SpotlightCard>
             ))}
           </div>

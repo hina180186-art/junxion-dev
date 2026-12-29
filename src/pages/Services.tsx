@@ -14,7 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
-import { AnimatedCounter, HeroLineRise, JUNXION_EASE, SpotlightCard, useReducedMotion } from '../components/MotionPrimitives';
+import { HeroLineRise, JUNXION_EASE, SpotlightCard, useReducedMotion } from '../components/MotionPrimitives';
 import {
   COORDINATES_LABEL,
   ServiceCrosshairs,
@@ -347,17 +347,11 @@ export function Services() {
                     { value: '5–21d', label: 'Typical timeline' },
                     { value: '24h', label: 'Direct reply' },
                   ].map((item) => (
-                    <div key={item.label}>
-                      <p className="font-display text-xl font-bold text-pureWhite sm:text-2xl">
-                        {item.value === '100%' ? (
-                          <AnimatedCounter to={100} suffix="%" />
-                        ) : item.value === '24h' ? (
-                          <AnimatedCounter to={24} suffix="h" />
-                        ) : (
-                          item.value
-                        )}
+                    <div key={item.label} className="py-1">
+                      <p className="font-display text-xl font-bold leading-none text-pureWhite sm:text-2xl tabular-nums">
+                        {item.value}
                       </p>
-                      <p className="mt-0.5 text-[11px] text-pureWhite/55">{item.label}</p>
+                      <p className="mt-1.5 text-[11px] text-pureWhite/60">{item.label}</p>
                     </div>
                   ))}
                 </div>

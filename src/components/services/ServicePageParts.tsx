@@ -340,16 +340,16 @@ export function ServiceFeaturesCreamSection({
           {features.map(({ icon: Icon, title, description }, idx) => (
             <motion.div
               key={title}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0.88, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.4, delay: idx * 0.055, ease: JUNXION_EASE }}
+              viewport={{ once: true, amount: 'some' }}
+              transition={{ duration: 0.25, delay: Math.min(idx * 0.03, 0.09), ease: JUNXION_EASE }}
               className="rounded-[24px] border border-ink/12 bg-pureWhite p-6 shadow-[0_14px_32px_-24px_rgba(20,21,18,0.22)] transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-1 hover:border-ink/35 hover:shadow-[0_20px_40px_-24px_rgba(20,21,18,0.3)]"
             >
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ink text-electricLime">
                 <Icon className="h-5 w-5" strokeWidth={1.9} aria-hidden="true" />
               </span>
-              <h3 className="mt-5 font-display text-lg font-bold tracking-tight text-ink">
+              <h3 className="mt-5 font-display text-lg font-bold leading-snug tracking-tight text-ink">
                 {title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-ink/70">{description}</p>

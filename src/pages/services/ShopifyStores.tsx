@@ -100,17 +100,108 @@ function ShopifyRightVisual() {
 }
 
 function ShopifyStage() {
+  const sizes = ['S', 'M', 'L', 'XL'];
+
   return (
-    <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-[28px] border border-white/12 bg-gradient-to-b from-[#171914] to-[#0B0C09] p-8 sm:p-12">
-      <img
-        src="/images/3d/service-shopify.webp"
-        alt="3D shopping bag asset for Shopify stores"
-        loading="lazy"
-        className="h-40 w-40 object-contain drop-shadow-[0_24px_48px_rgba(0,0,0,0.85)] sm:h-52 sm:w-52"
-      />
-      <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-electricLime">
-        COD Forms · WhatsApp Alerts · Mobile Galleries
-      </p>
+    <div className="mx-auto max-w-5xl overflow-hidden rounded-[26px] border border-white/12 bg-gradient-to-br from-[#161913] via-[#10120E] to-[#0B0C09] p-5 shadow-[0_32px_80px_rgba(0,0,0,0.65)] sm:p-7">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+        <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-pureWhite/60">
+          Product &amp; COD Checkout Preview
+        </span>
+        <span className="rounded-full border border-electricLime/40 bg-electricLime/10 px-3 py-0.5 font-mono text-[10px] font-semibold text-electricLime">
+          Example Preview
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        {/* Left: Compact Product Card + Variant Selector */}
+        <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:flex-row sm:items-center lg:col-span-5">
+          <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-[#1B1F17] p-3">
+            <img
+              src="/images/3d/service-shopify.webp"
+              alt="Shopify store product preview"
+              width={320}
+              height={320}
+              loading="eager"
+              decoding="async"
+              className="h-full w-full object-contain"
+            />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-electricLime">
+              Store Item
+            </p>
+            <p className="mt-1 font-display text-base font-bold text-pureWhite">
+              Essential Apparel Item
+            </p>
+            <p className="mt-2 font-mono text-[10px] text-pureWhite/55">Select size</p>
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              {sizes.map((sz, i) => (
+                <span
+                  key={sz}
+                  className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border font-mono text-[11px] font-bold ${
+                    i === 1
+                      ? 'border-electricLime bg-electricLime text-ink'
+                      : 'border-white/15 bg-white/[0.04] text-pureWhite/75'
+                  }`}
+                >
+                  {sz}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Middle: Cash on Delivery Checkout Line */}
+        <div className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-5 lg:col-span-4">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-pureWhite/55">
+              Checkout Method
+            </p>
+            <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-electricLime/45 bg-electricLime/[0.1] px-3.5 py-2.5">
+              <span className="inline-flex items-center gap-2 text-xs font-bold text-pureWhite">
+                <CreditCard className="h-4 w-4 text-electricLime" aria-hidden="true" />
+                <span>Cash on Delivery (COD)</span>
+              </span>
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-electricLime" aria-hidden="true" />
+            </div>
+            <p className="mt-2.5 text-xs leading-relaxed text-pureWhite/65">
+              Single-screen mobile address form built for fast local checkout with zero account wall.
+            </p>
+          </div>
+          <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 font-mono text-[11px] text-pureWhite/70">
+            <span>Delivery Option</span>
+            <span className="font-semibold text-electricLime">Nationwide COD</span>
+          </div>
+        </div>
+
+        {/* Right: Order Placed -> WhatsApp Alert */}
+        <div className="flex flex-col justify-between rounded-2xl border border-electricLime/35 bg-electricLime/[0.07] p-5 lg:col-span-3">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-electricLime">
+              Confirmation Flow
+            </p>
+            <div className="mt-3 space-y-2.5 text-xs">
+              <div className="flex items-center gap-2 text-pureWhite">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-electricLime text-[10px] font-bold text-ink">
+                  1
+                </span>
+                <span className="font-semibold">Order Placed</span>
+              </div>
+              <div className="ml-3 h-3 w-[1px] bg-electricLime/40" aria-hidden="true" />
+              <div className="flex items-center gap-2 text-pureWhite">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-ink">
+                  <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+                <span className="font-semibold">WhatsApp Alert Sent</span>
+              </div>
+            </div>
+          </div>
+          <p className="mt-4 font-mono text-[10px] text-pureWhite/65">
+            Instant buyer confirmation
+          </p>
+        </div>
+      </div>
     </div>
   );
 }
