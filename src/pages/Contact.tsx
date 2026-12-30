@@ -264,9 +264,14 @@ export function Contact() {
                   </button>
                 </div>
 
-                <div className="mt-4 flex items-center gap-2 border-t border-white/10 pt-4 text-xs text-pureWhite/60">
-                  <Clock className="h-3.5 w-3.5 shrink-0 text-electricLime/80" aria-hidden="true" />
-                  <span>Available 9:00 AM – 9:00 PM PKT</span>
+                <div className="mt-4 flex flex-col gap-1.5 border-t border-white/10 pt-4 text-xs text-pureWhite/60">
+                  <div className="flex items-center gap-2">
+                    <Clock className="h-3.5 w-3.5 shrink-0 text-electricLime/80" aria-hidden="true" />
+                    <span>Available 9:00 AM – 9:00 PM PKT</span>
+                  </div>
+                  <p className="text-[11px] leading-relaxed text-pureWhite/48">
+                    Serving Gujranwala, Lahore, Sialkot, Gujrat, Sheikhupura, and internationally online.
+                  </p>
                 </div>
               </div>
 

@@ -419,6 +419,15 @@ export function Studio() {
               </div>
             ))}
           </div>
+          <p className="mt-6 text-center text-xs text-ink/65 sm:text-sm">
+            Serving businesses in Gujranwala, Lahore, Sialkot, Gujrat, Sheikhupura, and internationally online.{' '}
+            <Link
+              to="/guides"
+              className="font-semibold text-ink underline decoration-borderNeutral underline-offset-4 transition-colors hover:decoration-ink"
+            >
+              Browse practical guides →
+            </Link>
+          </p>
         </div>
       </section>
 

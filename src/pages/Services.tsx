@@ -455,6 +455,15 @@ export function Services() {
             >
               Which platform fits your business?
             </h2>
+            <p className="mt-3 text-sm text-ink/70">
+              Still weighing options?{' '}
+              <Link
+                to="/guides/custom-code-vs-wordpress-vs-shopify"
+                className="font-semibold text-ink underline decoration-borderNeutral underline-offset-4 transition-colors hover:decoration-ink"
+              >
+                Read our plain-English comparison guide →
+              </Link>
+            </p>
 
             <div className="mt-10 overflow-x-auto rounded-[28px] border border-white/10 bg-ink text-pureWhite shadow-[0_32px_70px_-28px_rgba(20,21,18,0.45)]">
               <table className="w-full min-w-[660px] text-left">

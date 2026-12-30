@@ -2,44 +2,78 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://junxion.dev/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://junxion.dev/portfolio</loc>
-  </url>
-  <url>
-    <loc>https://junxion.dev/work</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://junxion.dev/services</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://junxion.dev/services/custom-websites</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://junxion.dev/services/wordpress-websites</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://junxion.dev/services/shopify-stores</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://junxion.dev/services/seo-google-growth</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://junxion.dev/services/ai-ugc-ads</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://junxion.dev/services/branding-logo</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://junxion.dev/studio</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://junxion.dev/contact</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://junxion.dev/guides</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://junxion.dev/guides/website-development-cost-pakistan</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://junxion.dev/guides/custom-code-vs-wordpress-vs-shopify</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://junxion.dev/guides/google-maps-local-seo-checklist-pakistan</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://junxion.dev/guides/shopify-cod-whatsapp-orders-pakistan</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://junxion.dev/guides/ai-ugc-video-ads-script-framework</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://junxion.dev/privacy</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://junxion.dev/terms</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>

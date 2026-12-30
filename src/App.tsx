@@ -9,6 +9,8 @@ import { RouteTransition } from './components/MotionPrimitives';
 import { Home } from './pages/Home';
 import { Studio } from './pages/Studio';
 import { Contact } from './pages/Contact';
+import { Guides } from './pages/Guides';
+import { GuideArticle } from './pages/GuideArticle';
 
 const Portfolio = lazy(() =>
   import('./pages/Portfolio').then((m) => ({ default: m.Portfolio }))
@@ -201,6 +203,8 @@ function AppShell() {
                 <Route path="/services/branding-logo" element={<BrandingLogo />} />
                 <Route path="/studio" element={<Studio />} />
                 <Route path="/about" element={<Navigate to="/studio" replace />} />
+                <Route path="/guides" element={<Guides />} />
+                <Route path="/guides/:slug" element={<GuideArticle />} />
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/terms" element={<Terms />} />

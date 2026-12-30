@@ -43,6 +43,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" as="image" href="/images/junxion-logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -60,13 +61,23 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": ["LocalBusiness", "ProfessionalService"],
+        "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
+        "@id": "https://junxion.dev/#organization",
         "name": "JUNXION",
         "alternateName": "JUNXION Digital Studio",
         "url": "https://junxion.dev",
+        "logo": "https://junxion.dev/images/junxion-logo.png",
+        "image": "https://junxion.dev/images/og-image.png",
+        "description": "JUNXION is a 4-person in-house digital studio in Gujranwala, Pakistan building custom-coded websites, WordPress sites, Shopify stores, local Google SEO, AI UGC video ads, and branding systems.",
         "telephone": "+92 302 5175801",
         "email": "hello@junxion.dev",
         "hasMap": "https://share.google/G0a0BRSKVQGfINQxG",
+        "founder": {
+          "@type": "Person",
+          "name": "Muhammad Mohid",
+          "jobTitle": "Founder & Creative Technical Director",
+          "url": "https://junxion.dev/studio"
+        },
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 32.1567,
@@ -80,42 +91,37 @@
         },
         "openingHours": "Mo-Su 09:00-21:00",
         "areaServed": [
+          { "@type": "City", "name": "Gujranwala" },
+          { "@type": "City", "name": "Lahore" },
+          { "@type": "City", "name": "Sialkot" },
+          { "@type": "City", "name": "Gujrat" },
+          { "@type": "City", "name": "Sheikhupura" },
           { "@type": "Country", "name": "Pakistan" },
           { "@type": "Place", "name": "Worldwide" }
         ],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
-          "name": "JUNXION Services",
+          "name": "JUNXION Digital Studio Services",
           "itemListElement": [
-            {
-              "@type": "OfferCatalog",
-              "name": "BUILD",
-              "itemListElement": [
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website Design & Development" } },
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "E-commerce Stores" } },
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Apps & Web Platforms" } },
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Automation & WhatsApp Systems" } }
-              ]
-            },
-            {
-              "@type": "OfferCatalog",
-              "name": "BRAND",
-              "itemListElement": [
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Branding & Logo Systems" } },
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Social Media & Print Creatives" } }
-              ]
-            },
-            {
-              "@type": "OfferCatalog",
-              "name": "GROW",
-              "itemListElement": [
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Technical & On-Page SEO Foundations" } },
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ad Creatives for Meta & Google" } },
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Product Visuals" } }
-              ]
-            }
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom-Coded Websites", "url": "https://junxion.dev/services/custom-websites" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "WordPress Websites", "url": "https://junxion.dev/services/wordpress-websites" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Shopify Stores", "url": "https://junxion.dev/services/shopify-stores" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SEO & Google Growth", "url": "https://junxion.dev/services/seo-google-growth" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI UGC Video Ads", "url": "https://junxion.dev/services/ai-ugc-ads" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Branding & Logo Design", "url": "https://junxion.dev/services/branding-logo" } }
           ]
         }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://junxion.dev/#website",
+        "name": "JUNXION Digital Studio",
+        "url": "https://junxion.dev",
+        "publisher": { "@id": "https://junxion.dev/#organization" },
+        "inLanguage": "en"
       }
     </script>
   </head>

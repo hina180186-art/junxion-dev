@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --host",
     "sync:sitemap": "node scripts/sync-sitemap.mjs",
-    "build": "node scripts/sync-sitemap.mjs && tsc -b && vite build",
+    "build": "node scripts/sync-sitemap.mjs && tsc -b && vite build && node scripts/prerender.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

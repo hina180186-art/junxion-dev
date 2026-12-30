@@ -376,7 +376,7 @@ export function QuoteForm({
                   type="button"
                   aria-pressed={active}
                   onClick={() => handleCurrencyChange(code)}
-                  className={`relative z-10 min-h-[38px] rounded-full px-3.5 py-1 font-mono text-xs font-semibold transition-colors active:scale-[0.97] ${
+                  className={`relative z-10 min-h-[44px] min-w-[52px] rounded-full px-3.5 py-1 font-mono text-xs font-semibold transition-colors active:scale-[0.97] ${
                     active ? 'text-pureWhite' : 'text-ink/70 hover:text-ink'
                   }`}
                 >

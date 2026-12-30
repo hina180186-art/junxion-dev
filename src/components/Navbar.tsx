@@ -144,6 +144,8 @@ export function Navbar() {
     location.pathname.startsWith('/services/') ||
     location.pathname === '/studio' ||
     location.pathname === '/about' ||
+    location.pathname === '/guides' ||
+    location.pathname.startsWith('/guides/') ||
     location.pathname === '/contact';
 
   useEffect(() => {

@@ -1,53 +1,47 @@
 # JUNXION Digital Studio
 
-> Digital design, engineering, brand systems, and WhatsApp automation studio based in Gujranwala, Pakistan, serving clients worldwide.
+> A 4-person in-house digital studio in Gujranwala, Pakistan building custom-coded websites, WordPress sites, Shopify stores, local Google SEO, AI UGC video ads, and branding systems for businesses across Punjab, Pakistan, and worldwide.
 
-## Overview
+## Studio Overview
 
-JUNXION Digital Studio (`https://junxion.dev`) designs and engineers custom websites, online stores, web applications, visual brand systems, ad creatives, and automated WhatsApp workflows. Every project works with one clear point of contact from the first call through launch day and full source handover.
+- **Website:** https://junxion.dev/
+- **Founder & Creative Technical Director:** Muhammad Mohid
+- **Team:** 4 in-house specialists (Muhammad Mohid — Architecture & Development; Mehmad — On-Page & Technical SEO; Mahroo — Local SEO & Google Maps Growth; Meerab — Brand, Logo & AI UGC Video Ads)
+- **Location:** Gujranwala, Punjab, Pakistan (32.1567, 74.1945)
+- **Google Maps Profile:** https://share.google/G0a0BRSKVQGfINQxG
+- **Service Areas:** Gujranwala, Lahore, Sialkot, Gujrat, Sheikhupura, Pakistan, and Worldwide (online)
+- **Pricing Model:** Custom fixed written quote within 24 hours — no hidden retainers, 100% ownership handover on completion.
 
 ## Core Services
 
-### BUILD
-- **Website Design & Development:** Custom-coded responsive business sites and landing pages engineered for fast loading, clarity, and enquiries.
-- **E-commerce Stores:** Fast online storefronts with structured product catalogues and mobile checkout flows.
-- **Apps & Web Platforms:** Custom dashboards, client portals, and internal tools built around real workflows.
-- **Automation & WhatsApp Systems:** Repetitive enquiry intake, notifications, and routing connected directly to WhatsApp.
+- **Custom-Coded Websites:** https://junxion.dev/services/custom-websites — Fast React & TypeScript websites engineered for speed, SEO, and WhatsApp lead generation.
+- **WordPress Websites:** https://junxion.dev/services/wordpress-websites — Clean, easy-to-edit business and service websites without bloated page builders.
+- **Shopify Stores:** https://junxion.dev/services/shopify-stores — Mobile-first e-commerce storefronts tailored for Cash on Delivery (COD), WhatsApp confirmations, and card checkout.
+- **SEO & Google Growth:** https://junxion.dev/services/seo-google-growth — Google Business Profile optimization, local Maps 3-pack SEO, technical audits, and intent-led pages.
+- **AI UGC Video Ads:** https://junxion.dev/services/ai-ugc-ads — 9:16 vertical short-form video ads crafted for TikTok, Instagram Reels, and Meta ads.
+- **Branding & Logo Design:** https://junxion.dev/services/branding-logo — Distinctive logo systems, visual brand guidelines, and web/print assets.
 
-### BRAND
-- **Branding & Logo Systems:** Wordmark, typography, colour system, brand guidelines (PDF), and stationery kit.
-- **Social Media & Print Creatives:** Posters, post designs, and story templates delivered ready to publish (creative delivery only; no social account management).
+## Plain-English Guides (Knowledge Hub)
 
-### GROW
-- **Technical & On-Page SEO Foundations:** Search-ready architecture, semantic HTML, metadata, structured JSON-LD data, XML sitemap, and Core Web Vitals checks.
-- **Ad Creatives for Meta & Google:** Static and motion ad creatives with copy formatted for Meta and Google campaigns (creative production only — not ongoing ad account management or media buying).
-- **AI Product Visuals:** Refined product scenes and lifestyle sets created without a traditional studio shoot.
+- **All Guides:** https://junxion.dev/guides
+- **Website Development Cost in Pakistan:** https://junxion.dev/guides/website-development-cost-pakistan
+- **Custom Code vs WordPress vs Shopify:** https://junxion.dev/guides/custom-code-vs-wordpress-vs-shopify
+- **Google Maps Local SEO Checklist (Gujranwala & Punjab):** https://junxion.dev/guides/google-maps-local-seo-checklist-pakistan
+- **Shopify COD & WhatsApp Order Optimization in Pakistan:** https://junxion.dev/guides/shopify-cod-whatsapp-orders-pakistan
+- **AI UGC Video Ads Script Framework (0–20s Blueprint):** https://junxion.dev/guides/ai-ugc-video-ads-script-framework
 
-## Typical Scope by Business Type
-
-Sample starting scopes cover Clinics, Gyms, Restaurants, Shops, Real Estate, and Startups. Every build is custom-scoped in writing around actual project goals.
-
-## How We Quote & Working Agreements
-
-1. **Brief & 24-Hour Reply:** Share goals, needed services, and contact details via `/contact` or WhatsApp. We reply within 24 hours.
-2. **Written Fixed Quote:** Scope, pages, features, timeline, and price are locked in writing before any work starts.
-3. **Checkpoint Previews:** Live progress is shared at agreed checkpoints so feedback happens early.
-4. **Full Handover:** Source code, design files, domains, and hosting accounts belong to the client at launch.
-
-What we do not do: No off-the-shelf template swaps, no surprise charges, no agency-held client logins, and no ad account management.
-
-## Public Pages
+## Main Pages
 
 - **Home:** https://junxion.dev/
-- **Work:** https://junxion.dev/work
-- **Services:** https://junxion.dev/services
-- **Studio:** https://junxion.dev/studio
-- **Contact:** https://junxion.dev/contact
+- **Portfolio:** https://junxion.dev/portfolio
+- **Services Hub:** https://junxion.dev/services
+- **Studio / Team:** https://junxion.dev/studio
+- **Contact & Written Quote:** https://junxion.dev/contact
 - **Privacy Policy:** https://junxion.dev/privacy
 - **Terms of Service:** https://junxion.dev/terms
 
 ## Contact
 
 - **Email:** hello@junxion.dev
-- **WhatsApp:** +92 302 5175801 (`https://wa.me/923025175801`)
-- **Location:** Gujranwala, Pakistan (Serving Clients Worldwide)
+- **WhatsApp / Phone:** +92 302 5175801 (https://wa.me/923025175801)
+- **Hours:** Daily, 9:00 AM – 9:00 PM PKT
